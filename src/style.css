@@ -1106,3 +1106,102 @@ output:not(:empty) {
     background: linear-gradient(108deg, #ffeed9, #fee6c9 75%);
   }
 }
+.scopebar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: auto;
+  padding: 15px 0 4px;
+  scrollbar-width: thin;
+}
+.scopebar button {
+  font-size: 14px;
+  color: #5d5550;
+  gap: 6px;
+  border-radius: 8px;
+  border: 1px solid #e6e0da;
+  background: white;
+  padding: 7px 13px;
+}
+.scopebar button span {
+  opacity: 0.7;
+}
+.scopebar button[aria-pressed="true"] {
+  background: #ffead6;
+  border-color: #ffcca0;
+  color: #9c3b00;
+}
+.scopebar + .hint {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.more {
+  margin: 25px auto;
+}
+.badge.conflict,
+.badge.closed,
+.identity small.badge.conflict,
+.identity small.badge.closed {
+  color: #a13b2e;
+}
+.identity small.badge.lead,
+.badge.lead,
+.identity small.badge.plus {
+  color: #9a4d05;
+}
+.versions {
+  margin: 16px 0;
+  padding: 14px;
+  background: #f7f6f4;
+  border-radius: 10px;
+}
+.versions .row {
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+  font-size: 14px;
+}
+.versions b {
+  text-align: right;
+  flex-shrink: 0;
+}
+.versions h3,
+dialog small + h3 {
+  margin: 8px 0;
+}
+article {
+  display: flex;
+  flex-direction: column;
+}
+article .start {
+  flex: 1;
+}
+article .identity {
+  min-height: 90px;
+}
+.identity span b {
+  overflow-wrap: anywhere;
+}
+.face b {
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+  font-size: 9cqw;
+  max-width: 89%;
+}
+.hero p {
+  text-wrap: balance;
+}
+@media (max-width: 680px) {
+  .scopebar button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .scopebar {
+    padding-top: 12px;
+  }
+  .scopebar + .hint {
+    font-size: 13px;
+  }
+  article .identity {
+    min-height: 78px;
+  }
+}

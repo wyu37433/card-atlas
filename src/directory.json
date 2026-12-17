@@ -1,0 +1,4766 @@
+[
+  {
+    "id": "mp",
+    "name": "MPChat",
+    "status": "lead",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "云影卡",
+        false,
+        "10 USDT"
+      ],
+      [
+        "无界卡",
+        false,
+        "100 USDT"
+      ]
+    ],
+    "ref": "mp",
+    "detail": [
+      "官方列身份证件与人脸核验，42 项受限证件签发地未列中国。未确认仅凭大陆身份证即可获批。实体卡不直邮大陆。",
+      "Government ID and selfie required. China is absent from the 42 listed exclusions. Approval is not guaranteed. No physical delivery to mainland China."
+    ],
+    "sources": [
+      "https://help.mp.net/en/articles/15555863-which-countries-and-regions-cannot-open-an-mpcard-unsupported-regions-list",
+      "https://help.mp.net/zh-CN/articles/16392613"
+    ],
+    "open": "10 USDT+",
+    "indicative": "0%",
+    "monthly": 0,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "Alipay",
+      "WeChat Pay",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "新加坡区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "musewallet",
+    "name": "MuseWallet",
+    "status": "conflict",
+    "network": "Visa / Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "Global Nova Card",
+        false,
+        "10 USDT"
+      ],
+      [
+        "Elite Titan Card",
+        false,
+        "100 USDT"
+      ],
+      [
+        "Global Link Card",
+        false,
+        "10 USDT + $10"
+      ],
+      [
+        "Platinum TapGo Card",
+        true
+      ],
+      [
+        "Global Subscription Card - Limited",
+        false,
+        "35 USDT (25 + 10)"
+      ],
+      [
+        "Global Direct Card",
+        false,
+        "$35"
+      ],
+      [
+        "Elite Nova Card",
+        false,
+        "100 USDT"
+      ]
+    ],
+    "ref": "musewallet",
+    "detail": [
+      "MuseWallet 用户协议将中国大陆列入禁限范围。不要凭第三方开卡记录判断现行资格。",
+      "Mainland China appears in the restricted jurisdictions of the user agreement."
+    ],
+    "sources": [
+      "https://musewallet.io/Terms_of_Service_EN.html",
+      "https://www.musepay.io/"
+    ],
+    "open": "10 USDT+",
+    "indicative": "1–3.5%",
+    "uses": [],
+    "services": []
+  },
+  {
+    "id": "bybit",
+    "name": "Bybit",
+    "status": "conflict",
+    "network": "Visa / Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "台湾区",
+        false,
+        "$0"
+      ],
+      [
+        "格鲁吉亚区",
+        false,
+        "$0"
+      ],
+      [
+        "哈萨克斯坦区",
+        false,
+        "$0"
+      ]
+    ],
+    "ref": "bybit",
+    "detail": [
+      "Bybit 明列中国大陆为服务限制地区，持有身份证不改变所在地限制。",
+      "Bybit lists mainland China as a restricted jurisdiction."
+    ],
+    "sources": [
+      "https://www.bybit.com/en/help-center/article/Service-Restricted-Countries",
+      "https://www.bybit.com/en/help-center/article/FAQ-Bybit-Card-General-Inquiries"
+    ],
+    "open": 0,
+    "uses": [],
+    "services": []
+  },
+  {
+    "id": "roogoo",
+    "name": "Roogoo",
+    "status": "conflict",
+    "network": "Visa / Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "乐享 II 卡",
+        false,
+        "$4.99"
+      ],
+      [
+        "无界卡",
+        true
+      ],
+      [
+        "无境卡",
+        true
+      ],
+      [
+        "无限卡",
+        true
+      ],
+      [
+        "无限 II 卡",
+        false,
+        "$4.99"
+      ],
+      [
+        "乐享卡",
+        true
+      ],
+      [
+        "尊享卡",
+        true
+      ],
+      [
+        "尊享 I 卡",
+        false,
+        "$4.99"
+      ],
+      [
+        "精英卡",
+        true
+      ],
+      [
+        "精英 I 卡",
+        true
+      ],
+      [
+        "精英 II 卡",
+        true
+      ],
+      [
+        "智享卡",
+        true
+      ],
+      [
+        "随行卡",
+        false,
+        "$4.99"
+      ]
+    ],
+    "ref": "roogoo",
+    "detail": [
+      "Roogoo 用户协议将中国列为禁止地区，涉及公民及居民。",
+      "Roogoo lists China among prohibited jurisdictions, including citizenship and residence."
+    ],
+    "sources": [
+      "https://roogoo.com/en/agreement",
+      "https://help.roogoo.com/zh-CN/collections/19554198-卡片介绍"
+    ],
+    "open": "首卡免费",
+    "indicative": "0–1.6%",
+    "uses": [],
+    "services": []
+  },
+  {
+    "id": "gate",
+    "name": "Gate",
+    "status": "conflict",
+    "network": "Visa / Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "臻选卡",
+        false,
+        "50 USDT*"
+      ],
+      [
+        "AI 尊享卡",
+        false,
+        "50 USDT*"
+      ]
+    ],
+    "ref": "gate",
+    "detail": [
+      "Gate 将中国大陆列入限制地区，可能限制或禁止部分或全部服务。",
+      "Gate may restrict or prohibit some or all services in mainland China."
+    ],
+    "sources": [
+      "https://www.gate.com/zh/help/guide/faq/40959/restricted-locations/restricted-locations",
+      "https://www.gate.com/zh/help/gatecard/gc7/100745/gate-card-fee-rates-limits"
+    ],
+    "open": "需保证金",
+    "indicative": "1.5–1.7%",
+    "monthly": 0,
+    "uses": [],
+    "services": []
+  },
+  {
+    "id": "infini",
+    "name": "Infini",
+    "status": "passport",
+    "network": "Visa / Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "Infini Lite",
+        false
+      ],
+      [
+        "Infini Pro",
+        false
+      ],
+      [
+        "Infini Max",
+        false
+      ]
+    ],
+    "ref": "infini",
+    "requirements": [
+      "地址证明"
+    ],
+    "detail": [
+      "参考资料有护照及境外地址要求。企业 KYB 和旧版 KYC 有独立限制，不能据此推定个人资格。",
+      "Passport and overseas address may be required. Business and legacy checks have separate restrictions."
+    ],
+    "sources": [
+      "https://help.infini.money/en/articles/16211782-kyb-and-legacy-kyc-restricted-countries-and-regions",
+      "https://www.infini.money/"
+    ],
+    "open": "首卡免费",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "美区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "bitget",
+    "name": "Bitget Wallet",
+    "status": "passport",
+    "network": "Visa / Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "亚太 Visa 卡",
+        false
+      ],
+      [
+        "拉美蓝卡",
+        false
+      ]
+    ],
+    "ref": "bitget-wallet",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://web3.bitget.com/zh-CN/helpCenter/article/867"
+    ],
+    "open": null,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "Alipay",
+      "WeChat Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "新加坡区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "wirex-one",
+    "name": "Wirex One",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "wirex-one",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://wirexapp.com/"
+    ],
+    "open": "需首充",
+    "monthly": 0,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "新加坡区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "cashi",
+    "name": "Cashi",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cashi",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://help.cashi.com/en/articles/14524269-who-can-use-cashi",
+      "https://cashi.com/"
+    ],
+    "open": "需首充",
+    "indicative": "≈1%",
+    "monthly": 0,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Google Pay",
+      "Alipay",
+      "WeChat Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "DCS 亚太版",
+        false
+      ],
+      [
+        "Rain 国际版",
+        false
+      ]
+    ],
+    "ref": "jupiter",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://docs.jup.ag/user-docs/global/spend/jupiter-card"
+    ],
+    "open": 0,
+    "monthly": 0,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "新加坡区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "maya",
+    "name": "Maya",
+    "status": "passport",
+    "network": "Visa / Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "菲律宾",
+        false
+      ]
+    ],
+    "ref": "maya",
+    "requirements": [
+      "境外号码"
+    ],
+    "detail": [
+      "参考资料涉及菲律宾号码及护照，须确认当地居住及身份条件。",
+      "Check local eligibility, Philippine phone and passport requirements."
+    ],
+    "sources": [
+      "https://www.maya.ph/"
+    ],
+    "open": 0,
+    "indicative": "1.75%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Alipay",
+      "WeChat Pay",
+      "ChatGPT",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "dogpay",
+    "name": "DogPay",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "预算卡",
+        false
+      ]
+    ],
+    "ref": "dogpay",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://dogpay.com/us/cards"
+    ],
+    "open": "$10",
+    "monthly": 0,
+    "uses": [
+      "ai",
+      "daily"
+    ],
+    "services": [
+      "ChatGPT",
+      "Netflix",
+      "Spotify",
+      "美区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "wovia",
+    "name": "WOVIA",
+    "status": "other",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "AI 卡",
+        false
+      ],
+      [
+        "日常消费卡",
+        false
+      ],
+      [
+        "数字商务卡",
+        false
+      ]
+    ],
+    "ref": "wovia",
+    "detail": [
+      "仅凭邮箱注册不能证明免身份验证或有发卡资格。",
+      "Email registration does not establish eligibility for a card."
+    ],
+    "sources": [
+      "https://app.wovia.global/"
+    ],
+    "open": "$1",
+    "monthly": "$1",
+    "uses": [
+      "daily"
+    ],
+    "services": [
+      "Netflix",
+      "Spotify"
+    ]
+  },
+  {
+    "id": "scb",
+    "name": "渣打银行|Standard Chartered",
+    "status": "passport",
+    "network": "Visa / Mastercard",
+    "form": "借记卡",
+    "variants": [
+      [
+        "香港渣打",
+        false
+      ],
+      [
+        "新加坡渣打",
+        false
+      ],
+      [
+        "迪拜渣打",
+        false
+      ]
+    ],
+    "ref": "scb",
+    "detail": [
+      "香港、新加坡和阿联酋各有开户条件。护照、居住证明及资产要求按地区核对。",
+      "Hong Kong, Singapore and UAE have separate account and residency requirements."
+    ],
+    "sources": [
+      "https://www.sc.com/hk/zh/bank-with-us/multicurrency-debit-card/"
+    ],
+    "open": null,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "Alipay",
+      "WeChat Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "新加坡区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "payfun",
+    "name": "PayFun",
+    "status": "conflict",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "流光卡",
+        false,
+        "5 USDT"
+      ],
+      [
+        "黑曜卡",
+        false,
+        "5 / 100 USDT"
+      ]
+    ],
+    "ref": "payfun",
+    "detail": [
+      "PayFun 官方不支持的国家和地区清单列出中国，注册、身份核验和服务均可能受限。",
+      "PayFun lists China among unsupported countries for registration and service access."
+    ],
+    "sources": [
+      "https://www.payfun.com/post/unsupported-countries-regions",
+      "https://www.payfun.com/helpcenter"
+    ],
+    "open": "5 USDT+",
+    "indicative": "≈1–1.5%",
+    "monthly": 0,
+    "uses": [],
+    "services": []
+  },
+  {
+    "id": "poke",
+    "name": "PokePay",
+    "status": "conflict",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "香港",
+        false,
+        "5 / 88 USDT"
+      ]
+    ],
+    "ref": "pokepay",
+    "detail": [
+      "PokePay 英文官网将中国列为不提供服务的地区。第三方所列证件或签证要求不能取代地区限制。",
+      "PokePay lists China as a restricted jurisdiction. An additional visa does not establish eligibility."
+    ],
+    "sources": [
+      "https://www.pokepay.cc/en/",
+      "https://www.pokepay.cc/hk/faq.html"
+    ],
+    "open": null,
+    "monthly": 0,
+    "uses": [],
+    "services": []
+  },
+  {
+    "id": "etherfi-core",
+    "name": "ether.fi Cash",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-etherfi-core",
+    "requirements": [
+      "地址证明",
+      "境外号码"
+    ],
+    "sources": [
+      "https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available",
+      "https://www.ether.fi/cash"
+    ],
+    "open": 0,
+    "uses": [
+      "ai",
+      "daily"
+    ],
+    "services": [
+      "ChatGPT",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "plasma-one",
+    "name": "Plasma One",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-plasma-one",
+    "requirements": [
+      "地址证明",
+      "境外号码"
+    ],
+    "sources": [
+      "https://www.plasma.to/one"
+    ],
+    "open": 0,
+    "indicative": "≈0.5%",
+    "uses": [
+      "daily"
+    ],
+    "services": [
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "okx",
+    "name": "OKX Card",
+    "status": "passport",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-okx",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://www.okx.com/"
+    ],
+    "open": 0,
+    "monthly": 0,
+    "uses": [
+      "ai",
+      "daily"
+    ],
+    "services": [
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "binance",
+    "name": "Binance Card",
+    "status": "passport",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-binance",
+    "requirements": [
+      "地址证明"
+    ],
+    "open": 0,
+    "indicative": "≈1–2%",
+    "uses": [
+      "ai",
+      "daily"
+    ],
+    "services": [
+      "ChatGPT",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "coca",
+    "name": "Coca Card",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-coca",
+    "requirements": [
+      "地址证明",
+      "境外号码"
+    ],
+    "open": 0,
+    "uses": [
+      "ai",
+      "daily"
+    ],
+    "services": [
+      "ChatGPT",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "dtcpay",
+    "name": "dtcpay",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-dtcpay",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://dtcpay.com/"
+    ],
+    "open": 0,
+    "indicative": "≤1.6%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Google Pay",
+      "Alipay",
+      "WeChat Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "ethena-pay",
+    "name": "Ethena",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ethena-pay",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://pay.ethena.fi/"
+    ],
+    "open": 0,
+    "indicative": "≈1%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "美区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "hyperbeat",
+    "name": "Hyperbeat",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-hyperbeat",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://app.hyperbeat.org/dapp/pay"
+    ],
+    "open": 0,
+    "indicative": "≈0.4–1%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "美区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "kem",
+    "name": "Kem",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kem",
+    "sources": [
+      "https://kemapp.io/"
+    ],
+    "open": 0,
+    "indicative": "≈1–2%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "krak",
+    "name": "Krak",
+    "status": "passport",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-krak",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://www.kraken.com/krak/card"
+    ],
+    "open": 0,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "kraken",
+    "name": "Kraken",
+    "status": "passport",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kraken",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://www.kraken.com/features/crypto-card"
+    ],
+    "open": 0,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "lava",
+    "name": "Lava",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-lava",
+    "requirements": [
+      "境外号码"
+    ],
+    "sources": [
+      "https://www.lava.xyz/card"
+    ],
+    "open": 0,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "美区 Apple ID",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "pulsar",
+    "name": "Pulsar",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-pulsar",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://www.pulsar.money/"
+    ],
+    "open": 0,
+    "indicative": "≈1–1.5%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "solid",
+    "name": "Solid",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-solid",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://solid.xyz/"
+    ],
+    "open": 0,
+    "indicative": "≈1.5%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ]
+  },
+  {
+    "id": "biyapay",
+    "name": "BiyaPay",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "美国卡段",
+        false
+      ]
+    ],
+    "ref": "biyapay",
+    "detail": [
+      "参考资料列暂停新申请，复办时间请核对公告。",
+      "New applications reported paused. Check for reopening."
+    ],
+    "sources": [
+      "https://www.biyapay.com/zh/announcement/3-biyapay-updates/1137-notice-of-suspension-of-biyapay-easycard-applicati"
+    ]
+  },
+  {
+    "id": "starryblu",
+    "name": "Starryblu",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 / 实体卡",
+    "variants": [
+      [
+        "Starryblu 卡",
+        false
+      ]
+    ],
+    "ref": "starryblu",
+    "sources": [
+      "https://www.starryblu.com/"
+    ]
+  },
+  {
+    "id": "mexc",
+    "name": "MEXC 抹茶亚太卡",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "亚太卡",
+        false
+      ]
+    ],
+    "ref": "mexc",
+    "detail": [
+      "参考资料列亚太卡已停止服务，勿与全球卡混淆。",
+      "APAC service reported discontinued. Global card is separate."
+    ],
+    "sources": [
+      "https://www.mexc.com/announcements/article/mexc-apac-card-service-discontinuation-notice-17827791539730"
+    ],
+    "open": 0
+  },
+  {
+    "id": "mexc-new",
+    "name": "MEXC 全球卡",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mexc-new",
+    "sources": [
+      "https://www.mexc.com/"
+    ]
+  },
+  {
+    "id": "x",
+    "name": "X Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-x",
+    "open": 0,
+    "indicative": "0%"
+  },
+  {
+    "id": "redotpay",
+    "name": "Redotpay Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-redotpay",
+    "sources": [
+      "https://helpcenter.redotpay.com/en/articles/14254838-card-issuance-restrictions",
+      "https://www.redotpay.com/"
+    ],
+    "indicative": "1%"
+  },
+  {
+    "id": "cash-app",
+    "name": "Cash.app Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-cash-app",
+    "indicative": "3%"
+  },
+  {
+    "id": "elios",
+    "name": "Elios",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-elios",
+    "sources": [
+      "https://legal.raincards.xyz/legal/prohibitions"
+    ],
+    "open": 0
+  },
+  {
+    "id": "mexc-ether-fi",
+    "name": "MEXC Ether.fi Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mexc-ether-fi",
+    "open": "$10"
+  },
+  {
+    "id": "xplace",
+    "name": "Xplace Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-xplace",
+    "indicative": "0%"
+  },
+  {
+    "id": "kast",
+    "name": "Kast Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kast",
+    "sources": [
+      "https://kast.xyz/"
+    ]
+  },
+  {
+    "id": "tria",
+    "name": "Tria Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-tria",
+    "sources": [
+      "https://tria.so/"
+    ],
+    "indicative": "1%"
+  },
+  {
+    "id": "crypto-cash",
+    "name": "Crypto Cash Card",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-crypto-cash",
+    "open": "$50",
+    "indicative": "0%"
+  },
+  {
+    "id": "crypto",
+    "name": "Crypto.com",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-crypto",
+    "sources": [
+      "https://crypto.com/"
+    ]
+  },
+  {
+    "id": "cypher",
+    "name": "Cypher Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-cypher",
+    "sources": [
+      "https://cypherhq.io/"
+    ],
+    "indicative": "1.8%"
+  },
+  {
+    "id": "jeton",
+    "name": "Jeton Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-jeton"
+  },
+  {
+    "id": "metamask",
+    "name": "MetaMask",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-metamask",
+    "sources": [
+      "https://metamask.io/card"
+    ]
+  },
+  {
+    "id": "savo",
+    "name": "SAVO Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-savo",
+    "sources": [
+      "https://www.savvvo.com/"
+    ]
+  },
+  {
+    "id": "tuyo",
+    "name": "Tuyo Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-tuyo",
+    "indicative": "1%"
+  },
+  {
+    "id": "avici",
+    "name": "Avici Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-avici",
+    "sources": [
+      "https://avici.money/"
+    ],
+    "indicative": "0%"
+  },
+  {
+    "id": "coinbase",
+    "name": "Coinbase",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-coinbase",
+    "sources": [
+      "https://www.coinbase.com/"
+    ],
+    "indicative": "0%"
+  },
+  {
+    "id": "coinup",
+    "name": "Coinup Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-coinup",
+    "indicative": "0%"
+  },
+  {
+    "id": "solayer",
+    "name": "Solayer Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-solayer",
+    "sources": [
+      "https://solayer.org/"
+    ],
+    "indicative": "1.5%"
+  },
+  {
+    "id": "tap",
+    "name": "Tap Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-tap"
+  },
+  {
+    "id": "bitget-exchange",
+    "name": "Bitget Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitget",
+    "sources": [
+      "https://www.bitget.com/"
+    ]
+  },
+  {
+    "id": "blackcat",
+    "name": "Blackcat Card",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-blackcat",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "elite-nova-card",
+    "name": "Elite Nova Card (Physical)",
+    "status": "closed",
+    "network": "Visa",
+    "form": "实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-elite-nova-card",
+    "detail": [
+      "与 MuseWallet 子卡同名，发行渠道和限制需分别核对。",
+      "Name overlaps with a MuseWallet variant. Check the issuing channel separately."
+    ],
+    "sources": [
+      "https://www.musewallet.io/download"
+    ],
+    "open": "$100"
+  },
+  {
+    "id": "global-nova-card",
+    "name": "Global Nova Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-global-nova-card",
+    "detail": [
+      "与 MuseWallet 子卡同名，发行渠道和限制需分别核对。",
+      "Name overlaps with a MuseWallet variant. Check the issuing channel separately."
+    ],
+    "sources": [
+      "https://www.musewallet.io/download"
+    ]
+  },
+  {
+    "id": "airtm",
+    "name": "Airtm Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-airtm",
+    "indicative": "1%"
+  },
+  {
+    "id": "alien",
+    "name": "Alien Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-alien"
+  },
+  {
+    "id": "altitude",
+    "name": "Altitude Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-altitude",
+    "indicative": "≤1%"
+  },
+  {
+    "id": "amp-black",
+    "name": "Amp Black Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-amp-black",
+    "indicative": "1%"
+  },
+  {
+    "id": "anomapay",
+    "name": "Anomapay Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-anomapay"
+  },
+  {
+    "id": "antarctic-wallet",
+    "name": "Antarctic Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-antarctic-wallet"
+  },
+  {
+    "id": "arq",
+    "name": "Arq Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-arq",
+    "indicative": "0%"
+  },
+  {
+    "id": "avalanche",
+    "name": "Avalanche Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-avalanche",
+    "indicative": "1%"
+  },
+  {
+    "id": "avvio",
+    "name": "Avvio Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-avvio",
+    "indicative": "0%"
+  },
+  {
+    "id": "axiome-pay",
+    "name": "Axiome Pay Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-axiome-pay"
+  },
+  {
+    "id": "backpack",
+    "name": "Backpack Platinum Debit",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-backpack",
+    "sources": [
+      "https://backpack.app/"
+    ]
+  },
+  {
+    "id": "based",
+    "name": "Based Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-based",
+    "indicative": "0%"
+  },
+  {
+    "id": "beexpay",
+    "name": "BeeXpay",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-beexpay",
+    "sources": [
+      "https://beexpay.app/"
+    ],
+    "open": "$10"
+  },
+  {
+    "id": "belo",
+    "name": "Belo Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-belo",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "benpay",
+    "name": "Benpay Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-benpay",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "bing",
+    "name": "Bing Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bing",
+    "open": "$25",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "bingx",
+    "name": "Bingx Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bingx",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "bipa",
+    "name": "Bipa Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bipa"
+  },
+  {
+    "id": "biptap",
+    "name": "Biptap Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-biptap"
+  },
+  {
+    "id": "bitstore",
+    "name": "Bit.store Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitstore"
+  },
+  {
+    "id": "bit2me",
+    "name": "Bit2me Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bit2me",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "the-bitcoin-company",
+    "name": "Bitcoin Company Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-the-bitcoin-company",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "bitpanda",
+    "name": "Bitpanda Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitpanda"
+  },
+  {
+    "id": "bitpay",
+    "name": "Bitpay Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitpay",
+    "indicative": "3%"
+  },
+  {
+    "id": "bitrefill",
+    "name": "Bitrefill Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitrefill",
+    "indicative": "0%"
+  },
+  {
+    "id": "bitsa",
+    "name": "Bitsa Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitsa",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "bitstack",
+    "name": "Bitstack Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitstack",
+    "indicative": "≤1%"
+  },
+  {
+    "id": "bitwala",
+    "name": "Bitwala Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bitwala",
+    "indicative": "0%"
+  },
+  {
+    "id": "bleap",
+    "name": "Bleap Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bleap",
+    "indicative": "0%"
+  },
+  {
+    "id": "blofin",
+    "name": "Blofin Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-blofin",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "bonkx",
+    "name": "Bonkx Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bonkx"
+  },
+  {
+    "id": "brave-rewards",
+    "name": "Brave Rewards Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-brave-rewards"
+  },
+  {
+    "id": "brighty",
+    "name": "Brighty Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-brighty",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "bringin",
+    "name": "Bringin Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-bringin"
+  },
+  {
+    "id": "busha",
+    "name": "Busha Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-busha",
+    "indicative": "0%"
+  },
+  {
+    "id": "cardano",
+    "name": "Cardano Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-cardano",
+    "indicative": "0%"
+  },
+  {
+    "id": "cex-io",
+    "name": "Cex.io Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-cex-io",
+    "indicative": "1%"
+  },
+  {
+    "id": "coin98-fusion",
+    "name": "Coin98 Fusion Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-coin98-fusion"
+  },
+  {
+    "id": "coinjar",
+    "name": "Coinjar Card",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-coinjar",
+    "indicative": "≤2.99%"
+  },
+  {
+    "id": "coinw",
+    "name": "Coinw Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-coinw",
+    "indicative": "0%"
+  },
+  {
+    "id": "coinzoom",
+    "name": "Coinzoom Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-coinzoom"
+  },
+  {
+    "id": "crydit",
+    "name": "Crydit Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-crydit",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "cryptomus",
+    "name": "Cryptomus Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-cryptomus"
+  },
+  {
+    "id": "deblock",
+    "name": "Deblock Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-deblock"
+  },
+  {
+    "id": "decaf",
+    "name": "Decaf Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-decaf",
+    "indicative": "0%"
+  },
+  {
+    "id": "decard",
+    "name": "Decard Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-decard",
+    "indicative": "1.8%"
+  },
+  {
+    "id": "defi-com",
+    "name": "DeFi.com Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-defi-com",
+    "open": 0
+  },
+  {
+    "id": "dicard",
+    "name": "Dicard Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-dicard",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "dpt-oxygen",
+    "name": "DPT Oxygen Platinum Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-dpt-oxygen",
+    "sources": [
+      "https://dpt.xyz/"
+    ],
+    "indicative": "0%"
+  },
+  {
+    "id": "easy",
+    "name": "Easy Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-easy"
+  },
+  {
+    "id": "eb1",
+    "name": "EB1 Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-eb1",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "el-dorado",
+    "name": "El Dorado Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-el-dorado",
+    "indicative": "0%"
+  },
+  {
+    "id": "emoney",
+    "name": "Emoney Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-emoney",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "endl",
+    "name": "Endl Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-endl",
+    "indicative": "0%"
+  },
+  {
+    "id": "eversend",
+    "name": "Eversend Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-eversend"
+  },
+  {
+    "id": "exa",
+    "name": "Exa Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-exa",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "exodus",
+    "name": "Exodus Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-exodus"
+  },
+  {
+    "id": "extsy",
+    "name": "Extsy Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-extsy"
+  },
+  {
+    "id": "fasqon",
+    "name": "Fasqon Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-fasqon"
+  },
+  {
+    "id": "fasset",
+    "name": "Fasset Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-fasset"
+  },
+  {
+    "id": "fiat24",
+    "name": "Fiat24 Card",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-fiat24",
+    "indicative": "1%"
+  },
+  {
+    "id": "firma",
+    "name": "Firma Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-firma",
+    "indicative": "1%"
+  },
+  {
+    "id": "fiwind",
+    "name": "Fiwind Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-fiwind",
+    "indicative": "≤1.5%"
+  },
+  {
+    "id": "fizen",
+    "name": "Fizen Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-fizen",
+    "indicative": "1%"
+  },
+  {
+    "id": "fold",
+    "name": "Fold Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-fold"
+  },
+  {
+    "id": "fuse",
+    "name": "Fuse Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-fuse",
+    "indicative": "0%"
+  },
+  {
+    "id": "geme",
+    "name": "Geme Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-geme",
+    "indicative": "1%"
+  },
+  {
+    "id": "girin",
+    "name": "Girin Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-girin"
+  },
+  {
+    "id": "gluon",
+    "name": "Gluon Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-gluon"
+  },
+  {
+    "id": "gnosis-pay",
+    "name": "Gnosis Pay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-gnosis-pay",
+    "indicative": "0%"
+  },
+  {
+    "id": "gomining",
+    "name": "Gomining Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-gomining"
+  },
+  {
+    "id": "grey",
+    "name": "Grey Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-grey"
+  },
+  {
+    "id": "hana",
+    "name": "Hana Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-hana",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "haven",
+    "name": "Haven Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-haven"
+  },
+  {
+    "id": "hevn",
+    "name": "Hevn Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-hevn"
+  },
+  {
+    "id": "holyheld",
+    "name": "Holyheld Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-holyheld",
+    "indicative": "2.5%"
+  },
+  {
+    "id": "hurupay",
+    "name": "Hurupay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-hurupay",
+    "indicative": "0%"
+  },
+  {
+    "id": "hypurrfi",
+    "name": "Hypurrfi Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-hypurrfi",
+    "indicative": "≤1.5%"
+  },
+  {
+    "id": "imtoken",
+    "name": "Imtoken Card",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-imtoken",
+    "indicative": "≤1.5%"
+  },
+  {
+    "id": "interlace-infinity",
+    "name": "Interlace Infinity Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-interlace-infinity"
+  },
+  {
+    "id": "jam",
+    "name": "Jam Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-jam",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "kardpay",
+    "name": "Kardpay Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kardpay",
+    "open": "$29",
+    "indicative": "0%"
+  },
+  {
+    "id": "karma",
+    "name": "Karma Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-karma",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "karta",
+    "name": "Karta Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-karta",
+    "indicative": "3%"
+  },
+  {
+    "id": "kazepay",
+    "name": "Kazepay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kazepay"
+  },
+  {
+    "id": "keyflo",
+    "name": "Keyflo Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-keyflo"
+  },
+  {
+    "id": "keytom",
+    "name": "Keytom Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-keytom",
+    "indicative": "1.35%"
+  },
+  {
+    "id": "kite",
+    "name": "Kite Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kite",
+    "open": "$0"
+  },
+  {
+    "id": "kolan",
+    "name": "Kolan Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kolan",
+    "open": 0
+  },
+  {
+    "id": "kolo",
+    "name": "Kolo Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kolo",
+    "indicative": "0%"
+  },
+  {
+    "id": "kontigo",
+    "name": "Kontigo Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kontigo"
+  },
+  {
+    "id": "kosh",
+    "name": "Kosh Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kosh",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "kripi",
+    "name": "Kripi Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kripi",
+    "open": "$5"
+  },
+  {
+    "id": "kucard",
+    "name": "Ku Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-kucard",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "laso",
+    "name": "Laso Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-laso",
+    "open": 0,
+    "indicative": "0%"
+  },
+  {
+    "id": "ledger",
+    "name": "Ledger Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ledger",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-lemon"
+  },
+  {
+    "id": "lumo",
+    "name": "Lumo Debit Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-lumo",
+    "open": "$4.99"
+  },
+  {
+    "id": "lydian",
+    "name": "Lydian Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-lydian"
+  },
+  {
+    "id": "machines",
+    "name": "Machines Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-machines"
+  },
+  {
+    "id": "maxswap",
+    "name": "Maxswap Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-maxswap",
+    "open": "$50",
+    "indicative": "1%"
+  },
+  {
+    "id": "meow",
+    "name": "Meow Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-meow",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "mercuryo-spend",
+    "name": "Mercuryo Spend Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mercuryo-spend",
+    "indicative": "≤1%"
+  },
+  {
+    "id": "meru",
+    "name": "Meru Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-meru",
+    "indicative": "0%"
+  },
+  {
+    "id": "mine",
+    "name": "Mine Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mine"
+  },
+  {
+    "id": "minipay",
+    "name": "Minipay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-minipay"
+  },
+  {
+    "id": "mobilum",
+    "name": "Mobilum Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mobilum",
+    "indicative": "≤2.5%"
+  },
+  {
+    "id": "moneygram",
+    "name": "MoneyGram Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-moneygram"
+  },
+  {
+    "id": "moonwell",
+    "name": "Moonwell Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-moonwell",
+    "indicative": "≤1.5%"
+  },
+  {
+    "id": "morse",
+    "name": "Morse Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-morse",
+    "indicative": "0%"
+  },
+  {
+    "id": "moto",
+    "name": "Moto Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-moto",
+    "indicative": "0%"
+  },
+  {
+    "id": "mpay",
+    "name": "Mpay Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mpay",
+    "open": "$4.99"
+  },
+  {
+    "id": "mpcvault",
+    "name": "Mpcvault Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mpcvault",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "mxi",
+    "name": "Mxi Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-mxi"
+  },
+  {
+    "id": "naka",
+    "name": "Naka Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-naka",
+    "indicative": "1.25%"
+  },
+  {
+    "id": "neobankless",
+    "name": "Nbs. Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-neobankless",
+    "indicative": "0.5%"
+  },
+  {
+    "id": "nebeus",
+    "name": "Nebeus Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-nebeus",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "nexo",
+    "name": "Nexo Card",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-nexo",
+    "indicative": "≤2.5%"
+  },
+  {
+    "id": "noones",
+    "name": "Noones Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-noones",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "nsave",
+    "name": "Nsave Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-nsave",
+    "indicative": "≤1.5%"
+  },
+  {
+    "id": "odix",
+    "name": "Odix Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-odix"
+  },
+  {
+    "id": "offgrid",
+    "name": "Offgrid Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-offgrid",
+    "indicative": "0%"
+  },
+  {
+    "id": "offramp",
+    "name": "Offramp Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-offramp"
+  },
+  {
+    "id": "og",
+    "name": "Og Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-og"
+  },
+  {
+    "id": "onboard",
+    "name": "Onboard Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-onboard"
+  },
+  {
+    "id": "oobit",
+    "name": "Oobit Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-oobit",
+    "indicative": "1%"
+  },
+  {
+    "id": "oppiwallet",
+    "name": "OppiWallet Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-oppiwallet",
+    "open": "$5"
+  },
+  {
+    "id": "orbitx",
+    "name": "Orbitx Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-orbitx",
+    "indicative": "2%"
+  },
+  {
+    "id": "osmosis-pay",
+    "name": "Osmosis Pay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-osmosis-pay",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "paybis",
+    "name": "Paybis Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-paybis"
+  },
+  {
+    "id": "payy",
+    "name": "Payy Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-payy",
+    "indicative": "≤1%"
+  },
+  {
+    "id": "peanut",
+    "name": "Peanut Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-peanut",
+    "open": 0
+  },
+  {
+    "id": "pengu",
+    "name": "Pengu Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-pengu",
+    "indicative": "≤1.75%"
+  },
+  {
+    "id": "pera",
+    "name": "Pera Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-pera"
+  },
+  {
+    "id": "pexx",
+    "name": "Pexx Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-pexx",
+    "indicative": "2.6%"
+  },
+  {
+    "id": "phantom-cash",
+    "name": "Phantom Cash Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-phantom-cash",
+    "indicative": "0%"
+  },
+  {
+    "id": "picnic",
+    "name": "Picnic Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-picnic"
+  },
+  {
+    "id": "pintopay",
+    "name": "Pintopay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-pintopay"
+  },
+  {
+    "id": "pionex",
+    "name": "Pionex Card",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-pionex",
+    "indicative": "1%"
+  },
+  {
+    "id": "plutus",
+    "name": "Plutus Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-plutus",
+    "indicative": "≤2.5%"
+  },
+  {
+    "id": "privacy-gateway",
+    "name": "Privacy Gateway Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-privacy-gateway"
+  },
+  {
+    "id": "pyra",
+    "name": "Pyra Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-pyra",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "qbit",
+    "name": "Qbit Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-qbit"
+  },
+  {
+    "id": "rapidz",
+    "name": "Rapidz Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-rapidz",
+    "indicative": "≤2.5%"
+  },
+  {
+    "id": "raycash",
+    "name": "Raycash Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-raycash",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "ready",
+    "name": "Ready Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ready",
+    "indicative": "1%"
+  },
+  {
+    "id": "reah",
+    "name": "Reah Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-reah"
+  },
+  {
+    "id": "rebind",
+    "name": "Rebind Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-rebind",
+    "indicative": "0%"
+  },
+  {
+    "id": "revolut",
+    "name": "Revolut Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-revolut-crypto",
+    "indicative": "0%"
+  },
+  {
+    "id": "revuto",
+    "name": "Revuto Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-revuto"
+  },
+  {
+    "id": "ripio",
+    "name": "Ripio Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ripio",
+    "indicative": "0.5%"
+  },
+  {
+    "id": "rizon",
+    "name": "Rizon Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-rizon",
+    "indicative": "≤2.5%"
+  },
+  {
+    "id": "robinhood",
+    "name": "Robinhood Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-robinhood",
+    "indicative": "0%"
+  },
+  {
+    "id": "ruvo",
+    "name": "Ruvo Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ruvo",
+    "indicative": "1%"
+  },
+  {
+    "id": "safepal",
+    "name": "Safepal Card",
+    "status": "closed",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-safepal",
+    "sources": [
+      "https://www.safepal.com/"
+    ],
+    "indicative": "1%"
+  },
+  {
+    "id": "sana",
+    "name": "Sana Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-sana",
+    "indicative": "≤6%"
+  },
+  {
+    "id": "satpay",
+    "name": "Satpay Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-satpay"
+  },
+  {
+    "id": "secondfi",
+    "name": "Secondfi Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-secondfi"
+  },
+  {
+    "id": "shakepay",
+    "name": "Shakepay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-shakepay",
+    "indicative": "3%"
+  },
+  {
+    "id": "simple",
+    "name": "Simple Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-simple",
+    "indicative": "≤2.5%"
+  },
+  {
+    "id": "slash",
+    "name": "Slash Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-slash",
+    "indicative": "1%"
+  },
+  {
+    "id": "slush",
+    "name": "Slush Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-slush"
+  },
+  {
+    "id": "solcard",
+    "name": "Solcard",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-solcard",
+    "open": "$10",
+    "indicative": "2%"
+  },
+  {
+    "id": "solflare",
+    "name": "Solflare Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-solflare",
+    "indicative": "1%"
+  },
+  {
+    "id": "spenda",
+    "name": "Spenda Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-spenda"
+  },
+  {
+    "id": "spritz",
+    "name": "Spritz Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-spritz",
+    "indicative": "0%"
+  },
+  {
+    "id": "stables",
+    "name": "Stables Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-stables",
+    "indicative": "2%"
+  },
+  {
+    "id": "stack",
+    "name": "Stack Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-stack",
+    "open": 0
+  },
+  {
+    "id": "startale",
+    "name": "Startale Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-startale"
+  },
+  {
+    "id": "stealf",
+    "name": "Stealf Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-stealf"
+  },
+  {
+    "id": "swissborg",
+    "name": "Swissborg Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-swissborg",
+    "indicative": "0.99%"
+  },
+  {
+    "id": "swissquote",
+    "name": "Swissquote Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-swissquote",
+    "indicative": "0.95%"
+  },
+  {
+    "id": "takenos",
+    "name": "Takenos Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-takenos"
+  },
+  {
+    "id": "tangem",
+    "name": "Tangem Pay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-tangem",
+    "indicative": "0%"
+  },
+  {
+    "id": "tevau",
+    "name": "Tevau Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-tevau",
+    "open": "$20"
+  },
+  {
+    "id": "thorwallet",
+    "name": "Thorwallet Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-thorwallet",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "tp",
+    "name": "Token Pocket Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-tp",
+    "indicative": "0%"
+  },
+  {
+    "id": "tonhub",
+    "name": "Tonhub Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-tonhub",
+    "indicative": "≤3%"
+  },
+  {
+    "id": "topnod",
+    "name": "Topnod Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-topnod",
+    "indicative": "1%"
+  },
+  {
+    "id": "trade-republic",
+    "name": "Trade Republic Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-trade-republic",
+    "indicative": "0%"
+  },
+  {
+    "id": "trocador",
+    "name": "Trocador Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-trocador",
+    "open": "$2"
+  },
+  {
+    "id": "trustee",
+    "name": "Trustee Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-trustee",
+    "indicative": "0%"
+  },
+  {
+    "id": "txbfi",
+    "name": "Txbfi Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-txbfi",
+    "indicative": "0.6%"
+  },
+  {
+    "id": "uglycash",
+    "name": "Uglycash Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-uglycash",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "ultimopay",
+    "name": "Ultimopay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ultimopay",
+    "indicative": "0.75%"
+  },
+  {
+    "id": "upay",
+    "name": "Upay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-upay",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "ur",
+    "name": "Ur Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ur",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "utorg-crypto",
+    "name": "Utorg Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-utorg-crypto",
+    "indicative": "0%"
+  },
+  {
+    "id": "uuwallet",
+    "name": "UU Wallet Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-uuwallet",
+    "sources": [
+      "https://www.uuwallet.com/"
+    ]
+  },
+  {
+    "id": "veera",
+    "name": "Veera Card",
+    "status": "unknown",
+    "network": "",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-veera"
+  },
+  {
+    "id": "veil",
+    "name": "Veil Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-veil"
+  },
+  {
+    "id": "volet",
+    "name": "Volet Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-volet"
+  },
+  {
+    "id": "vpay",
+    "name": "Vpay Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-vpay",
+    "indicative": "0%"
+  },
+  {
+    "id": "wallbit",
+    "name": "Wallbit Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-wallbit"
+  },
+  {
+    "id": "wavecard",
+    "name": "Wavecard",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-wavecard",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "wayex",
+    "name": "Wayex Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-wayex",
+    "indicative": "1.5%"
+  },
+  {
+    "id": "western-union-stablecard",
+    "name": "Western Union Stablecard",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-western-union-stablecard",
+    "open": 0
+  },
+  {
+    "id": "whitebit",
+    "name": "Whitebit Nova Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-whitebit",
+    "indicative": "1%"
+  },
+  {
+    "id": "whop",
+    "name": "Whop Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-whop",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "winity",
+    "name": "Winity Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-winity",
+    "open": 0
+  },
+  {
+    "id": "wise",
+    "name": "Wise Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-wise",
+    "indicative": "0.5%"
+  },
+  {
+    "id": "xhype",
+    "name": "Xhype Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-xhype"
+  },
+  {
+    "id": "xportal",
+    "name": "Xportal Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-xportal"
+  },
+  {
+    "id": "xspa",
+    "name": "XSPA Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-xspa"
+  },
+  {
+    "id": "xverse",
+    "name": "Xverse Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-xverse"
+  },
+  {
+    "id": "ypt",
+    "name": "YPT Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-ypt",
+    "indicative": "≤1.2%"
+  },
+  {
+    "id": "zap",
+    "name": "Zar Card",
+    "status": "unknown",
+    "network": "",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-zap"
+  },
+  {
+    "id": "zeal",
+    "name": "Zeal Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-zeal",
+    "indicative": "0%"
+  },
+  {
+    "id": "zebec",
+    "name": "Zebec Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-zebec"
+  },
+  {
+    "id": "zen",
+    "name": "Zen Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-zen",
+    "indicative": "0.60%"
+  },
+  {
+    "id": "zoomex",
+    "name": "Zoomex Card",
+    "status": "unknown",
+    "network": "Mastercard",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-zoomex",
+    "indicative": "≤2%"
+  },
+  {
+    "id": "zypto",
+    "name": "Zypto Card",
+    "status": "unknown",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-zypto",
+    "indicative": "1.75%"
+  }
+]

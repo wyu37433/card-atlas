@@ -1,5 +1,6 @@
 export const initial = {
   q: "",
+  scope: "",
   region: "",
   network: "",
   type: "",
@@ -14,6 +15,8 @@ export const match = (c, f, saved) => {
   const words = [
     c.name,
     c.network,
+    ...(c.variants || []).map((v) => v[0]),
+    c.status === "conflict" ? "受限" : "",
     c.id,
     c.region,
     { CN: "中国大陆", UK: "英国", EU: "欧洲", AP: "亚太", US: "美国" }[
@@ -31,6 +34,18 @@ export const match = (c, f, saved) => {
     .join(" ")
     .toLowerCase();
   return (
+    (!f.scope ||
+      (f.scope === "directory"
+        ? !!c.ref
+        : f.scope === "identity"
+          ? ["lead", "plus", "conflict"].includes(c.status)
+          : f.scope === "restricted"
+            ? ["closed", "conflict"].includes(c.status)
+            : f.scope === "domestic"
+              ? c.region === "CN"
+              : f.scope === "unknown"
+                ? ["unknown", "other"].includes(c.status)
+                : f.scope === c.status)) &&
     (!f.free || c.open === 0) &&
     (!f.onlySaved || saved.includes(c.id)) &&
     (!f.region || c.region === f.region) &&
@@ -48,7 +63,12 @@ export const match = (c, f, saved) => {
 };
 export function sortBy(key) {
   const n = (c) =>
-    typeof c[key] === "number" ? c[key] : parseFloat(c[key]) || Infinity;
+    typeof c[key] === "number"
+      ? c[key]
+      : key === "open" &&
+          /^(?:[$])?[0-9.]+(?: USDT)?[+]?$/u.test(String(c[key]))
+        ? parseFloat(String(c[key]).replace("$", ""))
+        : Infinity;
   return (a, b) =>
     key === "name"
       ? a.name.localeCompare(b.name)

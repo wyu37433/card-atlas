@@ -1,4 +1,4 @@
-export const cards = [
+const original = [
   {
     id: "bybit",
     name: "Bybit",
@@ -276,3 +276,131 @@ export const cards = [
     ],
   },
 ];
+
+import directory from "./directory.json" with { type: "json" };
+const ids = new Set(directory.map((item) => item.id));
+const fallback = {
+  passport: [
+    "第三方记录需要护照，居住地与证件要求须另核对。",
+    "Passport reported. Verify residency separately.",
+  ],
+  closed: [
+    "第三方列为大陆受限或暂停办理，未确认恢复，请勿据此提交资料。",
+    "Reported restricted or suspended. No confirmed reopening.",
+  ],
+  unknown: [
+    "暂未查到大陆居民可申请的可靠证据。",
+    "Mainland resident eligibility is unconfirmed.",
+  ],
+};
+const explanations = {
+  mp: [
+    "云影与无界开卡费不同。卡组织汇率不含另计的交易费。实体卡寄送与大陆线下消费另有限制。",
+    "Issuance varies by tier. Transaction fees may apply separately. Delivery and in-person use are restricted.",
+  ],
+  musewallet: [
+    "不同卡种分开核算。订阅卡 35 USDT 中含预存余额 25 USDT。",
+    "Different tiers have different costs. The 35 USDT subscription tier includes 25 USDT in balance.",
+  ],
+  roogoo: [
+    "参考价按非首卡列示，首张虚拟卡或减免，保证金及月费按卡种另计。",
+    "Reference prices exclude first-card discounts, deposits and monthly fees.",
+  ],
+  gate: [
+    "星号是保证金参考值，非开卡费。不同卡种非美元交易有不同费率。",
+    "The asterisk identifies a deposit, not an issuance fee. FX pricing depends on the tier.",
+  ],
+  payfun: [
+    "流光与黑曜有不同版本。斜杠前后分别为虚拟和实体卡参考价，活动减免需单独确认。",
+    "Prices separated by a slash indicate virtual and physical tiers. Confirm promotional waivers.",
+  ],
+  "wirex-one": [
+    "参考资料列首充约 $50，充值和发卡费需分别核算。",
+    "Reported initial funding of $50. Confirm issuance charges separately.",
+  ],
+  cashi: [
+    "参考资料列首充约 $5。充值余额与开卡费不同。",
+    "Reported initial funding of $5. Confirm issuance charges separately.",
+  ],
+};
+const docNames = {
+  地址证明: "address proof",
+  境外号码: "overseas phone",
+  签证: "visa",
+};
+function entry(item) {
+  const existing = original.find((c) => c.id === item.id);
+  const { status, id, requirements = [] } = item;
+  const docs =
+    status === "passport"
+      ? ["passport"]
+      : ["lead", "conflict", "plus"].includes(status)
+        ? ["id"]
+        : [];
+  const eligibility = item.detail || fallback[status];
+  const notes = explanations[id] || [
+    "费用仅供查阅，空缺项不能按零计算。请核实对应市场、身份要求、费用和当前服务状态。",
+    "Check current terms, fees, availability and market. Unknown fees do not mean free.",
+  ];
+  const c = {
+    region: "CHECK",
+    type: "unverified",
+    uses: [],
+    monthly: null,
+    fx: null,
+    open: null,
+    ...item,
+    ...existing,
+  };
+  c.documents = [...new Set([...docs, ...(existing?.documents || [])])];
+  c.services = [
+    ...new Set([...(item.services || []), ...(existing?.services || [])]),
+  ];
+  c.uses = [...new Set([...(item.uses || []), ...(existing?.uses || [])])];
+  c.eligibility = eligibility.map(
+    (s, i) =>
+      s +
+      (requirements.length
+        ? i
+          ? " Also check " +
+            requirements.map((x) => docNames[x]).join(", ") +
+            "."
+          : " 另核对" + requirements.join("、") + "。"
+        : "") +
+      (existing ? " " + existing.eligibility[i] : ""),
+  );
+  c.notes = existing?.notes || notes;
+  c.reference = "https://cardwiki.net/card/" + item.ref + "/";
+  c.sources = [
+    ...new Set([
+      ...(item.sources || []),
+      ...(existing?.sources || []),
+      c.reference,
+    ]),
+  ];
+  return c;
+}
+const priority = [
+  "mp",
+  "boc",
+  "ccb",
+  "icbc",
+  "payfun",
+  "poke",
+  "musewallet",
+  "bybit",
+  "roogoo",
+  "gate",
+  "infini",
+  "bitget",
+  "wise",
+  "monzo",
+  "revolut",
+  "starling",
+];
+const position = (c) =>
+  priority.includes(c.id) ? priority.indexOf(c.id) : priority.length;
+export const cards = [
+  ...directory.map(entry),
+  ...original.filter((c) => !ids.has(c.id)),
+].sort((a, b) => position(a) - position(b));

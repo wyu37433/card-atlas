@@ -38,7 +38,8 @@ document.documentElement.lang = en ? "en" : "zh-CN";
 const name = (c) =>
   c.name.includes("|")
     ? c.name.split("|")[lang]
-    : c.name + (en || c.id === "bitget" ? "" : " 卡");
+    : c.name +
+      (en || /card|卡$/i.test(c.name) || c.id === "bitget" ? "" : " 卡");
 const regions = {
   CN: t("中国大陆", "Mainland China"),
   UK: t("英国", "UK"),
@@ -47,7 +48,25 @@ const regions = {
   AP: t("亚太部分地区", "Selected APAC"),
   CHECK: t("地区待核实", "Check region"),
 };
+const badges = {
+  lead: t("身份证线索 · 待确认", "ID reported · verify"),
+  plus: t("身份证 + 其他材料", "ID + documents"),
+  conflict: t("官方条款限制", "Terms restrict access"),
+  closed: t("受限或停办", "Restricted / paused"),
+  passport: t("护照线索", "Passport reported"),
+  unknown: t("大陆资格未核实", "Mainland unverified"),
+  other: t("认证要求待核", "Verify ID rules"),
+};
+const scopes = {
+  identity: t("大陆身份证线索", "Mainland ID leads"),
+  domestic: t("境内银行", "Local banks"),
+  passport: t("护照线索", "Passport leads"),
+  restricted: t("受限或停办", "Restrictions"),
+  unknown: t("待核实", "Unverified"),
+  directory: t("原站收录", "Reference index"),
+};
 const types = {
+  unverified: t("类别待核", "Unverified type"),
   credit: t("数字信用卡", "Digital credit"),
   debit: t("虚拟借记卡", "Virtual debit"),
   crypto: t("数字资产卡", "Crypto card"),
@@ -75,6 +94,20 @@ const fees = {
 const unknown = t("待核实", "Unverified");
 function format(c, k) {
   const v = c[k];
+  if (!en && v === "需首充") return "需首充";
+  if (en && typeof v === "string" && v !== "annual")
+    return (
+      { 需首充: "Fund first", 需保证金: "Deposit", 首卡免费: "First free" }[
+        v
+      ] || v
+    );
+  if (
+    k === "fx" &&
+    v == null &&
+    c.indicative &&
+    !["wise", "crypto", "revolut"].includes(c.id)
+  )
+    return c.indicative;
   if (v === "annual") return t("按年计", "Annual");
   if (k === "fx")
     return v != null
@@ -108,6 +141,13 @@ const controls = {
       Alipay: t("支付宝", "Alipay"),
       "WeChat Pay": t("微信支付", "WeChat Pay"),
       PayPal: "PayPal",
+      ChatGPT: "ChatGPT",
+      Claude: "Claude",
+      Netflix: "Netflix",
+      Spotify: "Spotify",
+      "美区 Apple ID": "Apple ID US",
+      "新加坡区 Apple ID": "Apple ID SG",
+      "Telegram 会员": "Telegram Premium",
     },
   ],
 };
@@ -125,7 +165,11 @@ function read() {
       else if (
         k === "q" ||
         Object.hasOwn(
-          { scene: scenes, sort: { default: 1, name: 1, open: 1, fx: 1 } }[k] ||
+          {
+            scope: scopes,
+            scene: scenes,
+            sort: { default: 1, name: 1, open: 1, fx: 1 },
+          }[k] ||
             controls[k]?.[1] ||
             {},
           v,
@@ -180,7 +224,31 @@ function Select({ value, onChange, options, label, placeholder }) {
 }
 function Face({ c }) {
   return (
-    <div aria-hidden className={"face " + c.id}>
+    <div
+      aria-hidden
+      className={"face " + c.id}
+      style={
+        c.ref &&
+        ![
+          "bybit",
+          "wise",
+          "revolut",
+          "poke",
+          "bitget",
+          "crypto",
+          "coinbase",
+        ].includes(c.id)
+          ? {
+              backgroundImage:
+                "linear-gradient(125deg,hsl(" +
+                ((c.id.charCodeAt(0) * 23 + c.id.length * 27) % 360) +
+                " 52% 42%),hsl(" +
+                ((c.id.charCodeAt(0) * 23 + c.id.length * 27 + 32) % 360) +
+                " 68% 17%))",
+            }
+          : undefined
+      }
+    >
       <b>
         {{
           icbc: "ICBC",
@@ -188,14 +256,22 @@ function Face({ c }) {
           boc: "BOC",
           bybit: "BYBⅠT",
           wise: "➤WISE",
-        }[c.id] || c.name}
+        }[c.id] ||
+          c.name
+            .split("|")[0]
+            .replace(/ Card$/i, "")
+            .slice(0, 16)}
       </b>
       <i />
       {c.network === "Mastercard" ? (
         <em />
       ) : (
         <strong>
-          {c.network.startsWith("UnionPay") ? "UnionPay" : "VISA"}
+          {c.network.startsWith("UnionPay")
+            ? "UnionPay"
+            : c.network === "Visa"
+              ? "VISA"
+              : ""}
         </strong>
       )}
     </div>
@@ -236,8 +312,10 @@ function Tile({ c, ctx }) {
           <Face c={c} />
           <span>
             <b>{name(c)}</b>
-            <small>{c.network}</small>
-            <small>{regions[c.region]}</small>
+            <small>{c.network || unknown}</small>
+            <small className={"badge " + c.status}>
+              {badges[c.status] || regions[c.region]}
+            </small>
           </span>
         </button>
         <button
@@ -348,56 +426,95 @@ function Out({ href, children }) {
 }
 function Detail({ c, ctx }) {
   const [fee, set] = useState(c.fx ?? "");
-  const partner = site.partners[c.id];
+  const partner = !c.ref && site.partners[c.id];
   return (
     <Modal title={name(c)} close={ctx.close}>
       <div className="identity intro">
         <Face c={c} />
         <span>
           <b>{regions[c.region]}</b>
-          {types[c.type]} · {c.network}
+          {c.form
+            ? en
+              ? { 虚拟卡: "Virtual", 实体卡: "Physical", 借记卡: "Debit" }[
+                  c.form
+                ] || "Virtual / physical"
+              : c.form
+            : types[c.type]}{" "}
+          · {c.network || unknown}
         </span>
       </div>
       <Metrics c={c} />
-      <h3>{t("申请条件", "Eligibility")}</h3>
+      <h3>
+        {t("申请条件", "Eligibility")}{" "}
+        {c.ref && (
+          <span className={"badge " + c.status}> · {badges[c.status]}</span>
+        )}
+      </h3>
       <p>{text(c, "eligibility")}</p>
-      {c.services && (
+      {c.variants?.length > 0 && c.variants[0][0] !== "标准" && (
+        <div className="versions">
+          <h3>{t("卡种与地区", "Variants and markets")}</h3>
+          {c.variants.map(([v, blocked, price]) => (
+            <div className="row" key={v}>
+              <span>{v}</span>
+              <b>{blocked ? t("受限或停办", "Restricted") : price || "—"}</b>
+            </div>
+          ))}
+          <small>
+            {t(
+              "第三方开卡参考价，未核实项显示为横线。",
+              "Indicative issuance costs. Dash means unverified.",
+            )}
+          </small>
+        </div>
+      )}
+      {c.services?.length > 0 && (
         <p>
           {t("支付平台", "Wallets")} ·{" "}
           {c.services.map((x) => controls.service[1][x]).join(" / ")}
         </p>
       )}
+      {c.ref && (
+        <small>
+          {t(
+            "卡种、费用和使用场景含第三方资料，未逐卡实测。证件可用不代表居住地符合要求。",
+            "Includes third-party reports, not tested. ID acceptance does not establish residency eligibility.",
+          )}
+        </small>
+      )}
       <h3>{t("费用与使用", "Costs and use")}</h3>
       <p>{text(c, "notes")}</p>
       {c.uses.includes("ai") && <p>{aiNote}</p>}
-      <details className="steps">
-        <summary>{t("申请前核对清单", "Application checklist")}</summary>
-        <ol>
-          <li>{text(c, "eligibility")}</li>
-          <li>
-            {c.type === "physical"
-              ? t(
-                  "请在网点确认可办理的卡组织、币种和取现限额。",
-                  "Confirm network, currencies and ATM limits at a branch.",
-                )
-              : t(
-                  "在官方渠道核对卡种、费用与身份材料，再由本人完成验证。",
-                  "Check card tier, fees and ID requirements, then complete verification through the provider.",
-                )}
-          </li>
-          <li>
-            {t(
-              "核对交易限额、账单地址和安全验证方式。开启交易提醒，先测试一笔小额付款。",
-              "Confirm limits, billing address and security settings. Enable alerts and test a small payment.",
-            )}
-          </li>
-        </ol>
-        {c.tutorial && (
-          <Out href={c.tutorial}>
-            {t("查看图文或视频教程", "View tutorial")}
-          </Out>
-        )}
-      </details>
+      {!c.ref && (
+        <details className="steps">
+          <summary>{t("申请前核对清单", "Application checklist")}</summary>
+          <ol>
+            <li>{text(c, "eligibility")}</li>
+            <li>
+              {c.type === "physical"
+                ? t(
+                    "请在网点确认可办理的卡组织、币种和取现限额。",
+                    "Confirm network, currencies and ATM limits at a branch.",
+                  )
+                : t(
+                    "在官方渠道核对卡种、费用与身份材料，再由本人完成验证。",
+                    "Check card tier, fees and ID requirements, then complete verification through the provider.",
+                  )}
+            </li>
+            <li>
+              {t(
+                "核对交易限额、账单地址和安全验证方式。开启交易提醒，先测试一笔小额付款。",
+                "Confirm limits, billing address and security settings. Enable alerts and test a small payment.",
+              )}
+            </li>
+          </ol>
+          {c.tutorial && (
+            <Out href={c.tutorial}>
+              {t("查看图文或视频教程", "View tutorial")}
+            </Out>
+          )}
+        </details>
+      )}
       <section className="calc">
         <h3>{t("外汇费试算", "FX calculator")}</h3>
         <Spend {...ctx} />
@@ -433,9 +550,11 @@ function Detail({ c, ctx }) {
       <div className="sources">
         {c.sources.map((s, i) => (
           <Out key={s} href={s}>
-            {i
-              ? t("补充资料", "More info")
-              : t("查看官方说明", "Official terms")}
+            {s === c.reference
+              ? t("CardWiki 资料", "CardWiki source")
+              : i
+                ? t("补充资料", "More info")
+                : t("查看官方说明", "Official terms")}
           </Out>
         ))}
       </div>
@@ -633,7 +752,7 @@ function Ranking({ ctx }) {
       </p>
       <div className="sources">
         {cards
-          .filter((c) => c.fx == null)
+          .filter((c) => c.fx == null && (!c.ref || c.region !== "CHECK"))
           .map((c) => (
             <button key={c.id} onClick={() => ctx.open(c)}>
               {name(c)}
@@ -702,6 +821,8 @@ function Guide() {
 }
 function App() {
   const [{ f, page, detail }, set] = useState(read);
+  const [limit, setLimit] = useState(24);
+  useEffect(() => setLimit(24), [f]);
   const [filters, show] = useState(
       () => Object.keys(controls).some((k) => f[k]) || f.onlySaved || f.free,
     ),
@@ -866,7 +987,7 @@ function App() {
               <h1>{t("虚拟卡探索指南", "Explore virtual cards")}</h1>
               <p>
                 {t(
-                  "按使用场景、申请条件和费用，找到适合你的卡。",
+                  "先核对证件和居住地，再比较卡种与费用。",
                   "Compare use cases, eligibility and fees.",
                 )}
               </p>
@@ -886,14 +1007,14 @@ function App() {
                   value={f.q}
                   onChange={(e) => change({ q: e.target.value })}
                   placeholder={t(
-                    "搜索卡片（如 Bybit、Wise、支付宝…）",
+                    "搜索卡名、卡种或支付平台",
                     "Search cards, wallets, networks…",
                   )}
                 />
               </form>
               <small>
                 {t(
-                  "按 / 快速搜索，按 Enter 查看结果",
+                  "按 / 搜索 · 资料仅供核对，不代办开卡",
                   "Press / to search or Enter for results",
                 )}
               </small>
@@ -925,6 +1046,35 @@ function App() {
                 {active || ""}
               </button>
             </section>
+            <div className="scopebar">
+              {[["", t("不限证件", "All")], ...Object.entries(scopes)].map(
+                ([value, title]) => (
+                  <button
+                    key={value}
+                    aria-pressed={f.scope === value}
+                    onClick={() => change({ ...initial, scope: value })}
+                  >
+                    {title}
+                    <span>
+                      {
+                        cards.filter((c) =>
+                          match(c, { ...initial, scope: value }, []),
+                        ).length
+                      }
+                    </span>
+                  </button>
+                ),
+              )}
+            </div>
+            {f.scope === "identity" && (
+              <p className="hint">
+                <Info />
+                {t(
+                  "原站列出 7 个身份证线索。1 个待确认，6 个有官方地区限制。均不代表仅凭身份证可以开卡。",
+                  "7 reports: one unconfirmed and six restricted. None guarantee approval.",
+                )}
+              </p>
+            )}
             {filters && (
               <section className="filter">
                 {Object.entries(controls).map(([k, [label, options]]) => (
@@ -960,7 +1110,7 @@ function App() {
               <p className="hint" style={{ marginTop: 14 }}>
                 <Info />
                 {t(
-                  "仅列出公开材料提及该证件或平台的卡片。证件要求因市场而异，还需确认实际居住地和账户资格。",
+                  "含第三方资料，未逐卡实测。证件要求因市场而异，还需确认实际居住地和账户资格。",
                   "Listed in public materials only. Verify your market, residence and account eligibility.",
                 )}
               </p>
@@ -971,7 +1121,7 @@ function App() {
                   ? t("我的收藏", "Saved")
                   : f.q
                     ? t("搜索结果", "Results")
-                    : scenes[f.scene]}{" "}
+                    : scopes[f.scope] || scenes[f.scene]}{" "}
                 <span>{results.length}</span>
               </h2>
               <Select
@@ -993,10 +1143,18 @@ function App() {
               </p>
             )}
             <div className="grid">
-              {results.map((c) => (
+              {results.slice(0, limit).map((c) => (
                 <Tile key={c.id} c={c} ctx={ctx} />
               ))}
             </div>
+            {results.length > limit && (
+              <button
+                className="solid more"
+                onClick={() => setLimit(limit + 24)}
+              >
+                {t("加载更多", "Load more")} · {limit} / {results.length}
+              </button>
+            )}
             {!results.length && (
               <div className="panel">
                 <p>

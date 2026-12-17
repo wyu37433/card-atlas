@@ -41,3 +41,21 @@ test("filters intersect, bookmark toggles", () => {
   assert.ok(!match(c, { ...f, free: true }, []));
   assert.deepEqual(toggle(toggle([], "abc"), "abc"), []);
 });
+test("complete catalog and distinct ID evidence", () => {
+  const filter = (scope) =>
+    cards.filter((c) => match(c, { ...initial, scope }, []));
+  const directory = filter("directory");
+  assert.equal(directory.length, 270);
+  assert.equal(new Set(directory.map((c) => c.ref)).size, 270);
+  assert.equal(directory.flatMap((c) => c.variants).length, 301);
+  assert.equal(filter("identity").length, 7);
+  assert.equal(
+    filter("identity").filter((c) => c.status === "conflict").length,
+    6,
+  );
+  assert.equal(filter("domestic").length, 3);
+  assert.equal(filter("unknown").length, 215);
+  assert.equal(filter("restricted").length, 32);
+  assert.equal(filter("passport").length, 22);
+  assert.equal(filter("identity").filter((c) => c.status === "lead").length, 1);
+});
