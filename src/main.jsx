@@ -1,0 +1,1053 @@
+import React, { useEffect, useState, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Globe,
+  Scale,
+  ChevronDown,
+  Search,
+  Layers,
+  Bot,
+  ShoppingCart,
+  Plane,
+  Wallet,
+  SlidersHorizontal,
+  Bookmark,
+  Plus,
+  ArrowRight,
+  Check,
+  X,
+  ArrowUpRight,
+  RotateCcw,
+  Link,
+  ArrowLeft,
+  Info,
+  Github,
+  Copy,
+  ChevronRight,
+} from "lucide-react";
+import { cards } from "./cards";
+import { site } from "./config";
+import { initial, match, sortBy, cost, toggle } from "./model";
+import "./style.css";
+
+const params = new URLSearchParams(location.search);
+const en = params.get("lang") === "en";
+const t = (a, b) => (en ? b : a);
+const lang = +en;
+document.documentElement.lang = en ? "en" : "zh-CN";
+const name = (c) =>
+  c.name.includes("|")
+    ? c.name.split("|")[lang]
+    : c.name + (en || c.id === "bitget" ? "" : " 卡");
+const regions = {
+  CN: t("中国大陆", "Mainland China"),
+  UK: t("英国", "UK"),
+  EU: t("欧洲", "Europe"),
+  US: t("美国", "US"),
+  AP: t("亚太部分地区", "Selected APAC"),
+  CHECK: t("地区待核实", "Check region"),
+};
+const types = {
+  credit: t("数字信用卡", "Digital credit"),
+  debit: t("虚拟借记卡", "Virtual debit"),
+  crypto: t("数字资产卡", "Crypto card"),
+  physical: t("实体借记卡", "Physical debit"),
+};
+const scenes = {
+  all: t("全部卡片", "All cards"),
+  ai: t("AI 订阅", "AI subscriptions"),
+  daily: t("日常消费", "Everyday"),
+  travel: t("海外旅行", "Travel"),
+  wallet: t("数字钱包", "Wallets"),
+};
+const icons = {
+  all: Layers,
+  ai: Bot,
+  daily: ShoppingCart,
+  travel: Plane,
+  wallet: Wallet,
+};
+const fees = {
+  open: t("开卡费", "Issuance"),
+  monthly: t("月费", "Monthly"),
+  fx: t("外汇费", "FX fee"),
+};
+const unknown = t("待核实", "Unverified");
+function format(c, k) {
+  const v = c[k];
+  if (v === "annual") return t("按年计", "Annual");
+  if (k === "fx")
+    return v != null
+      ? v + "%"
+      : {
+          wise: t("实时计费", "Variable"),
+          revolut: t("分档计费", "Tiered"),
+          crypto: "0.2–2%",
+        }[c.id] || unknown;
+  if (v === 0) return t("免费", "Free");
+  return v ?? unknown;
+}
+const text = (c, key) => c[key][lang];
+const find = (id) => cards.find((c) => c.id === id);
+const controls = {
+  region: [t("发卡地区", "Market"), regions],
+  network: [
+    t("卡组织", "Network"),
+    { Visa: "Visa", Mastercard: "Mastercard", UnionPay: t("银联", "UnionPay") },
+  ],
+  type: [t("卡类型", "Card type"), types],
+  document: [
+    t("证件线索", "Document"),
+    { id: t("身份证", "ID card"), passport: t("护照", "Passport") },
+  ],
+  service: [
+    t("支付平台", "Wallet"),
+    {
+      "Apple Pay": "Apple Pay",
+      "Google Pay": "Google Pay",
+      Alipay: t("支付宝", "Alipay"),
+      "WeChat Pay": t("微信支付", "WeChat Pay"),
+      PayPal: "PayPal",
+    },
+  ],
+};
+const nav = {
+  home: t("卡库", "Cards"),
+  rank: t("费用排行", "FX ranking"),
+  guide: t("新手指南", "Guide"),
+};
+function read() {
+  const p = new URLSearchParams(location.search),
+    f = { ...initial };
+  for (let [k, v] of p)
+    if (Object.hasOwn(initial, k)) {
+      if (typeof f[k] === "boolean") f[k] = v === "1";
+      else if (
+        k === "q" ||
+        Object.hasOwn(
+          { scene: scenes, sort: { default: 1, name: 1, open: 1, fx: 1 } }[k] ||
+            controls[k]?.[1] ||
+            {},
+          v,
+        )
+      )
+        f[k] = v;
+    }
+  return {
+    f,
+    page: Object.hasOwn(nav, p.get("page")) ? p.get("page") : "home",
+    detail: find(p.get("card")),
+  };
+}
+function useSavedList(key) {
+  const [list, set] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("atlas:" + key) || "[]")
+        .filter(find)
+        .slice(0, key === "compare" ? 4 : cards.length);
+    } catch {
+      return [];
+    }
+  });
+  return [
+    list,
+    (l) => {
+      set(l);
+      try {
+        localStorage.setItem("atlas:" + key, JSON.stringify(l));
+      } catch {}
+    },
+  ];
+}
+function Select({ value, onChange, options, label, placeholder }) {
+  return (
+    <label className="select">
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        {placeholder && <option value="">{placeholder}</option>}
+        {Object.entries(options).map(([v, k]) => (
+          <option key={v} value={v}>
+            {k}
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={16} />
+    </label>
+  );
+}
+function Face({ c }) {
+  return (
+    <div aria-hidden className={"face " + c.id}>
+      <b>
+        {{
+          icbc: "ICBC",
+          ccb: "CCB",
+          boc: "BOC",
+          bybit: "BYBⅠT",
+          wise: "➤WISE",
+        }[c.id] || c.name}
+      </b>
+      <i />
+      {c.network === "Mastercard" ? (
+        <em />
+      ) : (
+        <strong>
+          {c.network.startsWith("UnionPay") ? "UnionPay" : "VISA"}
+        </strong>
+      )}
+    </div>
+  );
+}
+function Metrics({ c }) {
+  return (
+    <div className="metrics">
+      {Object.keys(fees).map((k) => (
+        <div key={k}>
+          {fees[k]}
+          <b>{format(c, k)}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+const cardLabel = t("查看详情", "Details");
+function CompareButton({ c, ctx }) {
+  const active = ctx.compare.includes(c.id);
+  return (
+    <button
+      className={active ? "accent" : ""}
+      onClick={() => ctx.add(c.id)}
+      aria-pressed={active}
+    >
+      {active ? <Check /> : <Plus />}
+      {active ? t("已加入对比", "Added") : t("加入对比", "Compare")}
+    </button>
+  );
+}
+function Tile({ c, ctx }) {
+  const marked = ctx.saved.includes(c.id);
+  return (
+    <article>
+      <div className="row start">
+        <button className="identity" onClick={() => ctx.open(c)}>
+          <Face c={c} />
+          <span>
+            <b>{name(c)}</b>
+            <small>{c.network}</small>
+            <small>{regions[c.region]}</small>
+          </span>
+        </button>
+        <button
+          className={"save " + (marked ? "accent" : "")}
+          aria-pressed={marked}
+          aria-label={t("收藏 ", "Save ") + name(c)}
+          onClick={() => ctx.setSaved(toggle(ctx.saved, c.id))}
+        >
+          <Bookmark fill={marked ? "currentColor" : "none"} />
+        </button>
+      </div>
+      <Metrics c={c} />
+      <div className="row actions">
+        <CompareButton c={c} ctx={ctx} />
+        <button className="accent" onClick={() => ctx.open(c)}>
+          {cardLabel}
+          <ArrowRight />
+        </button>
+      </div>
+    </article>
+  );
+}
+function Modal({ title, close, children, wide }) {
+  const ref = useRef();
+  useEffect(() => {
+    const d = ref.current;
+    d.showModal();
+    return () => d.close();
+  }, []);
+  return (
+    <dialog
+      className={wide ? "wide" : ""}
+      aria-label={title}
+      ref={ref}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      <div className="pad">
+        <div className="row">
+          <h2>{title}</h2>
+          <button aria-label={t("关闭", "Close")} onClick={close}>
+            <X />
+          </button>
+        </div>
+        {children}
+        <output className="copyStatus" />
+      </div>
+    </dialog>
+  );
+}
+function Spend({ amount, setAmount }) {
+  return (
+    <div className="row spend">
+      <label>
+        {t("每月外币消费（折合美元）", "Monthly foreign spend (USD)")}
+        <input
+          type="number"
+          min="0"
+          max="1000000"
+          value={amount}
+          onChange={(e) =>
+            setAmount(
+              e.target.value === ""
+                ? ""
+                : Math.max(0, Math.min(1000000, +e.target.value)),
+            )
+          }
+        />
+      </label>
+      <div className="row">
+        {[20, 500, 2000].map((n) => (
+          <button
+            key={n}
+            className={+amount === n ? "solid" : ""}
+            onClick={() => setAmount(n)}
+          >
+            ${n}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+const disclosure = t(
+  "仅估算外汇附加费。假定每笔都需要换汇，不含汇差、开卡、入金、资产转换或其他费用。",
+  "FX surcharge only. Assumes every purchase needs conversion. Excludes spreads, issuance, loading, asset conversion and other costs.",
+);
+const aiNote = t(
+  "订阅候选，未逐卡实测。付款前请确认服务可用地区、发卡地和自动续费条件。",
+  "Candidates only, not tested. Verify service location, issuing country and recurring billing.",
+);
+const risk = t(
+  "卡面为示意图。资料来自公开说明，实际资格、费率和商户受理情况以发卡方及商户为准。",
+  "Illustrative cards. Verify eligibility, fees and merchant acceptance with providers.",
+);
+function Out({ href, children }) {
+  return (
+    <a target="_blank" rel="noopener noreferrer" href={href}>
+      {children}
+      <ArrowUpRight size={16} />
+    </a>
+  );
+}
+function Detail({ c, ctx }) {
+  const [fee, set] = useState(c.fx ?? "");
+  const partner = site.partners[c.id];
+  return (
+    <Modal title={name(c)} close={ctx.close}>
+      <div className="identity intro">
+        <Face c={c} />
+        <span>
+          <b>{regions[c.region]}</b>
+          {types[c.type]} · {c.network}
+        </span>
+      </div>
+      <Metrics c={c} />
+      <h3>{t("申请条件", "Eligibility")}</h3>
+      <p>{text(c, "eligibility")}</p>
+      {c.services && (
+        <p>
+          {t("支付平台", "Wallets")} ·{" "}
+          {c.services.map((x) => controls.service[1][x]).join(" / ")}
+        </p>
+      )}
+      <h3>{t("费用与使用", "Costs and use")}</h3>
+      <p>{text(c, "notes")}</p>
+      {c.uses.includes("ai") && <p>{aiNote}</p>}
+      <details className="steps">
+        <summary>{t("申请前核对清单", "Application checklist")}</summary>
+        <ol>
+          <li>{text(c, "eligibility")}</li>
+          <li>
+            {c.type === "physical"
+              ? t(
+                  "请在网点确认可办理的卡组织、币种和取现限额。",
+                  "Confirm network, currencies and ATM limits at a branch.",
+                )
+              : t(
+                  "在官方渠道核对卡种、费用与身份材料，再由本人完成验证。",
+                  "Check card tier, fees and ID requirements, then complete verification through the provider.",
+                )}
+          </li>
+          <li>
+            {t(
+              "核对交易限额、账单地址和安全验证方式。开启交易提醒，先测试一笔小额付款。",
+              "Confirm limits, billing address and security settings. Enable alerts and test a small payment.",
+            )}
+          </li>
+        </ol>
+        {c.tutorial && (
+          <Out href={c.tutorial}>
+            {t("查看图文或视频教程", "View tutorial")}
+          </Out>
+        )}
+      </details>
+      <section className="calc">
+        <h3>{t("外汇费试算", "FX calculator")}</h3>
+        <Spend {...ctx} />
+        <div className="row">
+          <label>
+            {t("费率 (%)", "Rate (%)")}
+            <input
+              aria-label={t("费率", "Rate")}
+              type="number"
+              step=".01"
+              min="0"
+              max="100"
+              placeholder={t("输入费率", "Rate")}
+              value={fee}
+              onChange={(e) =>
+                set(
+                  e.target.value === ""
+                    ? ""
+                    : Math.min(100, Math.max(0, +e.target.value)),
+                )
+              }
+            />
+          </label>
+          <b>
+            {t("每月约 ", "Est. monthly ")}
+            {fee === "" || ctx.amount === ""
+              ? "—"
+              : "$" + cost(ctx.amount, fee).toFixed(2)}
+          </b>
+        </div>
+        <small>{disclosure}</small>
+      </section>
+      <div className="sources">
+        {c.sources.map((s, i) => (
+          <Out key={s} href={s}>
+            {i
+              ? t("补充资料", "More info")
+              : t("查看官方说明", "Official terms")}
+          </Out>
+        ))}
+      </div>
+      {partner && (
+        <section className="calc">
+          <p>
+            {t(
+              "推广链接 · 通过此入口申请，本站可能获得佣金。",
+              "Sponsored · We may earn a commission.",
+            )}
+          </p>
+          <div className="row">
+            {partner.code && (
+              <button onClick={() => ctx.copy(partner.code)}>
+                {partner.code}
+                <Copy />
+              </button>
+            )}
+            <a
+              className="solid"
+              target="_blank"
+              rel="noopener sponsored noreferrer"
+              href={partner.url}
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent("atlas:referral", { detail: { id: c.id } }),
+                )
+              }
+            >
+              {t("前往合作方", "Visit partner")}
+              <ArrowUpRight />
+            </a>
+          </div>
+        </section>
+      )}
+      <small>
+        {site.checked} · {risk}
+      </small>
+      <div className="row actions">
+        <CompareButton ctx={ctx} c={c} />
+        <button onClick={() => ctx.copy(location.href)}>
+          <Link />
+          {t("复制链接", "Copy link")}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+function Compare({ ctx }) {
+  const chosen = ctx.compare.map(find);
+  return (
+    <Modal
+      wide
+      title={t("卡片对比", "Compare cards") + " " + chosen.length + "/4"}
+      close={ctx.close}
+    >
+      <div className="row chooser">
+        <Select
+          label={t("添加卡片", "Add a card")}
+          placeholder={
+            chosen.length < 4
+              ? t("＋ 选择卡片", "＋ Add a card")
+              : t("最多四张", "Limit reached")
+          }
+          options={
+            chosen.length === 4
+              ? {}
+              : Object.fromEntries(
+                  cards
+                    .filter((c) => !chosen.includes(c))
+                    .map((c) => [c.id, name(c)]),
+                )
+          }
+          value=""
+          onChange={ctx.add}
+        />
+        {chosen.length > 0 && (
+          <button onClick={() => ctx.setCompare([])}>
+            {t("清空", "Clear")}
+          </button>
+        )}
+      </div>
+      {chosen.length === 0 ? (
+        <p>
+          {t(
+            "选择两到四张卡，并排查看申请条件和费用。",
+            "Pick two to four cards to see costs and eligibility side by side.",
+          )}
+        </p>
+      ) : (
+        <>
+          <Spend {...ctx} />
+          <div className="overflow">
+            <table>
+              <thead>
+                <tr>
+                  <th>{t("卡片", "Card")}</th>
+                  {chosen.map((c) => (
+                    <th key={c.id}>
+                      <div className="row">
+                        <button onClick={() => ctx.open(c)}>{name(c)}</button>
+                        <button
+                          aria-label={t("移除", "Remove") + name(c)}
+                          onClick={() => ctx.add(c.id)}
+                        >
+                          <X />
+                        </button>
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  [controls.region[0], (c) => regions[c.region]],
+                  [controls.network[0], (c) => c.network],
+                  [controls.type[0], (c) => types[c.type]],
+                  ...Object.entries(fees).map(([k, v]) => [
+                    v,
+                    (c) => format(c, k),
+                  ]),
+                  [
+                    t("每月外汇费", "Est. monthly FX"),
+                    (c) =>
+                      c.fx == null || ctx.amount === ""
+                        ? "—"
+                        : "$" + cost(ctx.amount, c.fx).toFixed(2),
+                  ],
+                  [t("申请条件", "Eligibility"), (c) => text(c, "eligibility")],
+                  [t("注意事项", "Notes"), (c) => text(c, "notes")],
+                ].map(([label, fn]) => (
+                  <tr key={label}>
+                    <th>{label}</th>
+                    {chosen.map((c) => (
+                      <td key={c.id}>{fn(c)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <small>{disclosure}</small>
+        </>
+      )}
+    </Modal>
+  );
+}
+function Ranking({ ctx }) {
+  const sorted = cards.filter((c) => c.fx != null).sort(sortBy("fx"));
+  return (
+    <section className="panel">
+      <h1>{t("外汇费用排行", "FX fee ranking")}</h1>
+      <p>{disclosure}</p>
+      <Spend {...ctx} />
+      <div className="overflow">
+        <table>
+          <thead>
+            <tr>
+              <th>{t("卡片", "Card")}</th>
+              <th>{controls.region[0]}</th>
+              <th>{fees.fx}</th>
+              <th>{t("每月费用", "Per month")}</th>
+              <th>{t("全年费用", "Per year")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((c) => (
+              <tr key={c.id}>
+                <td>
+                  <button onClick={() => ctx.open(c)}>
+                    <Face c={c} />
+                    {name(c)}
+                    <ChevronRight />
+                  </button>
+                </td>
+                <td>{regions[c.region]}</td>
+                <td>{format(c, "fx")}</td>
+                {[1, 12].map((m) => (
+                  <td key={m}>
+                    {ctx.amount === ""
+                      ? "—"
+                      : "$" + (cost(ctx.amount, c.fx) * m).toFixed(2)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        {t(
+          "以下产品按区间、实时汇率计费或资料不足，未参与固定费率排名。点开后可输入自己的费率。",
+          "Variable or unverified fees are unranked. Open a card to enter your own rate.",
+        )}
+      </p>
+      <div className="sources">
+        {cards
+          .filter((c) => c.fx == null)
+          .map((c) => (
+            <button key={c.id} onClick={() => ctx.open(c)}>
+              {name(c)}
+              <ChevronRight />
+            </button>
+          ))}
+      </div>
+    </section>
+  );
+}
+const lessons = [
+  [
+    "先看发卡地区，再看证件",
+    "Start with residency",
+    "进入「筛选」选择发卡地区。中国大陆产品可查看建行、工行和中行的条件。海外卡可能要求当地居住证明和税务信息，持护照不代表符合资格。只在机构官方渠道提交本人真实资料。",
+    "Filter by market. Overseas accounts may require local residency and tax information. A passport alone may not qualify. Submit accurate information only through official channels.",
+  ],
+  [
+    "订阅 ChatGPT 或 Claude 前核对什么？",
+    "Before subscribing to AI services",
+    "先核对服务在你所在地是否开放，再确认发卡地区受支持。检查是否允许线上交易、周期扣款和 3D 验证。ChatGPT 订阅与 API 充值规则不同，OpenAI 不接受预付卡购买 API 点数。",
+    "Check service and issuer availability, online purchases, recurring charges and 3D Secure. OpenAI API credits do not accept prepaid cards. Subscription rules differ.",
+  ],
+  [
+    "开卡免费，每月还要花多少？",
+    "What does “free” include?",
+    "把开卡费、固定费用、外汇费、充值和转换费分开。每月需要换汇 500 美元，外汇费率为 2%，单这一项每月就是 10 美元。打开卡片试算，也可以把候选项加入对比。",
+    "Separate issuance, recurring, FX, funding and conversion fees. $500 converted monthly at 2% costs $10 in FX fees alone. Use the calculator or add cards to compare.",
+  ],
+  [
+    "怎样核对钱包和商户？",
+    "Wallets and merchants",
+    "搜索 Apple Pay、Google Pay、支付宝或微信支付，查看公开资料提及的卡片。绑定成功与商户扣款是两次不同的验证。先确认账单地址，在服务可用地区小额测试，并保留订单。",
+    "Search for a wallet and read the listed conditions. Linking a wallet and authorizing a payment are separate checks. Verify your billing address and retain receipts.",
+  ],
+  [
+    "付款失败或遇到风险怎么办？",
+    "Declines and safety",
+    "先停下重复扣款，检查限额、余额和银行通知。发生异常先冻结卡片，再从官方 App 联系客服。不要转交验证码、卡号、安全码或助记词。数字资产还有价格、托管与地区限制风险。",
+    "Stop retries. Check limits, balance and bank alerts. Freeze the card on suspicious activity and use official support. Never share security codes, card details or recovery phrases. Digital assets carry price, custody and regional risks.",
+  ],
+  [
+    "资料、隐私与推广说明",
+    "Sources, privacy and referrals",
+    "卡面为本站绘制的示意图。各卡资料链接在详情页，未核实项目不参与费用排名。收藏和对比保存在当前浏览器。推广入口会单独标注，佣金不影响费率排名。纠错请仅提交公开来源。",
+    "Artwork is illustrative. Open details for official sources. Saved cards and comparisons stay in this browser. Sponsored links are marked and never influence fee ranking. Send only public information when reporting errors.",
+  ],
+];
+function Guide() {
+  return (
+    <section className="panel">
+      <h1>{nav.guide}</h1>
+      {lessons.map(([a, b, c, d], i) => (
+        <details key={a} open={i === 0}>
+          <summary>{t(a, b)}</summary>
+          <p>{t(c, d)}</p>
+          {i === 1 && (
+            <Out href="https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined">
+              {t("OpenAI 付款帮助", "OpenAI billing help")}
+            </Out>
+          )}
+        </details>
+      ))}
+    </section>
+  );
+}
+function App() {
+  const [{ f, page, detail }, set] = useState(read);
+  const [filters, show] = useState(
+      () => Object.keys(controls).some((k) => f[k]) || f.onlySaved || f.free,
+    ),
+    [modal, pop] = useState(false),
+    [amount, setAmount] = useState(500),
+    [saved, setSaved] = useSavedList("saved"),
+    [compare, setCompare] = useSavedList("compare"),
+    [msg, tell] = useState("");
+  const timer = useRef();
+  function toast(s) {
+    tell(s);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => tell(""), 2200);
+  }
+  function update(patch, push = false) {
+    const newState = { page, f, detail, ...patch },
+      p = new URLSearchParams();
+    if (en) p.set("lang", "en");
+    if (newState.page !== "home") p.set("page", newState.page);
+    for (let [k, v] of Object.entries(newState.f))
+      if (v !== initial[k]) p.set(k, v === true ? "1" : v);
+    if (newState.detail) p.set("card", newState.detail.id);
+    history[push ? "pushState" : "replaceState"](
+      {},
+      "",
+      location.pathname + (p.size ? "?" + p : ""),
+    );
+    set(newState);
+  }
+  function change(p) {
+    update({ f: { ...f, ...p } });
+  }
+  function visit(k) {
+    pop(false);
+    update({ page: k, detail: null }, true);
+    window.scrollTo(0, 0);
+  }
+  useEffect(() => {
+    const back = () => {
+      set(read());
+      pop(false);
+    };
+    const key = (e) => {
+      if (
+        e.key === "/" &&
+        !document.querySelector("dialog[open]") &&
+        !["INPUT", "SELECT"].includes(e.target.tagName)
+      ) {
+        e.preventDefault();
+        document.querySelector("#search")?.focus();
+      }
+    };
+    addEventListener("popstate", back);
+    addEventListener("keydown", key);
+    return () => {
+      removeEventListener("popstate", back);
+      removeEventListener("keydown", key);
+    };
+  }, []);
+  useEffect(() => {
+    document.title =
+      (detail
+        ? name(detail)
+        : page === "home"
+          ? t("虚拟卡探索指南", "Explore virtual cards")
+          : nav[page]) +
+      " · " +
+      site.brand;
+  }, [detail, page]);
+  const ctx = {
+    saved,
+    setSaved,
+    compare,
+    setCompare,
+    amount,
+    setAmount,
+    open: (c) => {
+      pop(false);
+      update({ detail: c }, true);
+    },
+    close: () => {
+      pop(false);
+      if (detail) update({ detail: null });
+    },
+    add: (id) => {
+      if (compare.length >= 4 && !compare.includes(id)) {
+        pop(true);
+        return;
+      }
+      setCompare(toggle(compare, id));
+    },
+    copy: async (s) => {
+      try {
+        await navigator.clipboard.writeText(s);
+        const el = document.querySelector("dialog .copyStatus");
+        if (el) {
+          el.innerText = t("已复制", "Copied");
+          setTimeout(() => (el.innerText = ""), 1500);
+        } else toast(t("已复制", "Copied"));
+      } catch {
+        prompt(t("请手动复制", "Copy manually"), s);
+      }
+    },
+  };
+  const results = cards.filter((c) => match(c, f, saved)).sort(sortBy(f.sort));
+  const active = [...Object.keys(controls), "free", "onlySaved"].filter(
+    (k) => f[k],
+  ).length;
+  const reset = () => change(initial);
+  return (
+    <>
+      <header>
+        <div className="wrap row">
+          <button
+            className="logo"
+            onClick={() => {
+              update({ page: "home", detail: null, f: initial }, true);
+              show(false);
+            }}
+          >
+            <img src="./mark.svg" alt="" />
+            <span>
+              {site.brand}
+              <small>{t("卡片指南", "Card guide")}</small>
+            </span>
+          </button>
+          <nav>
+            {Object.entries(nav).map(([k, label]) => (
+              <button
+                key={k}
+                aria-current={page === k ? "page" : undefined}
+                onClick={() => visit(k)}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+          <div className="language">
+            <Globe />
+            <Select
+              label="Language"
+              value={en ? "en" : "zh"}
+              options={{ zh: "简体中文", en: "English" }}
+              onChange={(v) => {
+                const u = new URL(location.href);
+                u.searchParams.set("lang", v);
+                location.assign(u);
+              }}
+            />
+          </div>
+          <button className="solid" onClick={() => pop(true)}>
+            <Scale />
+            {t("对比", "Compare")} ({compare.length})
+          </button>
+        </div>
+      </header>
+      <main className="wrap">
+        {page === "home" ? (
+          <>
+            <section className="hero">
+              <img src="./hero.webp" alt="" fetchPriority="high" />
+              <h1>{t("虚拟卡探索指南", "Explore virtual cards")}</h1>
+              <p>
+                {t(
+                  "按使用场景、申请条件和费用，找到适合你的卡。",
+                  "Compare use cases, eligibility and fees.",
+                )}
+              </p>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  document
+                    .querySelector(".results")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                <Search />
+                <input
+                  type="search"
+                  aria-label={t("搜索卡片", "Search cards")}
+                  id="search"
+                  value={f.q}
+                  onChange={(e) => change({ q: e.target.value })}
+                  placeholder={t(
+                    "搜索卡片（如 Bybit、Wise、支付宝…）",
+                    "Search cards, wallets, networks…",
+                  )}
+                />
+              </form>
+              <small>
+                {t(
+                  "按 / 快速搜索，按 Enter 查看结果",
+                  "Press / to search or Enter for results",
+                )}
+              </small>
+            </section>
+            <section className="row tabs">
+              <div className="scenes">
+                {Object.entries(scenes).map(([k, label]) => {
+                  const Icon = icons[k];
+                  return (
+                    <button
+                      key={k}
+                      className={f.scene === k ? "solid" : ""}
+                      aria-pressed={f.scene === k}
+                      onClick={() => change({ scene: k })}
+                    >
+                      <Icon />
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                className={active || filters ? "accent" : ""}
+                onClick={() => show(!filters)}
+                aria-expanded={filters}
+              >
+                <SlidersHorizontal />
+                {t("筛选", "Filter")}
+                {active || ""}
+              </button>
+            </section>
+            {filters && (
+              <section className="filter">
+                {Object.entries(controls).map(([k, [label, options]]) => (
+                  <Select
+                    key={k}
+                    label={label}
+                    options={options}
+                    placeholder={label}
+                    value={f[k]}
+                    onChange={(v) => change({ [k]: v })}
+                  />
+                ))}
+                {[
+                  ["free", t("免开卡费", "Free issuance")],
+                  ["onlySaved", t("只看收藏", "Saved only")],
+                ].map(([k, v]) => (
+                  <label key={k}>
+                    <input
+                      type="checkbox"
+                      checked={f[k]}
+                      onChange={() => change({ [k]: !f[k] })}
+                    />
+                    {v}
+                  </label>
+                ))}
+                <button onClick={reset}>
+                  <RotateCcw />
+                  {t("重置", "Reset")}
+                </button>
+              </section>
+            )}
+            {(f.service || f.document) && (
+              <p className="hint" style={{ marginTop: 14 }}>
+                <Info />
+                {t(
+                  "仅列出公开材料提及该证件或平台的卡片。证件要求因市场而异，还需确认实际居住地和账户资格。",
+                  "Listed in public materials only. Verify your market, residence and account eligibility.",
+                )}
+              </p>
+            )}
+            <div className="row results">
+              <h2 aria-live="polite">
+                {f.onlySaved
+                  ? t("我的收藏", "Saved")
+                  : f.q
+                    ? t("搜索结果", "Results")
+                    : scenes[f.scene]}{" "}
+                <span>{results.length}</span>
+              </h2>
+              <Select
+                label={t("排序", "Sort")}
+                options={{
+                  default: t("默认排序", "Default"),
+                  fx: t("外汇费从低到高", "Lowest FX fee"),
+                  open: t("开卡费从低到高", "Lowest issuance"),
+                  name: t("名称排序", "Name"),
+                }}
+                value={f.sort}
+                onChange={(v) => change({ sort: v })}
+              />
+            </div>
+            {(f.scene === "ai" || /claude|chatgpt/i.test(f.q)) && (
+              <p className="hint">
+                <Info />
+                {aiNote}
+              </p>
+            )}
+            <div className="grid">
+              {results.map((c) => (
+                <Tile key={c.id} c={c} ctx={ctx} />
+              ))}
+            </div>
+            {!results.length && (
+              <div className="panel">
+                <p>
+                  {f.onlySaved && !saved.length
+                    ? t(
+                        "还没有收藏，点击卡片右上角的书签即可保存。",
+                        "No saved cards. Bookmark a card first.",
+                      )
+                    : t(
+                        "没有符合条件的卡片，请调整搜索或筛选条件。",
+                        "No cards match your search or filters.",
+                      )}
+                </p>
+                <button className="solid" onClick={reset}>
+                  {t("清除所有条件", "Clear all")}
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          <>
+            <button className="back" onClick={() => visit("home")}>
+              <ArrowLeft />
+              {t("返回卡库", "Back to cards")}
+            </button>
+            {page === "rank" ? <Ranking ctx={ctx} /> : <Guide />}
+          </>
+        )}
+      </main>
+      <footer className="wrap">
+        <div className="row">
+          <b>
+            {site.brand} · {site.checked}
+          </b>
+          <div className="sources">
+            <a href={site.blog}>{t("个人博客", "Blog")}</a>
+            <Out href={site.repo + "/issues/new"}>
+              {t("反馈纠错", "Feedback")}
+            </Out>
+            <Out href={site.repo}>
+              <Github />
+              GitHub
+            </Out>
+          </div>
+        </div>
+        <small>{risk}</small>
+      </footer>
+      {detail && <Detail c={detail} ctx={ctx} />}
+      {modal && <Compare ctx={ctx} />}
+      {msg && <output>{msg}</output>}
+    </>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);
