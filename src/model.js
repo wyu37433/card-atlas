@@ -1,5 +1,10 @@
 export const initial = {
   q: "",
+  custody: "",
+  shape: "",
+  family: "",
+  grade: "",
+  tested: false,
   scope: "",
   region: "",
   network: "",
@@ -14,6 +19,7 @@ export const initial = {
 export const match = (c, f, saved) => {
   const words = [
     c.name,
+    c.lookup,
     c.network,
     ...(c.variants || []).map((v) => v[0]),
     c.status === "conflict" ? "受限" : "",
@@ -34,22 +40,39 @@ export const match = (c, f, saved) => {
     .join(" ")
     .toLowerCase();
   return (
+    (!f.custody || c.profile?.world?.custody === f.custody) &&
+    (!f.tested || (c.profile?.tested && c.profile.rank <= 16)) &&
+    (!f.grade || (c.grade || "?") === f.grade) &&
+    (!f.family ||
+      (f.family === "crypto"
+        ? c.profile?.cat === "U卡"
+        : c.profile?.cat !== "U卡")) &&
+    (!f.shape ||
+      (
+        c.form ||
+        { physical: "实体卡", credit: "虚拟卡", debit: "虚拟卡" }[c.type] ||
+        ""
+      ).includes(f.shape)) &&
     (!f.scope ||
-      (f.scope === "directory"
-        ? !!c.ref
-        : f.scope === "identity"
-          ? ["lead", "plus", "conflict"].includes(c.status)
-          : f.scope === "restricted"
-            ? ["closed", "conflict"].includes(c.status)
-            : f.scope === "domestic"
-              ? c.region === "CN"
-              : f.scope === "unknown"
-                ? ["unknown", "other"].includes(c.status)
-                : f.scope === c.status)) &&
+      (f.scope === "global"
+        ? !!c.profile?.world
+        : f.scope === "directory"
+          ? !!c.ref
+          : f.scope === "identity"
+            ? ["lead", "plus", "conflict"].includes(c.status)
+            : f.scope === "restricted"
+              ? ["closed", "conflict"].includes(c.status)
+              : f.scope === "domestic"
+                ? c.region === "CN"
+                : f.scope === "unknown"
+                  ? ["unknown", "other"].includes(c.status)
+                  : f.scope === c.status)) &&
     (!f.free || c.open === 0) &&
     (!f.onlySaved || saved.includes(c.id)) &&
     (!f.region || c.region === f.region) &&
-    (!f.network || c.network.includes(f.network)) &&
+    (!f.network ||
+      c.network.includes(f.network) ||
+      c.profile?.versions.some((v) => v.network?.[0].includes(f.network))) &&
     (!f.document || c.documents?.includes(f.document)) &&
     (!f.service || c.services?.includes(f.service)) &&
     (!f.type || f.type === c.type) &&
@@ -69,6 +92,14 @@ export function sortBy(key) {
           /^(?:[$])?[0-9.]+(?: USDT)?[+]?$/u.test(String(c[key]))
         ? parseFloat(String(c[key]).replace("$", ""))
         : Infinity;
+  if (key === "grade")
+    return (a, b) =>
+      "ABCD停?".indexOf(a.grade || "?") - "ABCD停?".indexOf(b.grade || "?");
+  if (key === "latest")
+    return (a, b) => (b.latest || "").localeCompare(a.latest || "");
+  if (key === "rebate") return (a, b) => (b.rebate ?? -1) - (a.rebate ?? -1);
+  if (key === "rank")
+    return (a, b) => (a.profile?.rank ?? 999) - (b.profile?.rank ?? 999);
   return (a, b) =>
     key === "name"
       ? a.name.localeCompare(b.name)

@@ -1,3 +1,16 @@
+import {
+  Face,
+  DirectoryTable,
+  Quick,
+  Picker,
+  Grade,
+  Profile,
+  CrossRows,
+  topics,
+  Topic,
+  rating,
+} from "./Explorer";
+import { version } from "./profile";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -63,6 +76,7 @@ const scopes = {
   passport: t("护照线索", "Passport leads"),
   restricted: t("受限或停办", "Restrictions"),
   unknown: t("待核实", "Unverified"),
+  global: t("国际版", "Global"),
   directory: t("原站收录", "Reference index"),
 };
 const types = {
@@ -123,6 +137,27 @@ function format(c, k) {
 const text = (c, key) => c[key][lang];
 const find = (id) => cards.find((c) => c.id === id);
 const controls = {
+  shape: [
+    t("卡片形态", "Format"),
+    { 虚拟卡: t("虚拟卡", "Virtual"), 实体卡: t("实体卡", "Physical") },
+  ],
+  family: [
+    t("产品分类", "Family"),
+    { crypto: t("U 卡", "Crypto"), bank: t("银行 / 钱包卡", "Bank / wallet") },
+  ],
+  custody: [
+    t("托管方式", "Custody"),
+    {
+      self: t("自托管", "Self custody"),
+      custodial: t("平台托管", "Custodial"),
+    },
+  ],
+  grade: [
+    t("原站评级", "Rating"),
+    Object.fromEntries(
+      Object.entries(rating).map(([k, v]) => [k, k + " · " + v]),
+    ),
+  ],
   region: [t("发卡地区", "Market"), regions],
   network: [
     t("卡组织", "Network"),
@@ -143,6 +178,7 @@ const controls = {
       PayPal: "PayPal",
       ChatGPT: "ChatGPT",
       Claude: "Claude",
+      OnlyFans: "OnlyFans",
       Netflix: "Netflix",
       Spotify: "Spotify",
       "美区 Apple ID": "Apple ID US",
@@ -168,7 +204,16 @@ function read() {
           {
             scope: scopes,
             scene: scenes,
-            sort: { default: 1, name: 1, open: 1, fx: 1 },
+            sort: {
+              rank: 1,
+              latest: 1,
+              grade: 1,
+              rebate: 1,
+              default: 1,
+              name: 1,
+              open: 1,
+              fx: 1,
+            },
           }[k] ||
             controls[k]?.[1] ||
             {},
@@ -222,61 +267,6 @@ function Select({ value, onChange, options, label, placeholder }) {
     </label>
   );
 }
-function Face({ c }) {
-  return (
-    <div
-      aria-hidden
-      className={"face " + c.id}
-      style={
-        c.ref &&
-        ![
-          "bybit",
-          "wise",
-          "revolut",
-          "poke",
-          "bitget",
-          "crypto",
-          "coinbase",
-        ].includes(c.id)
-          ? {
-              backgroundImage:
-                "linear-gradient(125deg,hsl(" +
-                ((c.id.charCodeAt(0) * 23 + c.id.length * 27) % 360) +
-                " 52% 42%),hsl(" +
-                ((c.id.charCodeAt(0) * 23 + c.id.length * 27 + 32) % 360) +
-                " 68% 17%))",
-            }
-          : undefined
-      }
-    >
-      <b>
-        {{
-          icbc: "ICBC",
-          ccb: "CCB",
-          boc: "BOC",
-          bybit: "BYBⅠT",
-          wise: "➤WISE",
-        }[c.id] ||
-          c.name
-            .split("|")[0]
-            .replace(/ Card$/i, "")
-            .slice(0, 16)}
-      </b>
-      <i />
-      {c.network === "Mastercard" ? (
-        <em />
-      ) : (
-        <strong>
-          {c.network.startsWith("UnionPay")
-            ? "UnionPay"
-            : c.network === "Visa"
-              ? "VISA"
-              : ""}
-        </strong>
-      )}
-    </div>
-  );
-}
 function Metrics({ c }) {
   return (
     <div className="metrics">
@@ -312,7 +302,10 @@ function Tile({ c, ctx }) {
           <Face c={c} />
           <span>
             <b>{name(c)}</b>
-            <small>{c.network || unknown}</small>
+            <small>
+              {c.network || unknown}{" "}
+              {c.grade && c.grade !== "?" && <Grade c={c} />}
+            </small>
             <small className={"badge " + c.status}>
               {badges[c.status] || regions[c.region]}
             </small>
@@ -328,6 +321,7 @@ function Tile({ c, ctx }) {
         </button>
       </div>
       <Metrics c={c} />
+      <Quick c={c} />
       <div className="row actions">
         <CompareButton c={c} ctx={ctx} />
         <button className="accent" onClick={() => ctx.open(c)}>
@@ -426,24 +420,32 @@ function Out({ href, children }) {
 }
 function Detail({ c, ctx }) {
   const [fee, set] = useState(c.fx ?? "");
-  const partner = !c.ref && site.partners[c.id];
+  const index = ctx.indices[c.id] || 0,
+    setIndex = (i) => {
+      ctx.pick(c.id, i);
+      set(c.fx ?? "");
+    },
+    selected = version(c, index);
+  const partner =
+    !["conflict", "closed"].includes(c.status) &&
+    !selected.blocked &&
+    (!c.ref || site.partners[c.id]?.approved === true) &&
+    site.partners[c.id];
   return (
     <Modal title={name(c)} close={ctx.close}>
       <div className="identity intro">
-        <Face c={c} />
+        <Face key={index} c={c} index={index} />
         <span>
-          <b>{regions[c.region]}</b>
-          {c.form
-            ? en
-              ? { 虚拟卡: "Virtual", 实体卡: "Physical", 借记卡: "Debit" }[
-                  c.form
-                ] || "Virtual / physical"
-              : c.form
-            : types[c.type]}{" "}
-          · {c.network || unknown}
+          <b>
+            {selected.title && selected.title !== "标准"
+              ? selected.title
+              : regions[c.region]}
+          </b>
+          {selected.format || types[c.type]} ·{" "}
+          {selected.network?.[0] || unknown}
         </span>
       </div>
-      <Metrics c={c} />
+      {!c.ref && <Metrics c={c} />}
       <h3>
         {t("申请条件", "Eligibility")}{" "}
         {c.ref && (
@@ -451,41 +453,11 @@ function Detail({ c, ctx }) {
         )}
       </h3>
       <p>{text(c, "eligibility")}</p>
-      {c.variants?.length > 0 && c.variants[0][0] !== "标准" && (
-        <div className="versions">
-          <h3>{t("卡种与地区", "Variants and markets")}</h3>
-          {c.variants.map(([v, blocked, price]) => (
-            <div className="row" key={v}>
-              <span>{v}</span>
-              <b>{blocked ? t("受限或停办", "Restricted") : price || "—"}</b>
-            </div>
-          ))}
-          <small>
-            {t(
-              "第三方开卡参考价，未核实项显示为横线。",
-              "Indicative issuance costs. Dash means unverified.",
-            )}
-          </small>
-        </div>
-      )}
-      {c.services?.length > 0 && (
-        <p>
-          {t("支付平台", "Wallets")} ·{" "}
-          {c.services.map((x) => controls.service[1][x]).join(" / ")}
-        </p>
-      )}
-      {c.ref && (
-        <small>
-          {t(
-            "卡种、费用和使用场景含第三方资料，未逐卡实测。证件可用不代表居住地符合要求。",
-            "Includes third-party reports, not tested. ID acceptance does not establish residency eligibility.",
-          )}
-        </small>
-      )}
+      <Profile {...{ c, index, setIndex }} />
       <h3>{t("费用与使用", "Costs and use")}</h3>
       <p>{text(c, "notes")}</p>
       {c.uses.includes("ai") && <p>{aiNote}</p>}
-      {!c.ref && (
+      {
         <details className="steps">
           <summary>{t("申请前核对清单", "Application checklist")}</summary>
           <ol>
@@ -514,7 +486,7 @@ function Detail({ c, ctx }) {
             </Out>
           )}
         </details>
-      )}
+      }
       <section className="calc">
         <h3>{t("外汇费试算", "FX calculator")}</h3>
         <Spend {...ctx} />
@@ -605,6 +577,7 @@ function Detail({ c, ctx }) {
 }
 function Compare({ ctx }) {
   const chosen = ctx.compare.map(find);
+  const [onlyDiff, toggleDiff] = useState(false);
   return (
     <Modal
       wide
@@ -647,13 +620,27 @@ function Compare({ ctx }) {
       ) : (
         <>
           <Spend {...ctx} />
-          <div className="overflow">
+          <label className="difference">
+            <input
+              type="checkbox"
+              checked={onlyDiff}
+              onChange={(e) => toggleDiff(e.target.checked)}
+            />
+            {t("仅显示不同项", "Differences only")}
+          </label>
+          <div className="overflow compareTable">
             <table>
               <thead>
                 <tr>
                   <th>{t("卡片", "Card")}</th>
                   {chosen.map((c) => (
                     <th key={c.id}>
+                      <Face c={c} index={ctx.indices[c.id] || 0} />
+                      <Picker
+                        c={c}
+                        index={ctx.indices[c.id] || 0}
+                        setIndex={(i) => ctx.pick(c.id, i)}
+                      />
                       <div className="row">
                         <button onClick={() => ctx.open(c)}>{name(c)}</button>
                         <button
@@ -670,10 +657,10 @@ function Compare({ ctx }) {
               <tbody>
                 {[
                   [controls.region[0], (c) => regions[c.region]],
-                  [controls.network[0], (c) => c.network],
+
                   [controls.type[0], (c) => types[c.type]],
                   ...Object.entries(fees).map(([k, v]) => [
-                    v,
+                    t("产品 · ", "Product · ") + v,
                     (c) => format(c, k),
                   ]),
                   [
@@ -685,14 +672,23 @@ function Compare({ ctx }) {
                   ],
                   [t("申请条件", "Eligibility"), (c) => text(c, "eligibility")],
                   [t("注意事项", "Notes"), (c) => text(c, "notes")],
-                ].map(([label, fn]) => (
-                  <tr key={label}>
-                    <th>{label}</th>
-                    {chosen.map((c) => (
-                      <td key={c.id}>{fn(c)}</td>
-                    ))}
-                  </tr>
-                ))}
+                ]
+                  .filter(
+                    ([, fn]) => !onlyDiff || new Set(chosen.map(fn)).size > 1,
+                  )
+                  .map(([label, fn]) => (
+                    <tr key={label}>
+                      <th>{label}</th>
+                      {chosen.map((c) => (
+                        <td key={c.id}>{fn(c)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                <CrossRows
+                  chosen={chosen}
+                  indices={ctx.indices}
+                  onlyDiff={onlyDiff}
+                />
               </tbody>
             </table>
           </div>
@@ -805,6 +801,36 @@ function Guide() {
   return (
     <section className="panel">
       <h1>{nav.guide}</h1>
+      <p>
+        {t(
+          "先看申请条件和卡片版本，再核对费用。原站实测与本站用户反馈分开记录。",
+          "Check eligibility, version and costs. Source reports and community feedback are separate.",
+        )}
+      </p>
+      <details>
+        <summary>{t("开卡图文与视频索引", "Tutorial index")}</summary>
+        {cards
+          .filter((c) => c.profile?.links?.blogUrl || c.profile?.links?.video)
+          .map((c) => (
+            <div key={c.id} className="row tutorials">
+              <b>{name(c)}</b>
+              <div className="sources">
+                {c.profile.links.blogUrl && (
+                  <Out href={c.profile.links.blogUrl}>{t("图文", "Read")}</Out>
+                )}
+                {c.profile.links.video && (
+                  <Out href={c.profile.links.video}>{t("视频", "Watch")}</Out>
+                )}
+              </div>
+            </div>
+          ))}
+      </details>
+      {topics.map(([Icon, a, b], i) => (
+        <details key={a}>
+          <summary>{t(a, b)}</summary>
+          <Topic topic={i} />
+        </details>
+      ))}
       {lessons.map(([a, b, c, d], i) => (
         <details key={a} open={i === 0}>
           <summary>{t(a, b)}</summary>
@@ -822,9 +848,42 @@ function Guide() {
 function App() {
   const [{ f, page, detail }, set] = useState(read);
   const [limit, setLimit] = useState(24);
+  const [table, setTable] = useState(false),
+    [topic, setTopic] = useState(null);
+  const [indices, saveIndices] = useState(() => {
+    try {
+      const entries = Object.entries(
+        JSON.parse(localStorage.getItem("atlas:versions") || "{}"),
+      ).filter(
+        ([id, i]) => Number.isInteger(i) && find(id)?.profile?.versions[i],
+      );
+      const v = Object.fromEntries(entries),
+        n = Number(new URLSearchParams(location.search).get("version"));
+      if (detail?.profile?.versions[n] && Number.isInteger(n)) v[detail.id] = n;
+      return v;
+    } catch {
+      return {};
+    }
+  });
+  function pick(id, i) {
+    const next = { ...indices, [id]: i };
+    saveIndices(next);
+    try {
+      localStorage.setItem("atlas:versions", JSON.stringify(next));
+    } catch {}
+    if (detail) {
+      const u = new URL(location.href);
+      u.searchParams.set("version", i);
+      history.replaceState({}, "", u);
+    }
+  }
   useEffect(() => setLimit(24), [f]);
   const [filters, show] = useState(
-      () => Object.keys(controls).some((k) => f[k]) || f.onlySaved || f.free,
+      () =>
+        Object.keys(controls).some((k) => f[k]) ||
+        f.onlySaved ||
+        f.free ||
+        f.tested,
     ),
     [modal, pop] = useState(false),
     [amount, setAmount] = useState(500),
@@ -844,7 +903,11 @@ function App() {
     if (newState.page !== "home") p.set("page", newState.page);
     for (let [k, v] of Object.entries(newState.f))
       if (v !== initial[k]) p.set(k, v === true ? "1" : v);
-    if (newState.detail) p.set("card", newState.detail.id);
+    if (newState.detail) {
+      p.set("card", newState.detail.id);
+      if (indices[newState.detail.id])
+        p.set("version", indices[newState.detail.id]);
+    }
     history[push ? "pushState" : "replaceState"](
       {},
       "",
@@ -862,7 +925,11 @@ function App() {
   }
   useEffect(() => {
     const back = () => {
-      set(read());
+      const next = read(),
+        ix = Number(new URLSearchParams(location.search).get("version"));
+      if (next.detail?.profile?.versions[ix] && Number.isInteger(ix))
+        saveIndices((old) => ({ ...old, [next.detail.id]: ix }));
+      set(next);
       pop(false);
     };
     const key = (e) => {
@@ -893,6 +960,8 @@ function App() {
       site.brand;
   }, [detail, page]);
   const ctx = {
+    indices,
+    pick,
     saved,
     setSaved,
     compare,
@@ -928,9 +997,12 @@ function App() {
     },
   };
   const results = cards.filter((c) => match(c, f, saved)).sort(sortBy(f.sort));
-  const active = [...Object.keys(controls), "free", "onlySaved"].filter(
-    (k) => f[k],
-  ).length;
+  const active = [
+    ...Object.keys(controls),
+    "tested",
+    "free",
+    "onlySaved",
+  ].filter((k) => f[k]).length;
   const reset = () => change(initial);
   return (
     <>
@@ -1007,17 +1079,63 @@ function App() {
                   value={f.q}
                   onChange={(e) => change({ q: e.target.value })}
                   placeholder={t(
-                    "搜索卡名、卡种或支付平台",
+                    "搜索卡名、卡段 BIN 或支付平台",
                     "Search cards, wallets, networks…",
                   )}
                 />
               </form>
               <small>
                 {t(
-                  "按 / 搜索 · 资料仅供核对，不代办开卡",
+                  "按 / 搜索 · 卡面为生成示意图 · 实测来自原站",
                   "Press / to search or Enter for results",
                 )}
               </small>
+              <div className="finder">
+                <span>{t("我有", "My ID")}</span>
+                <Select
+                  label={t("持有证件", "My document")}
+                  placeholder={t("不限证件", "Any ID")}
+                  value={f.document}
+                  options={{
+                    id: t("身份证", "ID card"),
+                    passport: t("护照", "Passport"),
+                  }}
+                  onChange={(document) => change({ document, scope: "" })}
+                />
+                <span>{t("想付", "For")}</span>
+                <Select
+                  label={t("使用场景", "For")}
+                  placeholder={t("不限场景", "Any use")}
+                  value={f.service}
+                  options={controls.service[1]}
+                  onChange={(service) => change({ service })}
+                />
+                <button
+                  className="solid"
+                  onClick={() => {
+                    change({
+                      ...initial,
+                      document: f.document,
+                      service: f.service,
+                      q: f.q,
+                    });
+                    document
+                      .querySelector(".results")
+                      .scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  {t("找卡", "Find")}
+                </button>
+              </div>
+            </section>
+            <section className="learn">
+              {topics.slice(0, 4).map(([Icon, a, b], i) => (
+                <button key={i} onClick={() => setTopic(i)}>
+                  <Icon />
+                  {t(a, b)}
+                  <ChevronRight />
+                </button>
+              ))}
             </section>
             <section className="row tabs">
               <div className="scenes">
@@ -1066,6 +1184,14 @@ function App() {
                 ),
               )}
             </div>
+            {f.scope === "global" && (
+              <p className="hint">
+                {t(
+                  "仅表示收录了国际版。展开详情的国际版分档表查看独立费用和受理记录。",
+                  "Open the international plans section of each record for separate market fees.",
+                )}
+              </p>
+            )}
             {f.scope === "identity" && (
               <p className="hint">
                 <Info />
@@ -1088,6 +1214,7 @@ function App() {
                   />
                 ))}
                 {[
+                  ["tested", t("原站首页实测", "Featured tests")],
                   ["free", t("免开卡费", "Free issuance")],
                   ["onlySaved", t("只看收藏", "Saved only")],
                 ].map(([k, v]) => (
@@ -1124,17 +1251,26 @@ function App() {
                     : scopes[f.scope] || scenes[f.scene]}{" "}
                 <span>{results.length}</span>
               </h2>
-              <Select
-                label={t("排序", "Sort")}
-                options={{
-                  default: t("默认排序", "Default"),
-                  fx: t("外汇费从低到高", "Lowest FX fee"),
-                  open: t("开卡费从低到高", "Lowest issuance"),
-                  name: t("名称排序", "Name"),
-                }}
-                value={f.sort}
-                onChange={(v) => change({ sort: v })}
-              />
+              <div className="switcher">
+                <button onClick={() => setTable(!table)} aria-pressed={table}>
+                  {table ? t("卡片视图", "Cards") : t("表格排行", "Table")}
+                </button>
+                <Select
+                  label={t("排序", "Sort")}
+                  options={{
+                    default: t("默认排序", "Default"),
+                    rank: t("原站排名", "Reference rank"),
+                    latest: t("最近更新", "Latest"),
+                    grade: t("合规评级", "Source grade"),
+                    rebate: t("返现上限从高到低", "Highest reward rate"),
+                    fx: t("外汇费从低到高", "Lowest FX fee"),
+                    open: t("开卡费从低到高", "Lowest issuance"),
+                    name: t("名称排序", "Name"),
+                  }}
+                  value={f.sort}
+                  onChange={(v) => change({ sort: v })}
+                />
+              </div>
             </div>
             {(f.scene === "ai" || /claude|chatgpt/i.test(f.q)) && (
               <p className="hint">
@@ -1142,12 +1278,24 @@ function App() {
                 {aiNote}
               </p>
             )}
-            <div className="grid">
-              {results.slice(0, limit).map((c) => (
-                <Tile key={c.id} c={c} ctx={ctx} />
-              ))}
-            </div>
-            {results.length > limit && (
+            {f.sort === "rebate" && (
+              <p className="hint">
+                {t(
+                  "按公开档位的最高标称比例排序。另核对消费上限、会员门槛与奖励类型。",
+                  "Headline reward rates, excluding caps and membership conditions.",
+                )}
+              </p>
+            )}
+            {table && results.length > 0 ? (
+              <DirectoryTable results={results} open={ctx.open} />
+            ) : (
+              <div className="grid">
+                {results.slice(0, limit).map((c) => (
+                  <Tile key={c.id} c={c} ctx={ctx} />
+                ))}
+              </div>
+            )}
+            {!table && results.length > limit && (
               <button
                 className="solid more"
                 onClick={() => setLimit(limit + 24)}
@@ -1202,6 +1350,20 @@ function App() {
         </div>
         <small>{risk}</small>
       </footer>
+      {topic !== null && (
+        <Modal title={topics[topic][en ? 2 : 1]} close={() => setTopic(null)}>
+          <Topic topic={topic} />
+          <button
+            className="solid"
+            onClick={() => {
+              setTopic(null);
+              visit("guide");
+            }}
+          >
+            {t("完整新手指南", "Full guide")}
+          </button>
+        </Modal>
+      )}
       {detail && <Detail c={detail} ctx={ctx} />}
       {modal && <Compare ctx={ctx} />}
       {msg && <output>{msg}</output>}

@@ -59,3 +59,29 @@ test("complete catalog and distinct ID evidence", () => {
   assert.equal(filter("passport").length, 22);
   assert.equal(filter("identity").filter((c) => c.status === "lead").length, 1);
 });
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { picture, version } from "../src/profile.js";
+test("every product and variant has individual WebP artwork", () => {
+  const images = new Set();
+  for (const c of cards) {
+    if (c.ref) assert.equal(c.profile.versions.length, c.variants.length);
+    for (let i = 0; i < (c.variants?.length || 1); i++) {
+      const buf = readFileSync("public/" + picture(c, i));
+      assert.equal(buf.toString("ascii", 8, 12), "WEBP");
+      images.add(createHash("sha256").update(buf).digest("hex"));
+      if (c.ref) assert.equal(version(c, i).title, c.variants[i][0]);
+    }
+  }
+  assert.equal(images.size, 306);
+});
+test("reference views and version-specific costs", () => {
+  const query = (f) => cards.filter((c) => match(c, { ...initial, ...f }, []));
+  assert.equal(query({ scope: "global" }).length, 43);
+  assert.equal(query({ tested: true }).length, 16);
+  assert.equal(query({ grade: "A" }).length, 7);
+  const mp = query({ q: "456599" }).find((c) => c.id === "mp");
+  assert.equal(version(mp).fees.open[0], "10 USDT");
+  assert.equal(version(mp, 1).fees.open[0], "100 USDT");
+  assert.equal(version(mp, 1).title, "无界卡");
+});

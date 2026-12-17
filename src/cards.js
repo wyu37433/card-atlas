@@ -1,3 +1,4 @@
+import { enrich } from "./profile.js";
 const original = [
   {
     id: "bybit",
@@ -401,6 +402,6 @@ const priority = [
 const position = (c) =>
   priority.includes(c.id) ? priority.indexOf(c.id) : priority.length;
 export const cards = [
-  ...directory.map(entry),
+  ...directory.map(entry).map(enrich),
   ...original.filter((c) => !ids.has(c.id)),
 ].sort((a, b) => position(a) - position(b));
