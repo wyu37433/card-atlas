@@ -54,38 +54,29 @@
     "form": "虚拟卡 + 实体卡",
     "variants": [
       [
-        "Global Nova Card",
+        "Global Direct Card",
         false,
-        "10 USDT"
-      ],
-      [
-        "Elite Titan Card",
-        false,
-        "100 USDT"
+        "10 USDT（开卡费 10 美元）"
       ],
       [
         "Global Link Card",
         false,
-        "10 USDT + $10"
-      ],
-      [
-        "Platinum TapGo Card",
-        true
+        "10 USDT（开卡费 10 美元）"
       ],
       [
         "Global Subscription Card - Limited",
         false,
-        "35 USDT (25 + 10)"
+        "35 USDT（含 25 USDT 预存余额）"
       ],
       [
-        "Global Direct Card",
+        "Elite Titan Card",
         false,
-        "$35"
+        "100 USDT（开卡费 100 美元）"
       ],
       [
-        "Elite Nova Card",
-        false,
-        "100 USDT"
+        "Platinum TapGo Card",
+        true,
+        "100 USDT（含 65 美元可退押金，账户关闭 60 天后无欠费可退）"
       ]
     ],
     "ref": "musewallet",
@@ -111,18 +102,15 @@
     "variants": [
       [
         "台湾区",
-        false,
-        "$0"
+        false
       ],
       [
         "格鲁吉亚区",
-        false,
-        "$0"
+        false
       ],
       [
         "哈萨克斯坦区",
-        false,
-        "$0"
+        false
       ]
     ],
     "ref": "bybit",
@@ -148,58 +136,67 @@
       [
         "乐享 II 卡",
         false,
-        "$4.99"
+        "4.99 美元（首卡 0，另冻 10 美元拒付保证金）"
       ],
       [
         "无界卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "无境卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "无限卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "无限 II 卡",
         false,
-        "$4.99"
+        "虚拟 4.99 美元（首卡 0）；实体 68 美元或质押 ROOG"
       ],
       [
         "乐享卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "尊享卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "尊享 I 卡",
         false,
-        "$4.99"
+        "4.99 美元（首卡 0）"
       ],
       [
         "精英卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "精英 I 卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "精英 II 卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "智享卡",
-        true
+        true,
+        "4.99 美元（首卡 0）"
       ],
       [
         "随行卡",
         false,
-        "$4.99"
+        "4.99 美元（首卡 0）"
       ]
     ],
     "ref": "roogoo",
@@ -226,12 +223,12 @@
       [
         "臻选卡",
         false,
-        "50 USDT*"
+        "0 开卡费（需 50 USDT 保证金，多卡仅缴一次）"
       ],
       [
         "AI 尊享卡",
         false,
-        "50 USDT*"
+        "0 开卡费（需 50 USDT 保证金，多卡仅缴一次）"
       ]
     ],
     "ref": "gate",
@@ -258,15 +255,18 @@
     "variants": [
       [
         "Infini Lite",
-        false
+        false,
+        "首张卡免费（后续 10 美元，会员开卡券暂未开放）"
       ],
       [
         "Infini Pro",
-        false
+        false,
+        "首张卡免费（后续 10 美元，会员开卡券暂未开放）"
       ],
       [
         "Infini Max",
-        false
+        false,
+        "首张卡免费（后续 10 美元，需完成 KYC L2 认证）"
       ]
     ],
     "ref": "infini",
@@ -505,7 +505,8 @@
     "variants": [
       [
         "预算卡",
-        false
+        false,
+        "10 美元"
       ]
     ],
     "ref": "dogpay",
@@ -538,15 +539,18 @@
     "variants": [
       [
         "AI 卡",
-        false
+        false,
+        "1 美元"
       ],
       [
         "日常消费卡",
-        false
+        false,
+        "1 美元"
       ],
       [
         "数字商务卡",
-        false
+        false,
+        "1 美元"
       ]
     ],
     "ref": "wovia",
@@ -615,6 +619,44 @@
     ]
   },
   {
+    "id": "kem",
+    "name": "Kem",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡 + 实体卡",
+    "variants": [
+      [
+        "Visa 虚拟卡 / 实体卡",
+        false
+      ]
+    ],
+    "ref": "kem",
+    "sources": [
+      "https://kemapp.io/en/frequently-asked-questions"
+    ],
+    "open": "5 USDT",
+    "indicative": "≈1–2%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ],
+    "requirements": [],
+    "detail": [
+      "原站列有中国护照核验记录。发卡限制涉及中国大陆，证件与居住资格须分开核对。",
+      "Check residency separately from passport verification. Mainland issuance is restricted."
+    ]
+  },
+  {
     "id": "payfun",
     "name": "PayFun",
     "status": "conflict",
@@ -624,12 +666,12 @@
       [
         "流光卡",
         false,
-        "5 USDT"
+        "5 USDT（创世流光活动限时免费）"
       ],
       [
         "黑曜卡",
         false,
-        "5 / 100 USDT"
+        "虚拟卡 5 USDT；实体卡 100 USDT（白名单活动可减免）"
       ]
     ],
     "ref": "payfun",
@@ -648,6 +690,46 @@
     "services": []
   },
   {
+    "id": "pulsar",
+    "name": "Pulsar",
+    "status": "passport",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "Visa 虚拟卡",
+        false
+      ]
+    ],
+    "ref": "pulsar",
+    "requirements": [
+      "地址证明"
+    ],
+    "sources": [
+      "https://pulsar.money/"
+    ],
+    "open": 0,
+    "indicative": "≈1–1.5%",
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "Telegram 会员"
+    ],
+    "detail": [
+      "原站记录需要护照与境外住址证明，列出的发卡地区不包括中国大陆。",
+      "Check residency separately from passport verification. Mainland issuance is restricted."
+    ]
+  },
+  {
     "id": "poke",
     "name": "PokePay",
     "status": "conflict",
@@ -656,8 +738,7 @@
     "variants": [
       [
         "香港",
-        false,
-        "5 / 88 USDT"
+        false
       ]
     ],
     "ref": "pokepay",
@@ -941,39 +1022,6 @@
     ]
   },
   {
-    "id": "kem",
-    "name": "Kem",
-    "status": "passport",
-    "network": "Visa",
-    "form": "虚拟卡 + 实体卡",
-    "variants": [
-      [
-        "标准",
-        false
-      ]
-    ],
-    "ref": "cf-kem",
-    "sources": [
-      "https://kemapp.io/"
-    ],
-    "open": 0,
-    "indicative": "≈1–2%",
-    "uses": [
-      "ai",
-      "daily",
-      "wallet"
-    ],
-    "services": [
-      "Apple Pay",
-      "Google Pay",
-      "ChatGPT",
-      "Claude",
-      "Netflix",
-      "Spotify",
-      "Telegram 会员"
-    ]
-  },
-  {
     "id": "krak",
     "name": "Krak",
     "status": "passport",
@@ -1028,78 +1076,6 @@
       "https://www.kraken.com/features/crypto-card"
     ],
     "open": 0,
-    "uses": [
-      "ai",
-      "daily",
-      "wallet"
-    ],
-    "services": [
-      "Apple Pay",
-      "Google Pay",
-      "ChatGPT",
-      "Claude",
-      "Netflix",
-      "Spotify",
-      "Telegram 会员"
-    ]
-  },
-  {
-    "id": "lava",
-    "name": "Lava",
-    "status": "passport",
-    "network": "Visa",
-    "form": "虚拟卡",
-    "variants": [
-      [
-        "标准",
-        false
-      ]
-    ],
-    "ref": "cf-lava",
-    "requirements": [
-      "境外号码"
-    ],
-    "sources": [
-      "https://www.lava.xyz/card"
-    ],
-    "open": 0,
-    "uses": [
-      "ai",
-      "daily",
-      "wallet"
-    ],
-    "services": [
-      "Apple Pay",
-      "Google Pay",
-      "ChatGPT",
-      "Claude",
-      "Netflix",
-      "Spotify",
-      "美区 Apple ID",
-      "Telegram 会员"
-    ]
-  },
-  {
-    "id": "pulsar",
-    "name": "Pulsar",
-    "status": "passport",
-    "network": "Visa",
-    "form": "虚拟卡 + 实体卡",
-    "variants": [
-      [
-        "标准",
-        false
-      ]
-    ],
-    "ref": "cf-pulsar",
-    "requirements": [
-      "地址证明"
-    ],
-    "sources": [
-      "https://www.pulsar.money/"
-    ],
-    "open": 0,
-    "indicative": "≈1–1.5%",
     "uses": [
       "ai",
       "daily",
@@ -1181,7 +1157,8 @@
     "variants": [
       [
         "Starryblu 卡",
-        false
+        false,
+        "请先确认开卡资格及 App 内显示的费用"
       ]
     ],
     "ref": "starryblu",
@@ -1604,8 +1581,8 @@
     ],
     "ref": "cf-elite-nova-card",
     "detail": [
-      "与 MuseWallet 子卡同名，发行渠道和限制需分别核对。",
-      "Name overlaps with a MuseWallet variant. Check the issuing channel separately."
+      "原站目录保留历史条目。MuseWallet 已于 12 月 18 日的更新中移除此版本，请勿按旧价格申请。",
+      "Historical listing. Removed from the MuseWallet lineup."
     ],
     "sources": [
       "https://www.musewallet.io/download"
@@ -1626,8 +1603,8 @@
     ],
     "ref": "cf-global-nova-card",
     "detail": [
-      "与 MuseWallet 子卡同名，发行渠道和限制需分别核对。",
-      "Name overlaps with a MuseWallet variant. Check the issuing channel separately."
+      "原站目录保留历史条目。MuseWallet 已于 12 月 18 日的更新中移除此版本，请勿按旧价格申请。",
+      "Historical listing. Removed from the MuseWallet lineup."
     ],
     "sources": [
       "https://www.musewallet.io/download"
@@ -3036,6 +3013,44 @@
     "ref": "cf-laso",
     "open": 0,
     "indicative": "0%"
+  },
+  {
+    "id": "lava",
+    "name": "Lava",
+    "status": "closed",
+    "network": "Visa",
+    "form": "虚拟卡",
+    "variants": [
+      [
+        "标准",
+        false
+      ]
+    ],
+    "ref": "cf-lava",
+    "requirements": [],
+    "sources": [
+      "https://www.lava.xyz/card"
+    ],
+    "open": null,
+    "uses": [
+      "ai",
+      "daily",
+      "wallet"
+    ],
+    "services": [
+      "Apple Pay",
+      "Google Pay",
+      "ChatGPT",
+      "Claude",
+      "Netflix",
+      "Spotify",
+      "美区 Apple ID",
+      "Telegram 会员"
+    ],
+    "detail": [
+      "原站记录中国大陆居民受限。",
+      "Mainland residents are listed as restricted."
+    ]
   },
   {
     "id": "ledger",

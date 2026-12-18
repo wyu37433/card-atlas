@@ -1,0 +1,2755 @@
+[
+ {
+  "id": "mp",
+  "name": "MPChat",
+  "ref": "https://cardwiki.net/card/mp/",
+  "risk": "官方列身份证件与人脸核验，42 项受限证件签发地未列中国。未确认仅凭大陆身份证即可获批。实体卡不直邮大陆。",
+  "policy": "https://help.mp.net/en/articles/15555863-which-countries-and-regions-cannot-open-an-mpcard-unsupported-regions-list",
+  "restricted": false,
+  "date": "2026-11-14",
+  "kyc": {
+   "idCard": [
+    "可用",
+    "owner"
+   ],
+   "passport": [
+    "可用",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "kycText": "同一账户的两个版本共用一次实名核验。",
+  "fund": [
+   "USDT（TRC20 / BEP20 / ERC20）",
+   "Binance Pay"
+  ],
+  "versions": [
+   {
+    "idx": 0,
+    "slug": "cloud",
+    "title": "云影卡",
+    "form": "虚拟卡",
+    "image": "mp.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mp-cloud.png",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "新加坡",
+     "official"
+    ],
+    "prefix": [
+     "456599",
+     "official"
+    ],
+    "issuer": "旧卡段 49372410 · 新卡以 App 为准",
+    "fees": {
+     "open": [
+      "10 USDT",
+      "owner"
+     ],
+     "annual": [
+      "无",
+      "official"
+     ],
+     "spend": [
+      "0.8%",
+      "official"
+     ],
+     "fx": [
+      "按 Visa 官方汇率，平台不另加价",
+      "official"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     "官方没公开",
+     "none"
+    ],
+    "cash": [
+     "无常驻返现",
+     "official"
+    ],
+    "scenes": {
+     "ChatGPT": [
+      "官方列为适用",
+      "official"
+     ],
+     "Claude": [
+      "官方列为适用",
+      "official"
+     ],
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "支付宝": [
+      "支持绑定",
+      "official"
+     ],
+     "微信支付": [
+      "支持绑定",
+      "official"
+     ],
+     "Netflix": [
+      "支持",
+      "owner"
+     ],
+     "Spotify": [
+      "支持",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ],
+     "新加坡区 Apple ID": [
+      "能用（新加坡发卡）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "验证与拒付",
+      "3DS 每次 0.03 美元，交易失败每笔 0.80 美元，每月前 5 笔失败免收。"
+     ],
+     [
+      "销卡",
+      "删除卡片扣 3 USDT。账单资料应当准确，遇到拒付时避免连续重试。"
+     ]
+    ],
+    "links": {
+     "source": "https://help.mp.net/zh-CN/articles/16392613",
+     "blogUrl": "https://rinfinity.net/video-pgyvr3id_ls/",
+     "video": "https://www.youtube.com/watch?v=PgYvR3iD_ls",
+     "bili": null
+    },
+    "offer": [
+     "5 USDT",
+     "owner"
+    ]
+   },
+   {
+    "idx": 1,
+    "slug": "boundless",
+    "title": "无界卡",
+    "form": "实体卡",
+    "image": "mp-1.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mp-boundless.png",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "新加坡",
+     "official"
+    ],
+    "prefix": [
+     "456599",
+     "official"
+    ],
+    "issuer": "卡段以账户页面为准",
+    "fees": {
+     "open": [
+      "100 USDT",
+      "owner"
+     ],
+     "annual": [
+      "无",
+      "official"
+     ],
+     "spend": [
+      "0.8%",
+      "official"
+     ],
+     "fx": [
+      "按 Visa 官方汇率，平台不另加价",
+      "official"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     "官方没公开",
+     "none"
+    ],
+    "cash": [
+     "无常驻返现",
+     "official"
+    ],
+    "scenes": {
+     "ChatGPT": [
+      "官方列为适用",
+      "official"
+     ],
+     "Claude": [
+      "支持",
+      "owner"
+     ],
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "支付宝": [
+      "支持绑定",
+      "official"
+     ],
+     "微信支付": [
+      "支持绑定",
+      "official"
+     ],
+     "Netflix": [
+      "支持",
+      "owner"
+     ],
+     "Spotify": [
+      "支持",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ],
+     "新加坡区 Apple ID": [
+      "能用（新加坡发卡）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "配送",
+      "原站记录从 App v2.3.0 起提供申请，运费见订单。实体卡不直邮中国大陆。"
+     ],
+     [
+      "取现与线下",
+      "原站记录大陆 POS 与 ATM 不支持。境外 ATM 收取 2%，最低 1 美元。单笔及单日上限均为 1,500 美元，每月 15,000 美元。"
+     ]
+    ],
+    "links": {
+     "source": "https://help.mp.net/zh-CN/articles/16392604",
+     "blogUrl": "https://rinfinity.net/video-pgyvr3id_ls/",
+     "video": "https://www.youtube.com/watch?v=PgYvR3iD_ls",
+     "bili": null
+    },
+    "offer": [
+     "95 USDT",
+     "owner"
+    ]
+   }
+  ],
+  "changes": [
+   [
+    "2026-11-14",
+    "增列无界实体卡、境内受理范围与小额交易费用。"
+   ],
+   [
+    "2026-09-30",
+    "瞬行卡停止服务，原有账户迁至云影卡。"
+   ]
+  ],
+  "offer": "首次开卡后返 5 USDT 到钱包。云影卡净支出 5 USDT，无界卡 95 USDT。",
+  "notes": [
+   "云影和无界共用一次账户实名。旧云影卡的 BIN 可能为 49372410，请以账户中显示的卡段为准。",
+   "不超过 1 美元的交易另加 0.10 美元。资料提到的商户包括 Amazon、Claude、Netflix、Spotify、PayPal 和 YouTube。"
+  ],
+  "review": {
+   "grade": "C",
+   "major": [],
+   "reg": [
+    "美国 FinCEN MSB 登记（MP Network Inc.）",
+    "香港 TCSP（信托或公司服务提供者）牌照",
+    "萨尔瓦多比特币服务商（BSP）登记"
+   ],
+   "issuer": "官网写与持牌发卡行合作，具体发卡行未公开具名",
+   "negative": [],
+   "sources": [
+    "https://www.mp.net/licenses"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "10 USDT 起",
+  "spend": "0.8%",
+  "shared": false
+ },
+ {
+  "id": "musewallet",
+  "name": "MuseWallet",
+  "ref": "https://cardwiki.net/card/musewallet/",
+  "risk": "MuseWallet 用户协议将中国大陆列入禁限范围。不要凭第三方开卡记录判断现行资格。",
+  "policy": "https://musewallet.io/Terms_of_Service_EN.html",
+  "restricted": true,
+  "date": "2026-12-18",
+  "kyc": {
+   "idCard": [
+    "可用",
+    "owner"
+   ],
+   "passport": [
+    "可用",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "kycText": "Global Link 要求 L2，其他展示版本按 L1 记录。",
+  "fund": [
+   "USDT",
+   "USDC"
+  ],
+  "versions": [
+   {
+    "idx": 0,
+    "title": "Global Direct Card",
+    "image": "musewallet.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "network": [
+     "Mastercard",
+     "owner"
+    ],
+    "prefix": [
+     ""
+    ],
+    "country": [
+     ""
+    ],
+    "form": "虚拟卡",
+    "issuer": null,
+    "fees": {
+     "open": [
+      "10 USDT（开卡费 10 美元）",
+      "owner"
+     ],
+     "annual": [
+      "无月费 / 实体卡免年费",
+      "owner"
+     ],
+     "spend": [
+      "美元交易 1% · 非美元交易 3.5%",
+      "owner"
+     ],
+     "fx": [
+      "非美元交易 3.5%",
+      "owner"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     ""
+    ],
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "scenes": {
+     "Claude": [
+      "支持",
+      "official"
+     ],
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "OnlyFans": [
+      "支持",
+      "owner"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "使用说明",
+      "L1。未列小额费和验证费，集中撤销或拒付可能触发冻结。"
+     ]
+    ],
+    "links": {
+     "video": "https://www.youtube.com/watch?v=8JEkhlZEIE8",
+     "blogUrl": "https://rinfinity.net/video-8jekhlzeie8/",
+     "source": "https://www.musepay.io/"
+    }
+   },
+   {
+    "idx": 1,
+    "title": "Global Link Card",
+    "image": "musewallet.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "network": [
+     "Visa",
+     "owner"
+    ],
+    "prefix": [
+     "454924",
+     "ref"
+    ],
+    "country": [
+     "美国（波多黎各）",
+     "ref"
+    ],
+    "form": "虚拟卡",
+    "issuer": "Zenus Bank",
+    "fees": {
+     "open": [
+      "10 USDT（开卡费 10 美元）",
+      "owner"
+     ],
+     "annual": [
+      "无月费 / 实体卡免年费",
+      "owner"
+     ],
+     "spend": [
+      "清算费 0.5% + 0.20 美元/笔 · 授权费 0.15 美元/笔",
+      "owner"
+     ],
+     "fx": [
+      "非美元交易 1.2%",
+      "owner"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     ""
+    ],
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "scenes": {
+     "AI 订阅": [
+      "支持",
+      "official"
+     ],
+     "OnlyFans": [
+      "支持",
+      "owner"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "使用说明",
+      "L2。验证费 0.10 美元，旧 BIN 537100 为 0.50 美元。每笔授权 0.15 美元，清算另计 0.5% 加 0.20 美元。"
+     ]
+    ],
+    "links": {
+     "video": "https://www.youtube.com/watch?v=8JEkhlZEIE8",
+     "blogUrl": "https://rinfinity.net/video-8jekhlzeie8/",
+     "source": "https://www.musepay.io/"
+    }
+   },
+   {
+    "idx": 2,
+    "title": "Global Subscription Card - Limited",
+    "image": "musewallet.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "network": [
+     "Mastercard",
+     "owner"
+    ],
+    "prefix": [
+     "558325",
+     "owner"
+    ],
+    "country": [
+     "香港",
+     "ref"
+    ],
+    "form": "虚拟卡",
+    "issuer": "Photon Dance",
+    "fees": {
+     "open": [
+      "35 USDT（含 25 USDT 预存余额）",
+      "owner"
+     ],
+     "annual": [
+      "无月费 / 实体卡免年费",
+      "owner"
+     ],
+     "spend": [
+      "交易费率 1% · 低于 50 美元收 0.3 美元 小额费 · 无月费",
+      "owner"
+     ],
+     "fx": [
+      "按卡种 非美元 1.2%–3.5%",
+      "owner"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     "25 USDT",
+     "owner"
+    ],
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "scenes": {
+     "预充值 25 美元": [
+      "支持",
+      "official"
+     ],
+     "OnlyFans": [
+      "支持",
+      "owner"
+     ],
+     "ChatGPT": [
+      "不支持（香港卡段）",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "使用说明",
+      "L1。35 USDT 中含 25 USDT 预存余额，最低充值 25 USDT，免授权费。"
+     ]
+    ],
+    "links": {
+     "video": "https://www.youtube.com/watch?v=8JEkhlZEIE8",
+     "blogUrl": "https://rinfinity.net/video-8jekhlzeie8/",
+     "source": "https://www.musepay.io/"
+    }
+   },
+   {
+    "idx": 3,
+    "title": "Elite Titan Card",
+    "image": "musewallet.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "network": [
+     "Visa",
+     "owner"
+    ],
+    "prefix": [
+     ""
+    ],
+    "country": [
+     ""
+    ],
+    "form": "实体卡",
+    "issuer": null,
+    "fees": {
+     "open": [
+      "100 USDT（开卡费 100 美元）",
+      "owner"
+     ],
+     "annual": [
+      "无月费 / 实体卡免年费",
+      "owner"
+     ],
+     "spend": [
+      "SGD 交易 2% · 非 SGD 交易 4%",
+      "owner"
+     ],
+     "fx": [
+      "非 SGD 交易 4%",
+      "owner"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     ""
+    ],
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "scenes": {
+     "ATM": [
+      "支持 ATM 取现",
+      "official"
+     ],
+     "OnlyFans": [
+      "支持",
+      "owner"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "使用说明",
+      "L1。实体版可用 ATM，批量退款和拒付可能引发冻结及每笔 10 美元费用。"
+     ]
+    ],
+    "links": {
+     "video": "https://www.youtube.com/watch?v=8JEkhlZEIE8",
+     "blogUrl": "https://rinfinity.net/video-8jekhlzeie8/",
+     "source": "https://www.musepay.io/"
+    }
+   }
+  ],
+  "changes": [
+   [
+    "2026-12-18",
+    "Global Direct 的开卡费已从 35 USDT 调整为 10 USDT。Global Nova 和 Elite Nova 已从当前版本移除。"
+   ],
+   [
+    "2026-11-14",
+    "曾收录 Global Nova 的卡段及申请费用。"
+   ]
+  ],
+  "offer": "原站列有 5 USDT 开卡抵扣和 1 USDT 扫码消费券，适用版本以活动页为准。",
+  "notes": [
+   "Global Direct 的开卡费已从 35 USDT 调整为 10 USDT。Global Nova 和 Elite Nova 已从当前版本移除。",
+   "各版本的身份验证等级与交易费用不同，原站旧视频中的版本与价格可能已变化。"
+  ],
+  "review": {
+   "grade": "C",
+   "major": [],
+   "reg": [
+    "香港 TCSP（信托或公司服务提供者）",
+    "澳洲 VASP / 汇款登记",
+    "萨尔瓦多比特币服务商登记"
+   ],
+   "issuer": "官网写有多家发卡合作方，未具名",
+   "negative": [],
+   "sources": [
+    "https://musepay.io/about-us",
+    "https://www.musepay.io/"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "10–100 USDT",
+  "spend": "1%–4%",
+  "shared": true
+ },
+ {
+  "id": "bybit",
+  "name": "Bybit",
+  "ref": "https://cardwiki.net/card/bybit/",
+  "risk": "Bybit 明列中国大陆为服务限制地区，持有身份证不改变所在地限制。",
+  "policy": "https://www.bybit.com/en/help-center/article/Service-Restricted-Countries",
+  "restricted": true,
+  "date": "2026-12-11",
+  "kyc": {
+   "idCard": [
+    "可用",
+    "owner"
+   ],
+   "passport": [
+    "可用",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "kycText": "账户实名、发卡地区和常住地是不同的审核条件。格鲁吉亚版另需护照。",
+  "fund": [
+   "Bybit 账户余额"
+  ],
+  "versions": [
+   {
+    "idx": 0,
+    "slug": "taiwan",
+    "title": "台湾区",
+    "form": "虚拟卡 + 实体卡",
+    "image": "bybit.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bybit.webp",
+    "network": [
+     "Visa 或 Mastercard",
+     "owner"
+    ],
+    "country": [
+     "台湾",
+     "owner"
+    ],
+    "prefix": [
+     "537872",
+     "owner"
+    ],
+    "issuer": "原站记录实际可能是哈萨克斯坦预付卡",
+    "fees": {
+     "open": [
+      "虚拟卡免开卡费",
+      "owner"
+     ],
+     "annual": [
+      "无年费",
+      "official"
+     ],
+     "spend": [
+      "0.9%（加密货币兑换费，全区一致）",
+      "official"
+     ],
+     "fx": [
+      "美元跨境费 2%，非美元外汇费 2%",
+      "official"
+     ],
+     "topup": [
+      "无（直接扣资金账户）",
+      "official"
+     ]
+    },
+    "min": [
+     "卡没有单独余额，没有最低充值要求（直接扣 Bybit 资金账户余额）",
+     "official"
+    ],
+    "cash": [
+     "2%–10%（按月消费分档，只限加密资产消费）",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "不支持（亚太区）",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "实体卡与额度",
+      "实体卡 5 USDT，原站列为 Tier 2 起。每笔和每天最高 1 万美元，每月 5 万美元。"
+     ],
+     [
+      "发行通道",
+      "原站标注台湾区存在由哈萨克斯坦通道发出的 Mastercard 预付卡，需区分开卡区和实际发卡地。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.bybit.com/en/help-center/article/FAQ-Bybit-Card-General-Inquiries",
+     "blogUrl": "https://rinfinity.net/video-lkcd4njacny/",
+     "video": "https://www.youtube.com/watch?v=LkCd4njACNY",
+     "bili": null
+    },
+    "offer": null
+   },
+   {
+    "idx": 1,
+    "slug": "georgia",
+    "title": "格鲁吉亚区",
+    "form": "虚拟卡 + 实体卡",
+    "image": "bybit.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bybit.webp",
+    "network": [
+     "Mastercard",
+     "official"
+    ],
+    "country": [
+     "格鲁吉亚",
+     "owner"
+    ],
+    "prefix": [
+     "536708",
+     "owner"
+    ],
+    "issuer": "Pave Bank · 仅护照",
+    "fees": {
+     "open": [
+      "虚拟卡免开卡费",
+      "owner"
+     ],
+     "annual": [
+      "无年费",
+      "official"
+     ],
+     "spend": [
+      "0.9%（加密货币兑换费）",
+      "official"
+     ],
+     "fx": [
+      "美元 0%，其他币种 2%",
+      "owner"
+     ],
+     "topup": [
+      "无（直接扣资金账户）",
+      "official"
+     ]
+    },
+    "min": [
+     "卡没有单独余额，没有最低充值要求（直接扣 Bybit 资金账户余额）",
+     "official"
+    ],
+    "cash": [
+     "2%–10%（按月消费分档，只限加密资产消费）",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持（部分设备实测不稳定）",
+      "owner"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "证件例外",
+      "格鲁吉亚版本按原站记录需护照。Pave Bank 发行，实体卡费用 29.99 USDT，配送范围需向发卡方确认。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.bybit.com/en/help-center/article/FAQ-Bybit-Card-General-Inquiries",
+     "blogUrl": "https://rinfinity.net/video-lkcd4njacny/",
+     "video": "https://www.youtube.com/watch?v=LkCd4njACNY",
+     "bili": null
+    },
+    "offer": null
+   },
+   {
+    "idx": 2,
+    "slug": "kazakhstan",
+    "title": "哈萨克斯坦区",
+    "form": "虚拟卡 + 实体卡",
+    "image": "bybit.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bybit.webp",
+    "network": [
+     "Mastercard",
+     "official"
+    ],
+    "country": [
+     "哈萨克斯坦",
+     "owner"
+    ],
+    "prefix": [
+     "537872",
+     "owner"
+    ],
+    "issuer": "Bybit Limited / S1LKPAY",
+    "fees": {
+     "open": [
+      "虚拟卡免开卡费",
+      "owner"
+     ],
+     "annual": [
+      "无年费",
+      "official"
+     ],
+     "spend": [
+      "0.9%（加密货币兑换费）",
+      "official"
+     ],
+     "fx": [
+      "2%（跨境交易费，刷纯美元也收，总成本 2.9%）",
+      "official"
+     ],
+     "topup": [
+      "无（直接扣资金账户）",
+      "official"
+     ]
+    },
+    "min": [
+     "卡没有单独余额，没有最低充值要求（直接扣 Bybit 资金账户余额）",
+     "official"
+    ],
+    "cash": [
+     "2%–10%（按月消费分档，只限加密资产消费）",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "发行通道",
+      "原站把 537872 归入 Bybit Limited 与 S1LKPAY 的预付卡通道，并记录与台湾区存在相同卡段。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.bybit.com/en/help-center/article/FAQ-Bybit-Card-General-Inquiries",
+     "blogUrl": "https://rinfinity.net/video-lkcd4njacny/",
+     "video": "https://www.youtube.com/watch?v=LkCd4njACNY",
+     "bili": "https://www.bilibili.com/video/BV1SuoxBhEHL/"
+    },
+    "offer": null
+   }
+  ],
+  "changes": [
+   [
+    "2026-12-11",
+    "区分 Pave Bank 及 S1LKPAY 通道，订正美元交易和护照条件。"
+   ],
+   [
+    "2026-11-21",
+    "更新新用户活动与视频、图文记录。"
+   ],
+   [
+    "2026-11-15",
+    "分开标注欧洲和亚太市场的居住证明。"
+   ],
+   [
+    "2026-11-14",
+    "记录当期兑换费和迎新上限，后续已有调整。"
+   ]
+  ],
+  "offer": "下卡后 30 天内累计消费达到 100 美元，原站列有 10 USDT 奖励。另有需在 15 天内报名的分档任务，最多 26 USDT。",
+  "notes": [
+   "返现针对符合条件的数字资产消费，法币消费不参加。欧洲版另要求欧洲经济区居住资格和地址证明。",
+   "原站列出实体卡每月前 100 美元 ATM 取款免手续费，超出部分收 2%。实体卡或风控审核可能要求近三个月境外住址文件。"
+  ],
+  "review": {
+   "grade": "B",
+   "major": [
+    "欧盟 MiCA（奥地利 FMA，2025-05）",
+    "阿联酋 SCA 虚拟资产平台运营牌照",
+    "哈萨克斯坦 AIFC（AFSA 监管的卡计划）"
+   ],
+   "reg": [
+    "迪拜 VARA：临时、未运营批准"
+   ],
+   "issuer": "按地区不同：英国 Moorwand、欧盟 Harmoniie SAS、格鲁吉亚持牌数字银行 Pave Bank、哈萨克斯坦 AIFC 为 Bybit Limited（S1LKPAY 合作）；台湾区免地址证明通道同为 S1LKPAY",
+   "negative": [
+    "2025-02 交易所被盗约 15 亿美元（安全事件，非监管处罚）"
+   ],
+   "sources": [
+    "https://cointelegraph.com/news/bybit-secures-mica-license-establishes-eu-hq-in-vienna",
+    "https://www.unlock-bc.com/en/bybit-sca-license-uae",
+    "https://cryptoslate.com/products/bybit-card/",
+    "https://defillama.com/cex/card-details/bybit"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "虚拟卡免费",
+  "spend": "0.9% 兑换",
+  "shared": true
+ },
+ {
+  "id": "roogoo",
+  "name": "Roogoo",
+  "ref": "https://cardwiki.net/card/roogoo/",
+  "risk": "Roogoo 用户协议将中国列为禁止地区，涉及公民及居民。",
+  "policy": "https://roogoo.com/en/agreement",
+  "restricted": true,
+  "date": "2026-12-13",
+  "kyc": {
+   "idCard": [
+    "可用",
+    "owner"
+   ],
+   "passport": [
+    "可用",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "kycText": "多个版本共用账户认证，卡种和发行地区分别核对。",
+  "fund": [],
+  "versions": [
+   {
+    "idx": 0,
+    "slug": "enjoy-2",
+    "title": "乐享 II 卡",
+    "form": "虚拟卡",
+    "image": "roogoo.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "美国（波多黎各）",
+     "official"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "4.99 美元（首卡 0，另冻 10 美元拒付保证金）",
+      "official"
+     ],
+     "annual": [
+      "0.5 美元 / 月（月消费满 200 美元免下月）",
+      "official"
+     ],
+     "spend": [
+      "2.6%（最低 0.3 美元 / 笔）",
+      "official"
+     ],
+     "fx": [
+      "0%",
+      "official"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     "最低 20 美元，余额与拒付保证金各 10 美元",
+     "official"
+    ],
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "暂不支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "支持（官方：适用 AI 订阅）",
+      "official"
+     ],
+     "Claude": [
+      "支持（官方：适用 AI 订阅）",
+      "official"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ],
+     "美区 Apple ID": [
+      "能用（美国发卡）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "有效期与验证",
+      "有效期 5 年，可做 3DS 和 AVS 验证。原站列出 AI 订阅、App Store 和 Google Play。"
+     ],
+     [
+      "低额及管理费",
+      "消费 2.6%，每笔最低 0.30 美元，含零金额预授权。冻结期间仍收月费，本周期入账 200 美元可免下期。"
+     ],
+     [
+      "首充及冻结",
+      "20 美元中，10 美元为余额、10 美元为拒付保证金。销卡后一个月无新账单退还保证金。转出需留 10 美元，低于 2 美元冻结，恢复至 10 美元以上解冻。"
+     ],
+     [
+      "拒付与注销",
+      "每月前 3 次拒付各 0.50 美元，之后每次 1 美元。销卡后 90 天内的授权仍可能计费。免费卡另核对 20 笔、1,000 美元的免销卡费条件。"
+     ]
+    ],
+    "links": {
+     "source": "https://help.roogoo.com/zh-CN/articles/14644643",
+     "blogUrl": "https://rinfinity.net/video-opsy7xq_wru/",
+     "video": "https://www.youtube.com/watch?v=opsY7xQ_wrU",
+     "bili": null
+    },
+    "offer": null
+   },
+   {
+    "idx": 4,
+    "slug": "infinity-2",
+    "title": "无限 II 卡",
+    "form": "虚拟卡 + 实体卡",
+    "image": "roogoo.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "香港",
+     "official"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "虚拟 4.99 美元（首卡 0）；实体 68 美元或质押 ROOG",
+      "official"
+     ],
+     "annual": [
+      "0–0.5 美元 / 月（按卡种，月消费满 200 美元免下月）",
+      "official"
+     ],
+     "spend": [
+      "1.6%",
+      "official"
+     ],
+     "fx": [
+      "0%",
+      "official"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     "虚拟版首充 10 美元起，实体版 200 美元",
+     "official"
+    ],
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "不支持（官方写明不支持 AI 订阅）",
+      "official"
+     ],
+     "Claude": [
+      "不支持（官方写明不支持 AI 订阅）",
+      "official"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "有效期与限额",
+      "3 年，支持 3DS、AVS 及两大应用商店，原站明确不支持 AI 订阅。每笔 2.5 万、每天 5 万、每年 100 万美元。"
+     ],
+     [
+      "虚拟卡",
+      "每次授权 0.20 美元。10 美元起充，续充 1 美元整数起。最低留存 10 美元，低于 2 美元冻结，补至 10 美元以上恢复。负余额或连续 5 次拒付可能销卡。"
+     ],
+     [
+      "拒付与撤销",
+      "保证金 10 美元。每月前 3 次拒付各 0.50 美元，此后 1 美元。撤销按 5 美元门槛分为 0.20 或 1 美元，争议处理 50 美元。销卡条件参考尊享 I。"
+     ],
+     [
+      "实体版",
+      "需单独申领，制卡周期约 7 至 30 天，激活前同号虚拟卡不可用。首充 200 美元，费用方案含 68 美元制卡费及 10 美元保证金。另一方案涉及价值 200 USDT 的 ROOG 锁定三年，不支持提前解除。"
+     ],
+     [
+      "运费与取现",
+      "原站按大陆、港澳台、东南亚、其他地区列示两档邮费，分别为 0 / 30 / 60 / 100 和 0 / 35 / 65 / 100 美元。制卡相关扣款不退。ATM 每笔 2 美元另加 2%，大陆 ATM 受限。"
+     ]
+    ],
+    "links": {
+     "source": "https://help.roogoo.com/zh-CN/articles/15858866",
+     "blogUrl": "https://rinfinity.net/video-opsy7xq_wru/",
+     "video": "https://www.youtube.com/watch?v=opsY7xQ_wrU",
+     "bili": null
+    },
+    "offer": null
+   },
+   {
+    "idx": 7,
+    "slug": "premier-1",
+    "title": "尊享 I 卡",
+    "form": "虚拟卡",
+    "image": "roogoo.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "美国",
+     "official"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "4.99 美元（首卡 0）",
+      "official"
+     ],
+     "annual": [
+      "0–0.5 美元 / 月（按卡种，月消费满 200 美元免下月）",
+      "official"
+     ],
+     "spend": [
+      "1.1%",
+      "official"
+     ],
+     "fx": [
+      "美元区 0%，非美元区 1.6%",
+      "official"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     "首充 20 美元起，保证金另计",
+     "official"
+    ],
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "支持（官方：适用 AI 订阅）",
+      "official"
+     ],
+     "Claude": [
+      "支持（官方：适用 AI 订阅）",
+      "official"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ],
+     "美区 Apple ID": [
+      "能用（美国发卡）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "验证与授权",
+      "3 年虚拟卡，不支持 3DS 或 AVS。零额授权 0.10 美元，非零额 0.20 美元。部分多账户商户 0.20 至 1 美元。Visa 首次商户授权另收 0.10 美元。"
+     ],
+     [
+      "保证金与拒付",
+      "拒付保证金 50 美元。每月前 3 次拒付各 0.50 美元，之后每次 1 美元。交易撤销 1 美元，争议处理 50 美元。"
+     ],
+     [
+      "冻结与销卡",
+      "首充与转出保留金额为 20 美元，余额低于 5 美元冻结，恢复至 20 美元以上解冻。余额负数或连续 5 次拒付会进入销卡流程。原站列有 72 小时冲正窗口，期间新授权可能直接销卡。"
+     ],
+     [
+      "销卡费",
+      "付费卡为零，免费卡可能扣回 4.99 美元。减免要同时核对 20 次以上非零授权及累计消费 1,000 美元条件。"
+     ]
+    ],
+    "links": {
+     "source": "https://help.roogoo.com/zh-CN/articles/17135863",
+     "blogUrl": "https://rinfinity.net/video-opsy7xq_wru/",
+     "video": "https://www.youtube.com/watch?v=opsY7xQ_wrU",
+     "bili": null
+    },
+    "offer": null
+   },
+   {
+    "idx": 12,
+    "slug": "buddy",
+    "title": "随行卡",
+    "form": "虚拟卡",
+    "image": "roogoo.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "新加坡",
+     "official"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "4.99 美元（首卡 0）",
+      "official"
+     ],
+     "annual": [
+      "0–0.5 美元 / 月（按卡种，月消费满 200 美元免下月）",
+      "official"
+     ],
+     "spend": [
+      "2.5%",
+      "official"
+     ],
+     "fx": [
+      "0%",
+      "official"
+     ],
+     "topup": [
+      "0%",
+      "official"
+     ]
+    },
+    "min": [
+     "首充 20 美元起，保证金另计",
+     "official"
+    ],
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "暂不支持（官方预计 2026 年第四季度）",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ],
+     "新加坡区 Apple ID": [
+      "能用（新加坡发卡）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "有效期与授权",
+      "5 年虚拟卡。每笔不超过 1 美元时授权费 0.10 美元，终身零费率档可豁免，试用档不豁免。支持 Google Pay 及内地、香港支付宝。"
+     ],
+     [
+      "余额与费用",
+      "首充至少 20 美元，续充为 5 美元起的整数，转出保留 20 美元。余额低于 3 美元会冻结，补至 20 美元以上恢复。撤销 1 美元，争议处理 50 美元。拒付费按余额比例计。"
+     ],
+     [
+      "销卡",
+      "负余额或连续拒付 5 次可致销卡，周期为一个自然月。费用条件参照尊享 I。"
+     ]
+    ],
+    "links": {
+     "source": "https://help.roogoo.com/zh-CN/articles/14703843",
+     "blogUrl": "https://rinfinity.net/video-opsy7xq_wru/",
+     "video": "https://www.youtube.com/watch?v=opsY7xQ_wrU",
+     "bili": null
+    },
+    "offer": null
+   }
+  ],
+  "changes": [
+   [
+    "2026-12-13",
+    "更新四种虚拟卡的消费费率和旧版差异。"
+   ],
+   [
+    "2026-12-02",
+    "补入二类卡、月管理费、保证金和新版价格。"
+   ],
+   [
+    "2026-11-14",
+    "记录退款扣费及阶段性免手续费额度。"
+   ]
+  ],
+  "offer": "原站记录的开卡充值返还为 1 美元。",
+  "notes": [
+   "各版本共用账户验证，退款手续费为 2.5%。部分免费卡未满足使用条件时，注销费为 4.99 美元。",
+   "原站所列四款的基础消费费在 1.1% 至 2.6% 之间，另需逐卡计算授权费和拒付成本。"
+  ],
+  "review": {
+   "grade": "C",
+   "major": [],
+   "reg": [
+    "美国 FinCEN MSB 登记（Roogoo Inc.，编号 31000303613698）"
+   ],
+   "issuer": "官方未公开具名（按卡段查询，部分波多黎各卡由 Banco San Juan Internacional 发行）",
+   "negative": [
+    "多位用户反馈遇到冻卡、失败扣费、销卡手续费等情况"
+   ],
+   "sources": [
+    "https://www.roogoo.com/"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "首卡免费",
+  "spend": "1.1%–2.6%",
+  "shared": true
+ },
+ {
+  "id": "gate",
+  "name": "Gate",
+  "ref": "https://cardwiki.net/card/gate/",
+  "risk": "Gate 将中国大陆列入限制地区，可能限制或禁止部分或全部服务。",
+  "policy": "https://www.gate.com/zh/help/guide/faq/40959/restricted-locations/restricted-locations",
+  "restricted": true,
+  "date": "2026-12-17",
+  "kyc": {
+   "idCard": [
+    "可用",
+    "owner"
+   ],
+   "passport": [
+    "可用",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "kycText": "原站记载 Gate 二级认证，欧洲版需要当地地址证明。",
+  "fund": [
+   "Gate 账户余额（USDT、BTC、ETH、GT 可直接消费）"
+  ],
+  "versions": [
+   {
+    "idx": 0,
+    "slug": "essential",
+    "title": "臻选卡",
+    "form": "虚拟卡",
+    "image": "gate.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-sync-gate.webp",
+    "network": [
+     "Mastercard",
+     "official"
+    ],
+    "country": [
+     "美国（波多黎各）",
+     "owner"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "0 开卡费（需 50 USDT 保证金，多卡仅缴一次）",
+      "official"
+     ],
+     "annual": [
+      "无",
+      "official"
+     ],
+     "spend": [
+      "0%",
+      "official"
+     ],
+     "fx": [
+      "美元 0%；非美元 1.70%",
+      "official"
+     ],
+     "topup": [
+      "0.90%（首次充值 10 USDT 免费）",
+      "official"
+     ]
+    },
+    "min": [
+     "该地区未公布，欧洲区为 15 USDT",
+     "official"
+    ],
+    "cash": [
+     "1%–8%（T0 至 T5 积分兑换）",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "暂不支持（因 Apple 系统审核原因，2026-12 多位用户反馈绑卡提示联系发卡行）",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "支持",
+      "owner"
+     ],
+     "Claude": [
+      "支持",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ],
+     "美区 Apple ID": [
+      "能用（美国发卡）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "撤销及争议",
+      "撤销每笔 1 美元，商户退款扣 2%，拒付争议每次 35 美元。Google Pay 有支持记录，Apple Pay 暂不可用。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.gate.com/zh/help/gatecard/gc7/100745/gate-card-fee-rates-limits",
+     "blogUrl": "https://rinfinity.net/video-gxbrvd-x9qi/",
+     "video": "https://www.youtube.com/watch?v=gXbRVD-x9QI",
+     "bili": "https://www.bilibili.com/video/BV1ZhuF6WErD/"
+    },
+    "offer": null
+   },
+   {
+    "idx": 1,
+    "slug": "ai-elite",
+    "title": "AI 尊享卡",
+    "form": "虚拟卡",
+    "image": "gate.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-sync-gate.webp",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "美国",
+     "owner"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "0 开卡费（需 50 USDT 保证金，多卡仅缴一次）",
+      "official"
+     ],
+     "annual": [
+      "无",
+      "official"
+     ],
+     "spend": [
+      "0%",
+      "official"
+     ],
+     "fx": [
+      "美元 0%；非美元 1.50%",
+      "official"
+     ],
+     "topup": [
+      "0.90%（首次充值 10 USDT 免费）",
+      "official"
+     ]
+    },
+    "min": [
+     "该地区未公布，欧洲区为 15 USDT",
+     "official"
+    ],
+    "cash": [
+     "1%–8%（按 T0–T5 等级；T1+ 等级另享每月首笔 AI 订阅 50% 现金券返现，上限 10 USDT）",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "暂不支持（官方未标示支持，因 Apple 系统审核原因无法绑定）",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "支付宝": [
+      "支持绑定",
+      "official"
+     ],
+     "微信支付": [
+      "支持绑定",
+      "official"
+     ],
+     "ChatGPT": [
+      "支持（T1+ 享 50% 返现）",
+      "official"
+     ],
+     "Claude": [
+      "支持（T1+ 享 50% 返现）",
+      "official"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ],
+     "美区 Apple ID": [
+      "能用（美国发卡）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "AI 订阅权益",
+      "原站列 T1 起（月消费 500 美元或 Gate VIP5+），每月首笔合格 AI 官方直付的现金券为 50%，上限 10 USDT。列举 ChatGPT、Claude、Gemini、Cursor、Perplexity。"
+     ],
+     [
+      "钱包",
+      "资料列出 Google Pay、支付宝和微信支付，Apple Pay 暂停支持。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.gate.com/zh/help/gatecard/gc7/100745/gate-card-fee-rates-limits",
+     "blogUrl": "https://rinfinity.net/video-gxbrvd-x9qi/",
+     "video": "https://www.youtube.com/watch?v=gXbRVD-x9QI",
+     "bili": "https://www.bilibili.com/video/BV1ZhuF6WErD/"
+    },
+    "offer": null
+   }
+  ],
+  "changes": [
+   [
+    "2026-12-17",
+    "两款均改为 Apple Pay 暂不支持。"
+   ],
+   [
+    "2026-11-24",
+    "增补 50 USDT 保证金和退款条件。"
+   ],
+   [
+    "2026-11-22",
+    "区分日常积分返现和 AI 首笔订阅券。"
+   ],
+   [
+    "2026-11-15",
+    "明确欧洲地区和其他卡的申请材料区别。"
+   ],
+   [
+    "2026-11-14",
+    "新增臻选、AI 尊享两种卡和充值费。"
+   ]
+  ],
+  "offer": "申卡后 30 天内消费合计 100 USDT 对应 2 USDT 奖励。",
+  "notes": [
+   "原站记录需要二级认证，虚拟卡审核时间约 3 至 5 分钟。欧洲版 Visa 另有欧洲经济区地址资料要求。",
+   "2026-11-20 起，50 USDT 为多卡共用的保证金，不是可消费余额。原站列出销卡次日起连续 15 天无失败交易可退，最长至第 45 天退回现货账户。"
+  ],
+  "review": {
+   "grade": "B",
+   "major": [
+    "欧盟 MiCA（马耳他 MFSA，2025-09/10）",
+    "马耳他支付机构 PI（2026-02）",
+    "迪拜 VARA 正式运营牌照（2025-04）"
+   ],
+   "reg": [
+    "澳洲 AUSTRAC 数字货币交易登记"
+   ],
+   "issuer": "未公开",
+   "negative": [],
+   "sources": [
+    "https://www.tipranks.com/news/newswire/gate-group-announces-gate-technology-ltd-received-the-mica-license-from-malta-financial-services-authority-mfsa-extends-its-compliance-footprint-in-europe",
+    "https://stablecoininsider.org/gate-secures-malta-psd2-license/",
+    "https://www.crunchbase.com/organization/gate"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "0 开卡费",
+  "spend": "0%",
+  "shared": true
+ },
+ {
+  "id": "wovia",
+  "name": "WOVIA",
+  "ref": "https://cardwiki.net/card/wovia/",
+  "risk": "仅凭邮箱注册不能证明免身份验证或有发卡资格。",
+  "policy": "https://app.wovia.global/",
+  "restricted": false,
+  "date": "2026-11-14",
+  "kyc": {
+   "idCard": [
+    "免实名（邮箱注册即可）",
+    "owner"
+   ],
+   "passport": [
+    "免实名（邮箱注册即可）",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "kycText": "原站把邮箱注册也计入本筛选，没有单独确认大陆身份证能通过发卡审核。",
+  "fund": [
+   "USDT（BSC / ETH / TRON）"
+  ],
+  "versions": [
+   {
+    "idx": 0,
+    "slug": "ai",
+    "title": "AI 卡",
+    "form": "虚拟卡",
+    "image": "wovia.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wovia-ai.webp",
+    "network": [
+     "Visa",
+     "owner"
+    ],
+    "country": [
+     "美国",
+     "owner"
+    ],
+    "prefix": [
+     "441368",
+     "owner"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "1 美元",
+      "owner"
+     ],
+     "annual": [
+      "月费 1 美元/月",
+      "official"
+     ],
+     "spend": [
+      "跨境交易 2.2% + 0.40 美元/笔",
+      "official"
+     ],
+     "fx": [
+      "含在跨境交易费里",
+      "official"
+     ],
+     "topup": [
+      "1%",
+      "owner"
+     ]
+    },
+    "min": [
+     "开卡时要激活 10 美元，直接充进卡里",
+     "owner"
+    ],
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "scenes": {
+     "ChatGPT": [
+      "官方标示支持",
+      "official"
+     ],
+     "Claude": [
+      "官方标示支持",
+      "official"
+     ],
+     "Gemini": [
+      "官方标示支持",
+      "official"
+     ],
+     "Midjourney": [
+      "官方标示支持",
+      "official"
+     ],
+     "Apple Pay": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Google Pay": [
+      "官方标示不支持",
+      "official"
+     ],
+     "支付宝": [
+      "官方标示不支持",
+      "official"
+     ],
+     "微信支付": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Facebook 广告": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Google Ads": [
+      "官方标示不支持",
+      "official"
+     ],
+     "App Store": [
+      "官方标示不支持",
+      "official"
+     ],
+     "TikTok": [
+      "官方标示不支持",
+      "official"
+     ],
+     "美区 Apple ID": [
+      "官方标示不支持（App Store 不支持）",
+      "official"
+     ],
+     "Telegram 会员": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "用途",
+      "AI 订阅场景包括 ChatGPT、Claude、Gemini 和 Midjourney。"
+     ]
+    ],
+    "links": {
+     "source": "https://app.wovia.global/",
+     "blogUrl": "https://rinfinity.net/video-9pxwy6xdc9g/",
+     "video": "https://www.youtube.com/watch?v=9pXwy6XdC9g",
+     "bili": null
+    },
+    "offer": null
+   },
+   {
+    "idx": 1,
+    "slug": "daily",
+    "title": "日常消费卡",
+    "form": "虚拟卡",
+    "image": "wovia-1.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wovia-daily.webp",
+    "network": [
+     "Visa",
+     "owner"
+    ],
+    "country": [
+     "香港",
+     "owner"
+    ],
+    "prefix": [
+     "44135829",
+     "owner"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "1 美元",
+      "owner"
+     ],
+     "annual": [
+      "月费 1 美元/月",
+      "official"
+     ],
+     "spend": [
+      "单笔 ≤50 美元 0.50 美元/笔；>50 美元免交易手续费；失败交易 0.30 美元/笔",
+      "official"
+     ],
+     "fx": [
+      "非美元按 Visa 汇率结算",
+      "official"
+     ],
+     "topup": [
+      "1%",
+      "owner"
+     ]
+    },
+    "min": [
+     "开卡时要激活 10 美元，直接充进卡里",
+     "owner"
+    ],
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "scenes": {
+     "ChatGPT": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Claude": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Gemini": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Midjourney": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Apple Pay": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Google Pay": [
+      "官方标示不支持",
+      "official"
+     ],
+     "支付宝": [
+      "官方标示支持",
+      "official"
+     ],
+     "微信支付": [
+      "官方标示支持",
+      "official"
+     ],
+     "Facebook 广告": [
+      "官方标示支持",
+      "official"
+     ],
+     "Google Ads": [
+      "官方标示支持",
+      "official"
+     ],
+     "App Store": [
+      "官方标示不支持",
+      "official"
+     ],
+     "TikTok": [
+      "官方标示支持",
+      "official"
+     ],
+     "Telegram 会员": [
+      "官方标示支持",
+      "official"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "用途",
+      "原站列出购物、酒店及机票预订、软件订阅、支付宝与微信支付。"
+     ]
+    ],
+    "links": {
+     "source": "https://app.wovia.global/",
+     "blogUrl": "https://rinfinity.net/video-9pxwy6xdc9g/",
+     "video": "https://www.youtube.com/watch?v=9pXwy6XdC9g",
+     "bili": null
+    },
+    "offer": null
+   },
+   {
+    "idx": 2,
+    "slug": "business",
+    "title": "数字商务卡",
+    "form": "虚拟卡",
+    "image": "wovia-2.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wovia-biz.webp",
+    "network": [
+     "Visa",
+     "owner"
+    ],
+    "country": [
+     "香港",
+     "owner"
+    ],
+    "prefix": [
+     "49387513",
+     "owner"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "1 美元",
+      "owner"
+     ],
+     "annual": [
+      "月费 1 美元/月",
+      "official"
+     ],
+     "spend": [
+      "单笔 ≤50 美元 0.50 美元/笔；>50 美元免交易手续费；失败交易 0.30 美元/笔",
+      "official"
+     ],
+     "fx": [
+      "非美元按 Visa 汇率结算",
+      "official"
+     ],
+     "topup": [
+      "1%",
+      "owner"
+     ]
+    },
+    "min": [
+     "开卡时要激活 10 美元，直接充进卡里",
+     "owner"
+    ],
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "scenes": {
+     "ChatGPT": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Claude": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Gemini": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Midjourney": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Apple Pay": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Google Pay": [
+      "官方标示不支持",
+      "official"
+     ],
+     "支付宝": [
+      "官方标示不支持",
+      "official"
+     ],
+     "微信支付": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Facebook 广告": [
+      "官方标示支持",
+      "official"
+     ],
+     "Google Ads": [
+      "官方标示支持",
+      "official"
+     ],
+     "App Store": [
+      "官方标示支持",
+      "official"
+     ],
+     "TikTok": [
+      "官方标示支持",
+      "official"
+     ],
+     "Telegram 会员": [
+      "官方标示不支持",
+      "official"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "用途",
+      "原站列出 Facebook 广告、Google Ads、App Store 和 TikTok。"
+     ]
+    ],
+    "links": {
+     "source": "https://app.wovia.global/",
+     "blogUrl": "https://rinfinity.net/video-9pxwy6xdc9g/",
+     "video": "https://www.youtube.com/watch?v=9pXwy6XdC9g",
+     "bili": null
+    },
+    "offer": null
+   }
+  ],
+  "changes": [
+   [
+    "2026-11-14",
+    "核对应用内卡段和费率。"
+   ],
+   [
+    "2026-10-28",
+    "加入 WOVIA 测评视频。"
+   ]
+  ],
+  "offer": "原站未列明邀请码减免金额。",
+  "notes": [
+   "每张开卡 1 美元，月费 1 美元，原站列出激活入卡 10 美元和 1% 充值费。",
+   "每笔授权 0.10 美元，无感 3DS 验证 0.03 美元。单笔限额 2,000 美元，每月 20,000 美元。邮箱注册记录不证明免除发卡审查。"
+  ],
+  "review": {
+   "grade": "?",
+   "major": [],
+   "reg": [],
+   "issuer": "未公开（聚合多卡段第三方合作通道发卡）",
+   "negative": [
+    "免实名认证（仅邮箱注册），官网未披露运营公司名称、注册地及金融牌照信息"
+   ],
+   "sources": [
+    "https://app.wovia.global/"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "1 美元",
+  "spend": "按版本",
+  "shared": false
+ },
+ {
+  "id": "payfun",
+  "name": "PayFun",
+  "ref": "https://cardwiki.net/card/payfun/",
+  "risk": "PayFun 官方不支持的国家和地区清单列出中国，注册、身份核验和服务均可能受限。",
+  "policy": "https://www.payfun.com/post/unsupported-countries-regions",
+  "restricted": true,
+  "date": "2026-12-01",
+  "kyc": {
+   "idCard": [
+    "可用",
+    "official"
+   ],
+   "passport": [
+    "可用",
+    "official"
+   ],
+   "address": [
+    "不需要",
+    "official"
+   ],
+   "phone": [
+    "不需要",
+    "official"
+   ],
+   "visa": [
+    "不需要",
+    "official"
+   ]
+  },
+  "kycText": "资料提及身份证和护照，官方不支持地区清单包含中国。",
+  "fund": [
+   "USDT、USDC（支持 Ethereum、TRON、Solana、BNB Chain）"
+  ],
+  "versions": [
+   {
+    "idx": 0,
+    "slug": "liuguang",
+    "title": "流光卡",
+    "form": "虚拟卡",
+    "image": "payfun.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-payfun-liuguang.png",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "",
+     "todo"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "5 USDT（创世流光活动限时免费）",
+      "official"
+     ],
+     "annual": [
+      "无",
+      "official"
+     ],
+     "spend": [
+      "0%–1%（按卡种与活动档位）",
+      "ref"
+     ],
+     "fx": [
+      "非美元约 1%–1.5%",
+      "ref"
+     ],
+     "topup": [
+      "USDT / USDC 链上充值（按网络收少量手续费）",
+      "official"
+     ]
+    },
+    "min": [
+     "需先充入足够支付开卡费的 USDT 余额",
+     "official"
+    ],
+    "cash": [
+     "按活动与积分权益（以 App 为准）",
+     "ref"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "支付宝": [
+      "支持绑定",
+      "official"
+     ],
+     "微信支付": [
+      "支持绑定",
+      "official"
+     ],
+     "ChatGPT": [
+      "支持",
+      "official"
+     ],
+     "Claude": [
+      "能用",
+      "ref"
+     ],
+     "Netflix": [
+      "支持",
+      "official"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "ref"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "ref"
+     ]
+    },
+    "notes": [
+     [
+      "发卡与使用",
+      "原站记录为审核后即时发虚拟卡，钱包记录覆盖 Apple Pay、Google Pay、支付宝和微信支付。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.payfun.com/helpcenter",
+     "blogUrl": null,
+     "video": "",
+     "bili": "https://www.bilibili.com/video/BV1QW3w69EBU/"
+    },
+    "offer": null
+   },
+   {
+    "idx": 1,
+    "slug": "heiyao",
+    "title": "黑曜卡",
+    "form": "虚拟卡 + 实体卡",
+    "image": "payfun-1.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-payfun-heiyao.png",
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "country": [
+     "",
+     "todo"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "虚拟卡 5 USDT；实体卡 100 USDT（白名单活动可减免）",
+      "official"
+     ],
+     "annual": [
+      "无",
+      "official"
+     ],
+     "spend": [
+      "0%–1%（按卡种与活动档位）",
+      "ref"
+     ],
+     "fx": [
+      "非美元约 1%–1.5%",
+      "ref"
+     ],
+     "topup": [
+      "USDT / USDC 链上充值（按网络收少量手续费）",
+      "official"
+     ]
+    },
+    "min": [
+     "需先充入足够支付开卡费的 USDT 余额",
+     "official"
+    ],
+    "cash": [
+     "按活动与积分权益（以 App 为准）",
+     "ref"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "支付宝": [
+      "支持绑定",
+      "official"
+     ],
+     "微信支付": [
+      "支持绑定",
+      "official"
+     ],
+     "ChatGPT": [
+      "支持",
+      "official"
+     ],
+     "Claude": [
+      "能用",
+      "ref"
+     ],
+     "Netflix": [
+      "支持",
+      "official"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "ref"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "ref"
+     ]
+    },
+    "notes": [
+     [
+      "寄送与取现",
+      "实体卡制卡和寄送约 7 至 30 天，资料列出 POS 接触、非接触付款及 ATM。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.payfun.com/helpcenter",
+     "blogUrl": null,
+     "video": "",
+     "bili": "https://www.bilibili.com/video/BV1QW3w69EBU/"
+    },
+    "offer": null
+   }
+  ],
+  "changes": [
+   [
+    "2026-12-01",
+    "新增实测记录及 B 站教学视频。"
+   ]
+  ],
+  "offer": "原站未列固定邀请价，创世活动和白名单的减免条件不同。",
+  "notes": [
+   "原站列出的开卡前条件包含实名核验、认证器和支付密码。注册时需如实申报常住地。",
+   "活动资格、虚拟和实体版本的开卡费用应分开核实。"
+  ],
+  "review": {
+   "grade": "C",
+   "major": [],
+   "reg": [
+    "应用开发与运营关联主体 Chainup KeySecure UAB（立陶宛注册企业）"
+   ],
+   "issuer": "通过聚合持牌发卡合作方发行 Visa 卡，官网未公开具体发卡行名称",
+   "negative": [
+    "官网限制地区名单包含中国大陆，注册时居住国不能选中国大陆"
+   ],
+   "sources": [
+    "https://www.payfun.com/terms-and-conditions"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "5 USDT 起",
+  "spend": "0%–1%",
+  "shared": false
+ },
+ {
+  "id": "poke",
+  "name": "PokePay",
+  "ref": "https://cardwiki.net/card/pokepay/",
+  "risk": "PokePay 英文官网将中国列为不提供服务的地区。第三方所列证件或签证要求不能取代地区限制。",
+  "policy": "https://www.pokepay.cc/en/",
+  "restricted": true,
+  "date": "2026-11-14",
+  "kyc": {
+   "idCard": [
+    "可用",
+    "owner"
+   ],
+   "passport": [
+    "可用",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "需要",
+    "owner"
+   ]
+  },
+  "kycText": "原站要求证件外另有海外签证，官方地区限制仍适用。",
+  "fund": [
+   "USDT"
+  ],
+  "versions": [
+   {
+    "idx": 0,
+    "slug": null,
+    "title": "香港版",
+    "form": "虚拟卡 + 实体卡",
+    "image": "pokepay.webp",
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-pokepay-v2.webp",
+    "network": [
+     "Visa",
+     "owner"
+    ],
+    "country": [
+     "香港",
+     "owner"
+    ],
+    "prefix": [
+     "",
+     "todo"
+    ],
+    "issuer": null,
+    "fees": {
+     "open": [
+      "虚拟卡 5 USDT；实体卡 88 USDT",
+      "owner"
+     ],
+     "annual": [
+      "无（0 月费、0 年费）",
+      "official"
+     ],
+     "spend": [
+      "0%（无小额交易费）",
+      "official"
+     ],
+     "fx": [
+      "0% 跨境交易费（USDT 兑港币及换汇点差约 1%）",
+      "official"
+     ],
+     "topup": [
+      "USDT 兑换港币损耗约 1%",
+      "owner"
+     ]
+    },
+    "min": [
+     "官方没公开",
+     "none"
+    ],
+    "cash": [
+     "官方没公开具体比例",
+     "official"
+    ],
+    "scenes": {
+     "支付宝": [
+      "支持绑定",
+      "owner"
+     ],
+     "微信支付": [
+      "不支持（绑不上）",
+      "owner"
+     ],
+     "ChatGPT": [
+      "不支持（香港卡段）",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "notes": [
+     [
+      "卡片形态",
+      "原站按香港一个版本展示，虚拟与实体分别标价。取现费用与机具限额另向发行方核对。"
+     ]
+    ],
+    "links": {
+     "source": "https://www.pokepay.cc/hk/faq.html",
+     "blogUrl": "https://rinfinity.net/video-okshvxvcuem/",
+     "video": "https://www.youtube.com/watch?v=OKShVxvCUeM",
+     "bili": null
+    },
+    "offer": null
+   }
+  ],
+  "changes": [
+   [
+    "2026-11-14",
+    "核对月费、年费、低额交易和换汇点差。"
+   ]
+  ],
+  "offer": "原站记录开卡优惠 18 美元，未指明适用版本。不能直接从 5 USDT 虚拟卡费中扣减。",
+  "notes": [
+   "原站记录曾允许单独使用身份证，后续增加境外签证条件。大陆 ATM 使用记录不证明大陆居民有申领资格。",
+   "跨境费与兑换点差分开计算。原站记录 USDT 换港币的折损约为 1%。"
+  ],
+  "review": {
+   "grade": "D",
+   "major": [],
+   "reg": [
+    "香港放债人牌照（澺豪財務有限公司，不是支付牌照）",
+    "官网写有加拿大 FINTRAC、安大略 MSB、波兰 VASP 登记，公开名录里查不到"
+   ],
+   "issuer": "未公开",
+   "negative": [
+    "网上有用户发帖投诉 PokePay 跑路"
+   ],
+   "sources": [
+    "https://kkinvesting.io/en/posts/pokepay-card/",
+    "https://github.com/qukoff91/pokepay-ran-away"
+   ],
+   "checkedAt": "2026-12-03"
+  },
+  "open": "5 USDT 起",
+  "spend": "0%",
+  "shared": false
+ }
+]

@@ -57,7 +57,6 @@
    "USDT（TRC20 / BEP20 / ERC20）",
    "Binance Pay"
   ],
-  "tip": "新旧卡段可能并存。小额签账、3DS、失败交易与销卡均可能另收费，订阅前应查限额。",
   "updates": [
    [
     "2026-09-30",
@@ -84,6 +83,12 @@
    ],
    "sources": [
     "https://www.mp.net/licenses"
+   ],
+   "major": [],
+   "register": [
+    "美国 FinCEN MSB 登记（MP Network Inc.）",
+    "香港 TCSP（信托或公司服务提供者）牌照",
+    "萨尔瓦多比特币服务商（BSP）登记"
    ]
   },
   "versions": [
@@ -172,7 +177,13 @@
     },
     "links": {
      "source": "https://help.mp.net/zh-CN/articles/16392613"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mp-cloud.png",
+    "image": "mp.webp",
+    "min": [
+     "官方没公开",
+     "none"
+    ]
    },
    {
     "title": "无界卡",
@@ -259,15 +270,21 @@
     },
     "links": {
      "source": "https://help.mp.net/zh-CN/articles/16392604"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mp-boundless.png",
+    "image": "mp-1.webp",
+    "min": [
+     "官方没公开",
+     "none"
+    ]
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 1.0,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 1,
    "fxMax": 1.5,
    "annualMin": 0,
    "openFee": "$0–$10",
@@ -296,14 +313,16 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 1
  },
  "musewallet": {
   "cat": "U卡",
   "tested": true,
   "rank": 2,
-  "checked": "2026-11-14",
-  "latest": "2026-11-14",
+  "checked": "2026-12-18",
+  "latest": "2026-12-18",
   "kyc": {
    "idCard": [
     "可用",
@@ -332,15 +351,15 @@
     "owner"
    ],
    "annual": [
-    "实体卡免年费",
-    "ref"
+    "无月费 / 实体卡免年费",
+    "owner"
    ],
    "spend": [
     "1%–4%（按卡种）",
     "owner"
    ],
    "fx": [
-    "按卡种 非美元 1%–3.5%",
+    "按卡种 非美元 1.2%–3.5%",
     "owner"
    ],
    "topup": [
@@ -356,11 +375,14 @@
    "USDT",
    "USDC"
   ],
-  "tip": "同一钱包下的实体版、订阅版和虚拟版有不同的预存、激活与消费规则。核对余额是否可退。",
   "updates": [
    [
+    "2026-12-18",
+    "Global Direct 的开卡费已从 35 USDT 调整为 10 USDT。Global Nova 和 Elite Nova 已从当前版本移除。"
+   ],
+   [
     "2026-11-14",
-    "活动"
+    "曾收录 Global Nova 的卡段及申请费用。"
    ]
   ],
   "links": {
@@ -380,293 +402,15 @@
    "sources": [
     "https://musepay.io/about-us",
     "https://www.musepay.io/"
+   ],
+   "major": [],
+   "register": [
+    "香港 TCSP（信托或公司服务提供者）",
+    "澳洲 VASP / 汇款登记",
+    "萨尔瓦多比特币服务商登记"
    ]
   },
   "versions": [
-   {
-    "title": "Global Nova Card",
-    "format": "虚拟卡",
-    "prefix": [
-     "456599",
-     "owner"
-    ],
-    "country": [
-     "新加坡",
-     "owner"
-    ],
-    "network": [
-     "Visa",
-     "owner"
-    ],
-    "fees": {
-     "open": [
-      "10 USDT",
-      "owner"
-     ],
-     "spend": [
-      "美元交易 1%",
-      "owner"
-     ],
-     "fx": [
-      "非美元 FX 费 1%",
-      "owner"
-     ]
-    },
-    "scenes": {
-     "ChatGPT": [
-      "支持",
-      "owner"
-     ],
-     "Claude": [
-      "支持",
-      "owner"
-     ],
-     "Apple Pay": [
-      "支持",
-      "official"
-     ],
-     "Google Pay": [
-      "支持",
-      "official"
-     ],
-     "新加坡区 Apple ID": [
-      "支持",
-      "owner"
-     ],
-     "OnlyFans": [
-      "支持",
-      "owner"
-     ],
-     "Netflix": [
-      "能用",
-      "owner"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "owner"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "owner"
-     ]
-    },
-    "links": {
-     "source": "https://www.musepay.io/"
-    }
-   },
-   {
-    "title": "Elite Titan Card",
-    "format": "实体卡",
-    "network": [
-     "Visa",
-     "owner"
-    ],
-    "fees": {
-     "open": [
-      "100 USDT",
-      "owner"
-     ],
-     "spend": [
-      "SGD 交易 2% · 非 SGD 交易 4%",
-      "owner"
-     ]
-    },
-    "scenes": {
-     "ATM": [
-      "支持 ATM 取现",
-      "official"
-     ],
-     "OnlyFans": [
-      "支持",
-      "owner"
-     ],
-     "ChatGPT": [
-      "能用",
-      "owner"
-     ],
-     "Netflix": [
-      "能用",
-      "owner"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "owner"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "owner"
-     ]
-    },
-    "links": {
-     "source": "https://www.musepay.io/"
-    }
-   },
-   {
-    "title": "Global Link Card",
-    "format": "虚拟卡",
-    "prefix": [
-     "454924",
-     "ref"
-    ],
-    "country": [
-     "美国（波多黎各）",
-     "ref"
-    ],
-    "network": [
-     "Visa",
-     "owner"
-    ],
-    "fees": {
-     "open": [
-      "申请费 10 USDT · 开卡费 10 美元",
-      "owner"
-     ],
-     "spend": [
-      "清算费 交易金额 0.5% + 0.20 美元/笔",
-      "owner"
-     ],
-     "fx": [
-      "非美元交易 1.2%",
-      "owner"
-     ]
-    },
-    "scenes": {
-     "AI 订阅": [
-      "支持",
-      "official"
-     ],
-     "OnlyFans": [
-      "支持",
-      "owner"
-     ],
-     "ChatGPT": [
-      "能用",
-      "owner"
-     ],
-     "Netflix": [
-      "能用",
-      "owner"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "owner"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "owner"
-     ]
-    },
-    "links": {
-     "source": "https://www.musepay.io/"
-    }
-   },
-   {
-    "title": "Platinum TapGo Card",
-    "format": "虚拟卡",
-    "network": [
-     "Mastercard",
-     "owner"
-    ],
-    "fees": {
-     "open": [
-      "100 USDT（开卡费 100 美元，其中 65 美元可退押金 · 账户关闭 60 天后无欠费可退）",
-      "owner"
-     ],
-     "spend": [
-      "美元交易 1.5%",
-      "owner"
-     ],
-     "fx": [
-      "其他币种按汇率",
-      "owner"
-     ]
-    },
-    "scenes": {
-     "Apple Pay": [
-      "支持",
-      "official"
-     ],
-     "Google Pay": [
-      "支持",
-      "official"
-     ],
-     "ChatGPT": [
-      "能用",
-      "owner"
-     ],
-     "Netflix": [
-      "能用",
-      "owner"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "owner"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "owner"
-     ]
-    },
-    "blocked": true,
-    "links": {
-     "source": "https://www.musepay.io/"
-    }
-   },
-   {
-    "title": "Global Subscription Card - Limited",
-    "format": "虚拟卡",
-    "prefix": [
-     "558325",
-     "owner"
-    ],
-    "country": [
-     "香港",
-     "ref"
-    ],
-    "network": [
-     "Mastercard",
-     "owner"
-    ],
-    "fees": {
-     "open": [
-      "35 USDT（其中 25 USDT 为预存余额）",
-      "owner"
-     ],
-     "spend": [
-      "交易费率 1% · 小额交易（低于 50 美元）0.3 美元 · 无月费",
-      "owner"
-     ]
-    },
-    "scenes": {
-     "预充值 25 美元": [
-      "支持",
-      "official"
-     ],
-     "OnlyFans": [
-      "支持",
-      "owner"
-     ],
-     "ChatGPT": [
-      "不支持（香港卡段）",
-      "owner"
-     ],
-     "Netflix": [
-      "能用",
-      "owner"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "owner"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "owner"
-     ]
-    },
-    "links": {
-     "source": "https://www.musepay.io/"
-    }
-   },
    {
     "title": "Global Direct Card",
     "format": "虚拟卡",
@@ -676,7 +420,7 @@
     ],
     "fees": {
      "open": [
-      "35 美元（申请费 35 USDT）",
+      "10 USDT（开卡费 10 美元）",
       "owner"
      ],
      "spend": [
@@ -724,18 +468,21 @@
     },
     "links": {
      "source": "https://www.musepay.io/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "image": "musewallet.webp",
+    "notice": "L1。未列小额费和验证费，集中撤销或拒付可能触发冻结。"
    },
    {
-    "title": "Elite Nova Card",
-    "format": "实体卡",
+    "title": "Global Link Card",
+    "format": "虚拟卡",
     "prefix": [
-     "456599",
-     "owner"
+     "454924",
+     "ref"
     ],
     "country": [
-     "新加坡",
-     "owner"
+     "美国（波多黎各）",
+     "ref"
     ],
     "network": [
      "Visa",
@@ -743,24 +490,20 @@
     ],
     "fees": {
      "open": [
-      "100 USDT（申请费）",
+      "10 USDT（开卡费 10 美元）",
       "owner"
      ],
      "spend": [
-      "美元交易 1%",
+      "清算费 0.5% + 0.20 美元/笔 · 授权费 0.15 美元/笔",
       "owner"
      ],
      "fx": [
-      "非美元 FX 费 1%",
+      "非美元交易 1.2%",
       "owner"
      ]
     },
     "scenes": {
-     "Apple Pay": [
-      "支持",
-      "official"
-     ],
-     "Google Pay": [
+     "AI 订阅": [
       "支持",
       "official"
      ],
@@ -787,18 +530,194 @@
     },
     "links": {
      "source": "https://www.musepay.io/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "image": "musewallet.webp",
+    "notice": "L2。验证费 0.10 美元，旧 BIN 537100 为 0.50 美元。每笔授权 0.15 美元，清算另计 0.5% 加 0.20 美元。",
+    "issuerNote": "Zenus Bank"
+   },
+   {
+    "title": "Global Subscription Card - Limited",
+    "format": "虚拟卡",
+    "prefix": [
+     "558325",
+     "owner"
+    ],
+    "country": [
+     "香港",
+     "ref"
+    ],
+    "network": [
+     "Mastercard",
+     "owner"
+    ],
+    "fees": {
+     "open": [
+      "35 USDT（含 25 USDT 预存余额）",
+      "owner"
+     ],
+     "spend": [
+      "交易费率 1% · 低于 50 美元收 0.3 美元 小额费 · 无月费",
+      "owner"
+     ]
+    },
+    "scenes": {
+     "预充值 25 美元": [
+      "支持",
+      "official"
+     ],
+     "OnlyFans": [
+      "支持",
+      "owner"
+     ],
+     "ChatGPT": [
+      "不支持（香港卡段）",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "links": {
+     "source": "https://www.musepay.io/"
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "image": "musewallet.webp",
+    "notice": "L1。35 USDT 中含 25 USDT 预存余额，最低充值 25 USDT，免授权费。",
+    "min": [
+     "25 USDT",
+     "owner"
+    ],
+    "issuerNote": "Photon Dance"
+   },
+   {
+    "title": "Elite Titan Card",
+    "format": "实体卡",
+    "network": [
+     "Visa",
+     "owner"
+    ],
+    "fees": {
+     "open": [
+      "100 USDT（开卡费 100 美元）",
+      "owner"
+     ],
+     "spend": [
+      "SGD 交易 2% · 非 SGD 交易 4%",
+      "owner"
+     ],
+     "fx": [
+      "非 SGD 交易 4%",
+      "owner"
+     ]
+    },
+    "scenes": {
+     "ATM": [
+      "支持 ATM 取现",
+      "official"
+     ],
+     "OnlyFans": [
+      "支持",
+      "owner"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "links": {
+     "source": "https://www.musepay.io/"
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "image": "musewallet.webp",
+    "notice": "L1。实体版可用 ATM，批量退款和拒付可能引发冻结及每笔 10 美元费用。"
+   },
+   {
+    "title": "Platinum TapGo Card",
+    "format": "虚拟卡",
+    "network": [
+     "Mastercard",
+     "owner"
+    ],
+    "fees": {
+     "open": [
+      "100 USDT（含 65 美元可退押金，账户关闭 60 天后无欠费可退）",
+      "owner"
+     ],
+     "spend": [
+      "美元交易 1.5% · 每笔另收 0.25 美元 授权费",
+      "owner"
+     ],
+     "fx": [
+      "其他币种按汇率",
+      "owner"
+     ]
+    },
+    "scenes": {
+     "Apple Pay": [
+      "支持",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "能用",
+      "owner"
+     ],
+     "Netflix": [
+      "能用",
+      "owner"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "owner"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "owner"
+     ]
+    },
+    "blocked": true,
+    "links": {
+     "source": "https://www.musepay.io/"
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "image": "musewallet.webp",
+    "notice": "每次授权 0.25 美元，无论是否成功。Apple Pay 另加 0.35%，大陆交易受限。"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 1.0,
-   "fxMax": 1.5,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 1.2,
+   "fxMax": 3.5,
    "annualMin": 0,
-   "openFee": "$0–$10",
+   "openFee": "$10–$100",
    "aiSubBonus": 0,
    "payments": [
     "Apple Pay",
@@ -809,22 +728,52 @@
    "tiers": [
     [
      "项目",
-     "标准方案"
+     "Global Direct（主力）",
+     "Global Link（AI）",
+     "Subscription（预存）",
+     "Elite Titan（实体）",
+     "TapGo（中国限用）"
     ],
     [
-     "刷卡回馈",
-     "0%"
+     "开卡费与认证等级",
+     "10 USDT（KYC L1）",
+     "10 USDT（KYC L2）",
+     "35 USDT 含 25U 余额（L1）",
+     "100 USDT（KYC L1）",
+     "100 USDT 含 65U 押金（L1）"
     ],
     [
-     "外汇与兑换手续费",
-     "1.0%–1.5%"
+     "美元 / 刷卡手续费",
+     "1%（无小额/验证费）",
+     "0.5%+$0.20 + $0.15 授权",
+     "1%（低于 $50 收 $0.3）",
+     "SGD 2% / 非 SGD 4%",
+     "1.5% + $0.25 授权费"
     ],
     [
-     "年费 / 月费",
-     "US$0"
+     "非美元外汇费",
+     "3.5%",
+     "1.2%",
+     "依卡组织汇率",
+     "非 SGD 4%",
+     "依卡组织汇率"
+    ],
+    [
+     "主要亮点与限制",
+     "Apple/Google Pay、Claude",
+     "AI 订阅（验证费 $0.10）",
+     "最低充 $25、无授权无月费",
+     "支援 ATM 领现、高额度",
+     "Apple Pay +0.35%；限大陆"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "Global Direct 的开卡费已从 35 USDT 调整为 10 USDT。Global Nova 和 Elite Nova 已从当前版本移除。",
+   "各版本的身份验证等级与交易费用不同，原站旧视频中的版本与价格可能已变化。"
+  ],
+  "level": 1
  },
  "bybit": {
   "cat": "U卡",
@@ -887,7 +836,6 @@
   "fund": [
    "Bybit 账户余额"
   ],
-  "tip": "先区分计价币种和结算账户。使用法币和自动兑换资产时，返现资格可能不同。",
   "updates": [
    [
     "2026-12-11",
@@ -929,12 +877,20 @@
     "https://www.unlock-bc.com/en/bybit-sca-license-uae",
     "https://cryptoslate.com/products/bybit-card/",
     "https://defillama.com/cex/card-details/bybit"
+   ],
+   "major": [
+    "欧盟 MiCA（奥地利 FMA，2025-05）",
+    "阿联酋 SCA 虚拟资产平台运营牌照",
+    "哈萨克斯坦 AIFC（AFSA 监管的卡计划）"
+   ],
+   "register": [
+    "迪拜 VARA：临时、未运营批准"
    ]
   },
   "versions": [
    {
     "title": "台湾区",
-    "format": "Visa / MC",
+    "format": "虚拟卡 + 实体卡",
     "prefix": [
      "537872",
      "owner"
@@ -976,11 +932,43 @@
     "links": {
      "video": "https://www.youtube.com/watch?v=LkCd4njACNY",
      "blogUrl": "https://rinfinity.net/video-lkcd4njacny/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bybit.webp",
+    "image": "bybit.webp",
+    "fees": {
+     "open": [
+      "虚拟卡免开卡费",
+      "owner"
+     ],
+     "annual": [
+      "无年费",
+      "official"
+     ],
+     "spend": [
+      "0.9%（加密货币兑换费，全区一致）",
+      "official"
+     ],
+     "fx": [
+      "美元跨境费 2%，非美元外汇费 2%",
+      "official"
+     ],
+     "topup": [
+      "无（直接扣资金账户）",
+      "official"
+     ]
+    },
+    "cash": [
+     "2%–10%（按月消费分档，只限加密资产消费）",
+     "official"
+    ],
+    "min": [
+     "卡没有单独余额，没有最低充值要求（直接扣 Bybit 资金账户余额）",
+     "official"
+    ]
    },
    {
     "title": "格鲁吉亚区",
-    "format": "Mastercard",
+    "format": "虚拟卡 + 实体卡",
     "prefix": [
      "536708",
      "owner"
@@ -994,13 +982,25 @@
      "official"
     ],
     "fees": {
+     "open": [
+      "虚拟卡免开卡费",
+      "owner"
+     ],
+     "annual": [
+      "无年费",
+      "official"
+     ],
      "spend": [
       "0.9%（加密货币兑换费）",
       "official"
      ],
      "fx": [
-      "纯美元消费免 2% 外汇费（总成本 0.9%，2% 返现后可倒赚约 1.1%） · 非美元消费收 2%",
+      "美元 0%，其他币种 2%",
       "owner"
+     ],
+     "topup": [
+      "无（直接扣资金账户）",
+      "official"
      ]
     },
     "scenes": {
@@ -1032,11 +1032,21 @@
     "links": {
      "video": "https://www.youtube.com/watch?v=LkCd4njACNY",
      "blogUrl": "https://rinfinity.net/video-lkcd4njacny/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bybit.webp",
+    "image": "bybit.webp",
+    "cash": [
+     "2%–10%（按月消费分档，只限加密资产消费）",
+     "official"
+    ],
+    "min": [
+     "卡没有单独余额，没有最低充值要求（直接扣 Bybit 资金账户余额）",
+     "official"
+    ]
    },
    {
     "title": "哈萨克斯坦区",
-    "format": "Mastercard",
+    "format": "虚拟卡 + 实体卡",
     "prefix": [
      "537872",
      "owner"
@@ -1050,12 +1060,24 @@
      "official"
     ],
     "fees": {
+     "open": [
+      "虚拟卡免开卡费",
+      "owner"
+     ],
+     "annual": [
+      "无年费",
+      "official"
+     ],
      "spend": [
       "0.9%（加密货币兑换费）",
       "official"
      ],
      "fx": [
       "2%（跨境交易费，刷纯美元也收，总成本 2.9%）",
+      "official"
+     ],
+     "topup": [
+      "无（直接扣资金账户）",
       "official"
      ]
     },
@@ -1089,14 +1111,24 @@
      "video": "https://www.youtube.com/watch?v=LkCd4njACNY",
      "bili": "https://www.bilibili.com/video/BV1SuoxBhEHL/",
      "blogUrl": "https://rinfinity.net/video-lkcd4njacny/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bybit.webp",
+    "image": "bybit.webp",
+    "cash": [
+     "2%–10%（按月消费分档，只限加密资产消费）",
+     "official"
+    ],
+    "min": [
+     "卡没有单独余额，没有最低充值要求（直接扣 Bybit 资金账户余额）",
+     "official"
+    ]
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
-   "cbMin": 2.0,
-   "cbMax": 10.0,
+   "cbMin": 2,
+   "cbMax": 10,
    "fxMin": 0.9,
    "fxMax": 2.9,
    "annualMin": 0,
@@ -1149,7 +1181,9 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 1
  },
  "roogoo": {
   "cat": "U卡",
@@ -1209,7 +1243,6 @@
    "首次入金 20 美元起（10 美元首充余额 + 10 美元拒付保证金） · 余额低于 2 美元会冻结卡",
    "official"
   ],
-  "tip": "部分卡有拒付保证金。首卡减免、后续开卡费和冻结余额应分开核算。",
   "updates": [
    [
     "2026-12-13",
@@ -1241,12 +1274,16 @@
    ],
    "sources": [
     "https://www.roogoo.com/"
+   ],
+   "major": [],
+   "register": [
+    "美国 FinCEN MSB 登记（Roogoo Inc.，编号 31000303613698）"
    ]
   },
   "versions": [
    {
     "title": "乐享 II 卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "美国卡",
     "country": [
      "美国（波多黎各）",
@@ -1270,6 +1307,10 @@
       "official"
      ],
      "fx": [
+      "0%",
+      "official"
+     ],
+     "topup": [
       "0%",
       "official"
      ]
@@ -1310,11 +1351,21 @@
     },
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14644643"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "min": [
+     "最低 20 美元，余额与拒付保证金各 10 美元",
+     "official"
+    ]
    },
    {
     "title": "无界卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "香港卡",
     "country": [
      "香港",
@@ -1371,11 +1422,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14084706"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。未支持 AI 订阅。"
    },
    {
     "title": "无境卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "香港卡",
     "country": [
      "香港",
@@ -1440,11 +1494,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/15070179"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。不支持 AI 订阅，曾有支付宝和香港钱包记录。"
    },
    {
     "title": "无限卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "香港卡",
     "country": [
      "香港",
@@ -1509,11 +1566,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14715438"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。不支持 AI 订阅。"
    },
    {
     "title": "无限 II 卡",
-    "format": "Visa",
+    "format": "虚拟卡 + 实体卡",
     "group": "香港卡",
     "country": [
      "香港",
@@ -1525,7 +1585,11 @@
     ],
     "fees": {
      "open": [
-      "虚拟 4.99 美元（首卡 0） · 实体 68 美元或质押 ROOG",
+      "虚拟 4.99 美元（首卡 0）；实体 68 美元或质押 ROOG",
+      "official"
+     ],
+     "annual": [
+      "0–0.5 美元 / 月（按卡种，月消费满 200 美元免下月）",
       "official"
      ],
      "spend": [
@@ -1533,6 +1597,10 @@
       "official"
      ],
      "fx": [
+      "0%",
+      "official"
+     ],
+     "topup": [
       "0%",
       "official"
      ]
@@ -1569,11 +1637,21 @@
     },
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/15858866"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "min": [
+     "虚拟版首充 10 美元起，实体版 200 美元",
+     "official"
+    ]
    },
    {
     "title": "乐享卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "美国卡",
     "prefix": [
      "454924",
@@ -1634,11 +1712,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14086084"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。原版已下架，与乐享 II 不同。"
    },
    {
     "title": "尊享卡",
-    "format": "Mastercard",
+    "format": "虚拟卡",
     "group": "美国卡",
     "country": [
      "美国",
@@ -1691,11 +1772,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14085737"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。当前申请列表中未列出。"
    },
    {
     "title": "尊享 I 卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "美国卡",
     "country": [
      "美国",
@@ -1710,12 +1794,20 @@
       "4.99 美元（首卡 0）",
       "official"
      ],
+     "annual": [
+      "0–0.5 美元 / 月（按卡种，月消费满 200 美元免下月）",
+      "official"
+     ],
      "spend": [
       "1.1%",
       "official"
      ],
      "fx": [
       "美元区 0%，非美元区 1.6%",
+      "official"
+     ],
+     "topup": [
+      "0%",
       "official"
      ]
     },
@@ -1755,11 +1847,21 @@
     },
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/17135863"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "min": [
+     "首充 20 美元起，保证金另计",
+     "official"
+    ]
    },
    {
     "title": "精英卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "美国卡",
     "country": [
      "美国",
@@ -1804,11 +1906,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14715399"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。当前申请列表中未列出。"
    },
    {
     "title": "精英 I 卡",
-    "format": "Mastercard",
+    "format": "虚拟卡",
     "group": "美国卡",
     "country": [
      "美国",
@@ -1865,11 +1970,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/15223415"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。当前申请列表中未列出。"
    },
    {
     "title": "精英 II 卡",
-    "format": "Mastercard",
+    "format": "虚拟卡",
     "group": "美国卡",
     "country": [
      "美国",
@@ -1926,11 +2034,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/15205186"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。原站注明不支持 3DS。"
    },
    {
     "title": "智享卡",
-    "format": "Mastercard",
+    "format": "虚拟卡",
     "group": "美国卡",
     "country": [
      "美国",
@@ -1975,11 +2086,14 @@
     "blocked": true,
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14715430"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "notice": "该版本只保留历史信息。当前申请列表中未列出。"
    },
    {
     "title": "随行卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "新加坡卡",
     "country": [
      "新加坡",
@@ -1994,11 +2108,19 @@
       "4.99 美元（首卡 0）",
       "official"
      ],
+     "annual": [
+      "0–0.5 美元 / 月（按卡种，月消费满 200 美元免下月）",
+      "official"
+     ],
      "spend": [
       "2.5%",
       "official"
      ],
      "fx": [
+      "0%",
+      "official"
+     ],
+     "topup": [
       "0%",
       "official"
      ]
@@ -2035,14 +2157,24 @@
     },
     "links": {
      "source": "https://help.roogoo.com/zh-CN/articles/14703843"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-roogoo.jpeg",
+    "image": "roogoo.webp",
+    "cash": [
+     "无固定返现，消费得积分",
+     "official"
+    ],
+    "min": [
+     "首充 20 美元起，保证金另计",
+     "official"
+    ]
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
+   "cbMin": 0,
+   "cbMax": 0,
    "fxMin": 0,
    "fxMax": 1.6,
    "annualMin": 0,
@@ -2115,7 +2247,9 @@
      "—"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 1
  },
  "gate": {
   "cat": "U卡",
@@ -2178,7 +2312,6 @@
   "fund": [
    "Gate 账户余额（USDT、BTC、ETH、GT 可直接消费）"
   ],
-  "tip": "核对账户验证级别、开卡市场和保证金退还条款。订阅奖励受会员等级和单月上限影响。",
   "updates": [
    [
     "2026-12-17",
@@ -2221,12 +2354,20 @@
     "https://www.tipranks.com/news/newswire/gate-group-announces-gate-technology-ltd-received-the-mica-license-from-malta-financial-services-authority-mfsa-extends-its-compliance-footprint-in-europe",
     "https://stablecoininsider.org/gate-secures-malta-psd2-license/",
     "https://www.crunchbase.com/organization/gate"
+   ],
+   "major": [
+    "欧盟 MiCA（马耳他 MFSA，2025-09/10）",
+    "马耳他支付机构 PI（2026-02）",
+    "迪拜 VARA 正式运营牌照（2025-04）"
+   ],
+   "register": [
+    "澳洲 AUSTRAC 数字货币交易登记"
    ]
   },
   "versions": [
    {
     "title": "臻选卡",
-    "format": "Mastercard",
+    "format": "虚拟卡",
     "country": [
      "美国（波多黎各）",
      "owner"
@@ -2240,12 +2381,16 @@
       "0 开卡费（需 50 USDT 保证金，多卡仅缴一次）",
       "official"
      ],
+     "annual": [
+      "无",
+      "official"
+     ],
      "spend": [
       "0%",
       "official"
      ],
      "fx": [
-      "美元 0% · 非美元 1.70%",
+      "美元 0%；非美元 1.70%",
       "official"
      ],
      "topup": [
@@ -2287,11 +2432,21 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-sync-gate.webp",
+    "image": "gate.webp",
+    "cash": [
+     "1%–8%（T0 至 T5 积分兑换）",
+     "official"
+    ],
+    "min": [
+     "该地区未公布，欧洲区为 15 USDT",
+     "official"
+    ]
    },
    {
     "title": "AI 尊享卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "country": [
      "美国",
      "owner"
@@ -2305,12 +2460,16 @@
       "0 开卡费（需 50 USDT 保证金，多卡仅缴一次）",
       "official"
      ],
+     "annual": [
+      "无",
+      "official"
+     ],
      "spend": [
       "0%",
       "official"
      ],
      "fx": [
-      "美元 0% · 非美元 1.50%",
+      "美元 0%；非美元 1.50%",
       "official"
      ],
      "topup": [
@@ -2319,7 +2478,7 @@
      ]
     },
     "cash": [
-     "1%–8%（按 T0–T5 等级 · T1+ 等级另享每月首笔 AI 订阅 50% 现金券返现，上限 10 USDT）",
+     "1%–8%（按 T0–T5 等级；T1+ 等级另享每月首笔 AI 订阅 50% 现金券返现，上限 10 USDT）",
      "official"
     ],
     "scenes": {
@@ -2364,16 +2523,22 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-sync-gate.webp",
+    "image": "gate.webp",
+    "min": [
+     "该地区未公布，欧洲区为 15 USDT",
+     "official"
+    ]
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
-   "cbMin": 1.0,
-   "cbMax": 8.0,
+   "cbMin": 1,
+   "cbMax": 8,
    "fxMin": 0.9,
-   "fxMax": 2.0,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -2423,7 +2588,9 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 1
  },
  "infini": {
   "cat": "U卡",
@@ -2480,11 +2647,12 @@
    "official"
   ],
   "min": [
-   "首次开卡需至少充入 10 美元",
-   "ref"
+   "首次至少存入 10 美元",
+   "owner"
   ],
   "fund": [
-   "USDT、USDC（Infini 稳定币生息账户，支持余币宝自动生息）"
+   "USDT",
+   "USDC"
   ],
   "levels": [
    [
@@ -2506,7 +2674,6 @@
     "日均持仓 ≥ 100,000 美元"
    ]
   ],
-  "tip": "首卡减免和最低入金是两项条件。留意小额扣款、退款和撤销费用。",
   "updates": [
    [
     "2026-12-10",
@@ -2536,6 +2703,12 @@
    ],
    "sources": [
     "https://solanacompass.com/projects/infini"
+   ],
+   "major": [],
+   "register": [
+    "香港 TCSP 信托或公司服务提供者牌照",
+    "美国 FinCEN MSB",
+    "加拿大 FINTRAC MSB"
    ]
   },
   "versions": [
@@ -2610,7 +2783,10 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-infini-lite.png",
+    "image": "infini.webp",
+    "notice": "美国商业 Visa，原站列各账户等级可选。"
    },
    {
     "title": "Infini Pro",
@@ -2679,7 +2855,10 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-infini-pro.png",
+    "image": "infini-1.webp",
+    "notice": "香港 Visa，原站标注没有小额交易附加费。"
    },
    {
     "title": "Infini Max",
@@ -2748,16 +2927,19 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-infini-max.png",
+    "image": "infini-2.webp",
+    "notice": "香港 Mastercard，原站标注需要 L2 验证。"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
    "cbMin": 1.5,
-   "cbMax": 5.0,
-   "fxMin": 1.0,
-   "fxMax": 3.0,
+   "cbMax": 5,
+   "fxMin": 1,
+   "fxMax": 3,
    "annualMin": 0,
    "openFee": "$0 (1st card)",
    "aiSubBonus": 0,
@@ -2796,7 +2978,14 @@
      "首张免费（加开 $10，需 L2）/ $0"
     ]
    ]
-  }
+  },
+  "tip": "首卡减免和最低入金是两项条件。留意小额扣款、退款和撤销费用。",
+  "notes": [
+   "虚拟卡开卡费用与首次存入的余额分开核对。原站另列退款费 1%，撤销交易每笔 0.10 美元。",
+   "原站 12 月更新指 Lite Plus 暂未开放新申请，和 Lite 分属不同版本。"
+  ],
+  "level": 2,
+  "offer": "新客首卡减免，符合邀请条件后累计消费 100 美元可额外返 10 美元。"
  },
  "bitget": {
   "cat": "U卡",
@@ -2855,7 +3044,6 @@
   "fund": [
    "Bitget Wallet 内的加密资产"
   ],
-  "tip": "亚太和拉美版本的网络不同。旧瑞士版记录不代表新客资格。",
   "updates": [
    [
     "2026-11-28",
@@ -2898,12 +3086,19 @@
    "sources": [
     "https://www.bernama.com/en/press/news.php",
     "https://bleap.finance/blog/bitget-alternatives-mica-licensed-crypto-accounts"
+   ],
+   "major": [
+    "亚太区发卡机构 DCS Card Centre 受新加坡金融管理局（MAS）按《银行法》监管",
+    "背靠头部加密交易平台 Bitget 集团生态"
+   ],
+   "register": [
+    "Bitget 集团：立陶宛、保加利亚、捷克、波兰 VASP 登记（不是 MiCA）"
    ]
   },
   "versions": [
    {
     "title": "亚太 Visa 卡",
-    "format": "Visa · 需地址证明",
+    "format": "虚拟卡 + 实体卡",
     "prefix": [
      "441364",
      "official"
@@ -2958,11 +3153,14 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitget-wallet.webp",
+    "image": "bitget-wallet.webp",
+    "notice": "DCS Card Centre 发行，原站列近三个月境外地址文件和 10 美元验资要求。"
    },
    {
     "title": "拉美蓝卡",
-    "format": "Mastercard · 需地址证明",
+    "format": "虚拟卡",
     "network": [
      "Mastercard",
      "official"
@@ -3005,15 +3203,18 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitget-wallet.webp",
+    "image": "bitget-wallet.webp",
+    "notice": "该版本只提供虚拟卡，需核实拉美地区支持范围。"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "B",
-   "cbMin": 0.0,
-   "cbMax": 2.0,
-   "fxMin": 1.0,
+   "cbMin": 0,
+   "cbMax": 2,
+   "fxMin": 1,
    "fxMax": 1.7,
    "annualMin": 0,
    "openFee": "$0",
@@ -3045,7 +3246,13 @@
      "待官方公布"
     ]
    ]
-  }
+  },
+  "tip": "亚太和拉美版本的网络不同。旧瑞士版记录不代表新客资格。",
+  "notes": [
+   "两种地区版本均有境外地址要求。旧瑞士 Fiat24 版本已暂停面向大陆新用户。"
+  ],
+  "level": 2,
+  "offer": "新户开卡后 30 天内单笔消费满 5 美元，原站列出的随机奖励最高 20 美元。"
  },
  "wirex-one": {
   "cat": "U卡",
@@ -3104,7 +3311,6 @@
   "fund": [
    "USDT、USDC、主流加密资产"
   ],
-  "tip": "初始激活余额和开卡手续费分列。标示零外汇费时仍可能存在兑换点差。",
   "updates": [
    [
     "2026-11-26",
@@ -3134,6 +3340,12 @@
    ],
    "sources": [
     "https://wirexapp.com/"
+   ],
+   "major": [
+    "英国 FCA 授权电子货币机构 EMI（Wirex Limited，编号 900051）"
+   ],
+   "register": [
+    "新加坡及欧洲多地数字资产服务运营实体"
    ]
   },
   "versions": [
@@ -3185,15 +3397,19 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-wirex-one.png",
+    "image": "wirex-one.webp",
+    "format": "虚拟卡 + 实体卡",
+    "issuerNote": "Wirex Pte. Ltd. · 新加坡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "B",
    "cbMin": 0.5,
-   "cbMax": 8.0,
-   "fxMin": 0.0,
+   "cbMax": 8,
+   "fxMin": 0,
    "fxMax": 1.25,
    "annualMin": 0,
    "openFee": "$0",
@@ -3257,7 +3473,17 @@
      "资产 US$50,000 以上且 10% 以上为 WPAY，或总余额 US$500,000 以上"
     ]
    ]
-  }
+  },
+  "tip": "初始激活余额和开卡手续费分列。标示零外汇费时仍可能存在兑换点差。",
+  "notes": [
+   "卡片从链上资产扣款。原站列明的 50 美元激活款为可用余额，另需留意兑换成本。"
+  ],
+  "min": [
+   "等值 50 美元，激活后可用",
+   "owner"
+  ],
+  "level": 2,
+  "offer": "原站记录为新户在 30 天内完成验证后可体验 60 天 Premium。"
  },
  "cashi": {
   "cat": "U卡",
@@ -3320,7 +3546,6 @@
   "fund": [
    "USDT、USDC"
   ],
-  "tip": "查看当前卡段和钱包维护公告。不同商户类别的返现档位不同。",
   "updates": [
    [
     "2026-12-10",
@@ -3361,6 +3586,11 @@
    ],
    "sources": [
     "https://cashi.com/terms"
+   ],
+   "major": [],
+   "register": [
+    "香港注册运营主体 Cashi Ltd.",
+    "加拿大 FINTRAC MSB 登记（受监管业务关联方 GBP Payments Corp.）"
    ]
   },
   "versions": [
@@ -3416,16 +3646,20 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-cashi-card-768w.webp",
+    "image": "cashi.webp",
+    "format": "虚拟卡",
+    "issuerNote": "原站记录新段为 45441007。"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 1.0,
-   "cbMax": 3.0,
-   "fxMin": 1.0,
-   "fxMax": 1.0,
+   "cbMin": 1,
+   "cbMax": 3,
+   "fxMin": 1,
+   "fxMax": 1,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -3455,7 +3689,13 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "查看当前卡段和钱包维护公告。不同商户类别的返现档位不同。",
+  "notes": [
+   "首笔 5 美元激活后转入可用余额，额外发卡单独计费。消费类别会影响返现。"
+  ],
+  "level": 2,
+  "offer": "原站记录的消费门槛为累计 50 美元，额外奖励 5 美元。"
  },
  "jupiter": {
   "cat": "U卡",
@@ -3588,7 +3828,6 @@
     ]
    ]
   },
-  "tip": "先辨别 DCS 与 Rain 发行通道，再核实外币消费费率和返现上限。",
   "updates": [
    [
     "2026-12-17",
@@ -3614,7 +3853,11 @@
    "sources": [
     "https://docs.jup.ag/user-docs/global/spend/jupiter-card",
     "https://dcscc.com/"
-   ]
+   ],
+   "major": [
+    "亚太区发卡机构 DCS Card Centre Pte. Ltd.（原大来信用证新加坡）受新加坡金融管理局 MAS 按《银行法》监管"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -3665,7 +3908,12 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-jupiter-card-768w.webp",
+    "image": "jupiter.webp",
+    "format": "虚拟卡 + 实体卡",
+    "notice": "由 DCS 发行，适用部分亚太市场。",
+    "issuerNote": "DCS · 44136436"
    },
    {
     "title": "Rain 国际版",
@@ -3707,15 +3955,20 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-jupiter-card-768w.webp",
+    "image": "jupiter.webp",
+    "format": "虚拟卡 + 实体卡",
+    "notice": "由 Rain 发行，按支持的居住地区分配。",
+    "issuerNote": "Rain 国际版"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 2.0,
-   "cbMax": 4.0,
-   "fxMin": 1.0,
+   "cbMin": 2,
+   "cbMax": 4,
+   "fxMin": 1,
    "fxMax": 1.8,
    "annualMin": 0,
    "openFee": "$0",
@@ -3749,7 +4002,14 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "先辨别 DCS 与 Rain 发行通道，再核实外币消费费率和返现上限。",
+  "alert": "DCS 与 Rain 由不同渠道发行。原站提示中国大陆常住地不在支持范围，境外住址材料需要在近三个月内。",
+  "notes": [
+   "DCS 与 Rain 由不同渠道发行。原站提示中国大陆常住地不在支持范围，境外住址材料需要在近三个月内。"
+  ],
+  "level": 2,
+  "offer": "原站记录 30 天内合格消费结算满 1,000 美元，对应 20 USDC。"
  },
  "maya": {
   "cat": "银行卡",
@@ -3808,7 +4068,6 @@
   "fund": [
    "菲律宾比索"
   ],
-  "tip": "核对当地手机、钱包等级以及解锁消费所需余额。须确认是否接受非当地居民。",
   "updates": [
    [
     "2026-12-10",
@@ -3844,7 +4103,12 @@
     "https://www.bworldonline.com/",
     "https://www.theasianbanker.com/press-releases/voyagers-paymaya-secures-digital-bank-license-from-bsp",
     "https://www.maya.ph/stories/how-to-know-if-your-current-digital-bank-is-safe-look-for-the-bsp-stamp-of-approval"
-   ]
+   ],
+   "major": [
+    "菲律宾央行 BSP 数字银行牌照（Maya Bank, Inc.，2021 年，第六张数字银行牌照）",
+    "BSP 监管的电子货币机构 EMI（Maya Philippines, Inc.）"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -3879,15 +4143,18 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-maya-2.webp",
+    "image": "maya.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "A",
-   "cbMin": 0.0,
-   "cbMax": 1.0,
-   "fxMin": 1.0,
+   "cbMin": 0,
+   "cbMax": 1,
+   "fxMin": 1,
    "fxMax": 1.75,
    "annualMin": 0,
    "openFee": "$0",
@@ -3918,7 +4185,17 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "核对当地手机、钱包等级以及解锁消费所需余额。须确认是否接受非当地居民。",
+  "notes": [
+   "钱包余额达到 100 菲律宾比索后才可消费。外币支付另核实菲律宾比索的换汇成本。"
+  ],
+  "min": [
+   "钱包余额 100 菲律宾比索后解锁消费",
+   "owner"
+  ],
+  "level": 2,
+  "offer": "原站记录的活动奖励为 50 菲律宾比索。"
  },
  "dogpay": {
   "cat": "U卡",
@@ -3977,7 +4254,6 @@
   "fund": [
    "USDT"
   ],
-  "tip": "确认商户所在地和最低单笔手续费，尤其要检查小额或多笔订阅的总成本。",
   "updates": [
    [
     "2026-10-28",
@@ -4005,6 +4281,10 @@
    ],
    "sources": [
     "https://dogpay.com/us/cards"
+   ],
+   "major": [],
+   "register": [
+    "加拿大 FINTRAC MSB 登记（STRATUSPAY FINTECH LIMITED，C100000785）"
    ]
   },
   "versions": [
@@ -4069,16 +4349,19 @@
     },
     "links": {
      "source": "https://dogpay.com/us/cards"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-dogpay.webp",
+    "image": "dogpay.webp",
+    "issuerNote": "原站区分 5371、2380、2240 卡段，手机钱包支持情况不同。"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 1.0,
-   "fxMax": 2.0,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 1,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0–$5",
    "aiSubBonus": 0,
@@ -4109,7 +4392,13 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "确认商户所在地和最低单笔手续费，尤其要检查小额或多笔订阅的总成本。",
+  "notes": [
+   "原站按预算卡归类，手机钱包兼容性取决于实际卡段，先核对每笔最低费用。"
+  ],
+  "level": 2,
+  "offer": "原站列出的开卡费减免为 5 USDT。"
  },
  "wovia": {
   "cat": "U卡",
@@ -4172,7 +4461,6 @@
   "fund": [
    "USDT（BSC / ETH / TRON）"
   ],
-  "tip": "账户注册条件与发卡验证可能不同。单笔固定费会增加小额支付成本。",
   "updates": [
    [
     "2026-10-28",
@@ -4197,12 +4485,14 @@
    ],
    "sources": [
     "https://app.wovia.global/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
     "title": "AI 卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "美国卡",
     "prefix": [
      "441368",
@@ -4221,6 +4511,10 @@
       "1 美元",
       "owner"
      ],
+     "annual": [
+      "月费 1 美元/月",
+      "official"
+     ],
      "spend": [
       "跨境交易 2.2% + 0.40 美元/笔",
       "official"
@@ -4228,6 +4522,10 @@
      "fx": [
       "含在跨境交易费里",
       "official"
+     ],
+     "topup": [
+      "1%",
+      "owner"
      ]
     },
     "scenes": {
@@ -4298,11 +4596,21 @@
     },
     "links": {
      "source": "https://app.wovia.global/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wovia-ai.webp",
+    "image": "wovia.webp",
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "min": [
+     "开卡时要激活 10 美元，直接充进卡里",
+     "owner"
+    ]
    },
    {
     "title": "日常消费卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "香港卡",
     "prefix": [
      "44135829",
@@ -4321,13 +4629,21 @@
       "1 美元",
       "owner"
      ],
+     "annual": [
+      "月费 1 美元/月",
+      "official"
+     ],
      "spend": [
-      "单笔 ≤50 美元 0.50 美元/笔 · >50 美元免交易手续费 · 失败交易 0.30 美元/笔",
+      "单笔 ≤50 美元 0.50 美元/笔；>50 美元免交易手续费；失败交易 0.30 美元/笔",
       "official"
      ],
      "fx": [
       "非美元按 Visa 汇率结算",
       "official"
+     ],
+     "topup": [
+      "1%",
+      "owner"
      ]
     },
     "scenes": {
@@ -4394,11 +4710,21 @@
     },
     "links": {
      "source": "https://app.wovia.global/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wovia-daily.webp",
+    "image": "wovia-1.webp",
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "min": [
+     "开卡时要激活 10 美元，直接充进卡里",
+     "owner"
+    ]
    },
    {
     "title": "数字商务卡",
-    "format": "Visa",
+    "format": "虚拟卡",
     "group": "香港卡",
     "prefix": [
      "49387513",
@@ -4417,13 +4743,21 @@
       "1 美元",
       "owner"
      ],
+     "annual": [
+      "月费 1 美元/月",
+      "official"
+     ],
      "spend": [
-      "单笔 ≤50 美元 0.50 美元/笔 · >50 美元免交易手续费 · 失败交易 0.30 美元/笔",
+      "单笔 ≤50 美元 0.50 美元/笔；>50 美元免交易手续费；失败交易 0.30 美元/笔",
       "official"
      ],
      "fx": [
       "非美元按 Visa 汇率结算",
       "official"
+     ],
+     "topup": [
+      "1%",
+      "owner"
      ]
     },
     "scenes": {
@@ -4490,15 +4824,25 @@
     },
     "links": {
      "source": "https://app.wovia.global/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wovia-biz.webp",
+    "image": "wovia-2.webp",
+    "cash": [
+     "无",
+     "owner"
+    ],
+    "min": [
+     "开卡时要激活 10 美元，直接充进卡里",
+     "owner"
+    ]
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 0.0,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 0,
    "fxMax": 2.2,
    "annualMin": 12,
    "openFee": "$1",
@@ -4526,7 +4870,9 @@
      "US$12/年"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "scb": {
   "cat": "银行卡",
@@ -4590,7 +4936,6 @@
    "人民币",
    "外币"
   ],
-  "tip": "分市场核对银行开户、资产、居住及外币余额条件。只通过银行官方渠道咨询。",
   "updates": [
    [
     "2026-10-19",
@@ -4619,7 +4964,14 @@
    "sources": [
     "https://www.sc.com/hk/zh/bank-with-us/multicurrency-debit-card/",
     "https://www.sc.com/sg/"
-   ]
+   ],
+   "major": [
+    "香港金融管理局 HKMA 持牌银行及三大发钞行之一（渣打银行（香港）有限公司）",
+    "新加坡金融管理局 MAS 持牌特准全面银行 QFB（Standard Chartered Bank (Singapore) Limited）",
+    "阿联酋中央银行 CBUAE 持牌商业银行（Standard Chartered Bank UAE）",
+    "英国审慎监管局 PRA 及金融行为监管局 FCA 监管的全球系统重要性银行（G-SIB）"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -4698,7 +5050,11 @@
     },
     "links": {
      "source": "https://www.sc.com/hk/zh/bank-with-us/multicurrency-debit-card/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-scb-mcy.webp",
+    "image": "scb.webp",
+    "format": "借记卡",
+    "notice": "香港账户资料提及护照或有效港澳通行证，可预先兑换相应外币。"
    },
    {
     "title": "新加坡渣打",
@@ -4776,7 +5132,11 @@
     },
     "links": {
      "source": "https://www.sc.com/sg/pricing-guide/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-scb-mcy.webp",
+    "image": "scb.webp",
+    "format": "借记卡",
+    "notice": "新加坡账户使用护照，返现取决于账户方案。"
    },
    {
     "title": "迪拜渣打",
@@ -4848,14 +5208,253 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-scb-mcy.webp",
+    "image": "scb.webp",
+    "format": "借记卡",
+    "notice": "迪拜版 Visa 可选多币种余额，须核对已启用币种。"
    }
-  ]
+  ],
+  "tip": "分市场核对银行开户、资产、居住及外币余额条件。只通过银行官方渠道咨询。",
+  "notes": [
+   "原站只记录优先理财客户的跨境服务路径。境内资产门槛与各地账户要求不同，请直接与银行核实。"
+  ],
+  "level": 0
+ },
+ "kem": {
+  "cat": "U卡",
+  "tested": true,
+  "rank": 15,
+  "checked": "2026-12-18",
+  "latest": "2026-12-18",
+  "kyc": {
+   "idCard": [
+    "不可用（需用护照）",
+    "owner"
+   ],
+   "passport": [
+    "可用（原站记录中国护照通过）",
+    "owner"
+   ],
+   "address": [
+    "不需要",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "fees": {
+   "open": [
+    "虚拟卡 5 USDT · 实体卡 White 39 美元 / Onyx 59 美元 / Gold 100 美元",
+    "owner"
+   ],
+   "annual": [
+    "无（可选会员 Kem Plus 15.99 USDT/月，Kem Premium 30 USDT/月）",
+    "official"
+   ],
+   "spend": [
+    "1%（所有虚拟卡与实体卡消费）",
+    "official"
+   ],
+   "fx": [
+    "非美元 2%",
+    "official"
+   ],
+   "topup": [
+    "0%（USDT 链上直充入账，仅付链上 Gas）",
+    "official"
+   ]
+  },
+  "cash": [
+   "1.5%–2%（以 Tether Gold XAUT 黄金代币发放 · 付费会员指定外卖/打车/航司/AI 订阅最高 15%–20%，按类目设月上限）",
+   "official"
+  ],
+  "min": [
+   "无最低余额要求（开虚拟卡需先充入至少 5 USDT 支付开卡费）",
+   "owner"
+  ],
+  "fund": [
+   "USDT"
+  ],
+  "levels": [
+   [
+    "Free 基础档（月消费 < 10,000 USDT）",
+    "1.5%",
+    "不封顶（以 XAUT 黄金代币发放）",
+    "免费；指定外卖最高 5%"
+   ],
+   [
+    "Free 高额档（月消费 ≥ 10,000 USDT）",
+    "2%",
+    "不封顶（以 XAUT 黄金代币发放）",
+    "免费；另可选 Kem Plus（15.99 USDT/月）或 Premium（30 USDT/月）享指定 AI 订阅/外卖/打车/航司最高 15%–20%"
+   ]
+  ],
+  "updates": [
+   [
+    "2026-12-18",
+    "更新护照核验、发卡地区、卡段、费用与奖励档位。"
+   ]
+  ],
+  "links": {
+   "source": "https://kemapp.io/en/frequently-asked-questions"
+  },
+  "review": {
+   "grade": "C",
+   "issuer": "通过 Rain / Interlace 等底层通道合作发行 · 第三方记录 8 位卡段 45492418 发卡行为波多黎各 Zenus Bank International, Inc.（Visa 主会员）",
+   "checked": "2026-12-03",
+   "reg": [
+    "阿布扎比全球市场（ADGM）商业注册控股实体 KEM TECHNOLOGIES HOLDING Ltd（公司号 000008598，未见 FSRA 金融牌照）",
+    "捷克注册关联主体 Kemfinity s.r.o.（IČO 22162194）",
+    "加拿大业务主体 Perfect Pay Ltd.（FINTRAC MSB 登记号 N300001967，官方条款明示不构成金融牌照）"
+   ],
+   "risks": [
+    "官方 Kem Prohibitions（2026-12-02 生效）将中国大陆列在 17 个禁止发卡国家/地区名单内，且官网声明 Kem 不是银行、无存款保险"
+   ],
+   "sources": [
+    "https://kemapp.io/en/policies/kem-prohibitions/Kem-Prohibitions",
+    "https://kemapp.io/en/policies/terms-and-conditions/Terms-and-Conditions-of-Kem",
+    "https://kemapp.io/en/blog/is-kem-safe-security-compliance-custody-explained"
+   ],
+   "major": [],
+   "register": [
+    "阿布扎比全球市场（ADGM）商业注册控股实体 KEM TECHNOLOGIES HOLDING Ltd（公司号 000008598，未见 FSRA 金融牌照）",
+    "捷克注册关联主体 Kemfinity s.r.o.（IČO 22162194）",
+    "加拿大业务主体 Perfect Pay Ltd.（FINTRAC MSB 登记号 N300001967，官方条款明示不构成金融牌照）"
+   ]
+  },
+  "versions": [
+   {
+    "title": "Visa 虚拟卡 / 实体卡",
+    "prefix": [
+     "454924",
+     "owner"
+    ],
+    "country": [
+     "美国（波多黎各）",
+     "owner"
+    ],
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持（App 内置 Add to Apple Wallet 入口）",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "能用（454924 通道在 Stripe 网关风控较严，建议保持干净 IP）",
+      "ref"
+     ],
+     "Claude": [
+      "能用",
+      "ref"
+     ],
+     "Netflix": [
+      "能用",
+      "ref"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "ref"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "ref"
+     ],
+     "美区 Apple ID": [
+      "能用（美国发卡）",
+      "owner"
+     ]
+    },
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kem-card-768w.webp",
+    "image": "kem.webp",
+    "format": "虚拟卡 + 实体卡",
+    "issuerNote": "Zenus Bank · 45492418"
+   }
+  ],
+  "world": {
+   "custody": "custodial",
+   "grade": "C",
+   "cbMin": 1.5,
+   "cbMax": 2,
+   "fxMin": 2,
+   "fxMax": 2,
+   "annualMin": 0,
+   "openFee": "5 USDT",
+   "aiSubBonus": 0,
+   "payments": [
+    "Apple Pay",
+    "Google Pay",
+    "ChatGPT",
+    "Claude",
+    "Netflix",
+    "Spotify",
+    "Telegram"
+   ],
+   "tiers": [
+    [
+     "项目",
+     "Free 免费档",
+     "Kem Plus",
+     "Kem Premium"
+    ],
+    [
+     "实名认证与地址证明",
+     "护照实名 · 无需地址证明",
+     "护照实名 · 无需地址证明",
+     "护照实名 · 无需地址证明"
+    ],
+    [
+     "开卡费（一次性）",
+     "虚拟卡 5 USDT / White $39 / Onyx $59 / Gold $100",
+     "同左（全卡种通用）",
+     "同左（全卡种通用）"
+    ],
+    [
+     "会员月费",
+     "0 USDT / 月",
+     "15.99 USDT / 月",
+     "30 USDT / 月"
+    ],
+    [
+     "刷卡与非美元外汇费",
+     "刷卡 1% + 非美元外汇 2%",
+     "刷卡 1% + 非美元外汇 2%",
+     "刷卡 1% + 非美元外汇 2%"
+    ],
+    [
+     "消费返现（发放 Tether Gold XAUT）",
+     "日常 1.5%（月满 1 万 U 升 2%）；指定外卖最高 5%",
+     "指定 AI 订阅、打车、航司、外卖最高 15% + 4 次/年贵宾厅",
+     "指定 AI 订阅、打车、航司、外卖最高 20% + 10 次/年贵宾厅"
+    ]
+   ]
+  },
+  "tip": "",
+  "alert": "原站列有中国护照核验记录。发卡限制涉及中国大陆，证件与居住资格须分开核对。",
+  "notes": [
+   "原站提到 Zenus Bank 的 45492418 卡段，奖励按 XAUT 黄金代币计。证件审核记录不代表居住地符合条件。"
+  ],
+  "level": 1,
+  "offer": "未查到固定邀请减免金额。"
  },
  "payfun": {
   "cat": "U卡",
   "tested": true,
-  "rank": 15,
+  "rank": 16,
   "checked": "2026-12-01",
   "latest": "2026-12-01",
   "kyc": {
@@ -4913,7 +5512,6 @@
   "fund": [
    "USDT、USDC（支持 Ethereum、TRON、Solana、BNB Chain）"
   ],
-  "tip": "先查不支持地区清单。虚拟版、实体版和阶段性活动费用应分开确认。",
   "updates": [
    [
     "2026-12-01",
@@ -4936,6 +5534,10 @@
    ],
    "sources": [
     "https://www.payfun.com/terms-and-conditions"
+   ],
+   "major": [],
+   "register": [
+    "应用开发与运营关联主体 Chainup KeySecure UAB（立陶宛注册企业）"
    ]
   },
   "versions": [
@@ -4954,6 +5556,18 @@
      "annual": [
       "无",
       "official"
+     ],
+     "spend": [
+      "0%–1%（按卡种与活动档位）",
+      "ref"
+     ],
+     "fx": [
+      "非美元约 1%–1.5%",
+      "ref"
+     ],
+     "topup": [
+      "USDT / USDC 链上充值（按网络收少量手续费）",
+      "official"
      ]
     },
     "scenes": {
@@ -4994,7 +5608,17 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-payfun-liuguang.png",
+    "image": "payfun.webp",
+    "cash": [
+     "按活动与积分权益（以 App 为准）",
+     "ref"
+    ],
+    "min": [
+     "需先充入足够支付开卡费的 USDT 余额",
+     "official"
+    ]
    },
    {
     "title": "黑曜卡",
@@ -5005,11 +5629,23 @@
     ],
     "fees": {
      "open": [
-      "虚拟卡 5 USDT · 实体卡 100 USDT（白名单活动可减免）",
+      "虚拟卡 5 USDT；实体卡 100 USDT（白名单活动可减免）",
       "official"
      ],
      "annual": [
       "无",
+      "official"
+     ],
+     "spend": [
+      "0%–1%（按卡种与活动档位）",
+      "ref"
+     ],
+     "fx": [
+      "非美元约 1%–1.5%",
+      "ref"
+     ],
+     "topup": [
+      "USDT / USDC 链上充值（按网络收少量手续费）",
       "official"
      ]
     },
@@ -5051,15 +5687,25 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-payfun-heiyao.png",
+    "image": "payfun-1.webp",
+    "cash": [
+     "按活动与积分权益（以 App 为准）",
+     "ref"
+    ],
+    "min": [
+     "需先充入足够支付开卡费的 USDT 余额",
+     "official"
+    ]
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 1.0,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 1,
    "fxMax": 1.5,
    "annualMin": 0,
    "openFee": "5 USDT",
@@ -5097,12 +5743,233 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 1
+ },
+ "pulsar": {
+  "cat": "U卡",
+  "tested": true,
+  "rank": 17,
+  "checked": "2026-12-18",
+  "latest": "2026-12-18",
+  "kyc": {
+   "idCard": [
+    "不可用（需用护照）",
+    "owner"
+   ],
+   "passport": [
+    "可用（原站记录中国护照通过）",
+    "owner"
+   ],
+   "address": [
+    "需要海外地址证明",
+    "owner"
+   ],
+   "phone": [
+    "不需要",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "owner"
+   ]
+  },
+  "fees": {
+   "open": [
+    "Free 档免费 · PRO 档 9.99 美元 / 月（120 美元 / 年） · ULTRA 档 100 美元 / 月（1,200 美元 / 年）",
+    "official"
+   ],
+   "annual": [
+    "Free 档无 · PRO 档 9.99 美元 / 月（120 美元 / 年） · ULTRA 档 100 美元 / 月（1,200 美元 / 年）",
+    "official"
+   ],
+   "spend": [
+    "美元 / 欧元同币种消费 0%",
+    "official"
+   ],
+   "fx": [
+    "跨币种最高 1%（另计 Visa 网络汇差）",
+    "official"
+   ],
+   "topup": [
+    "0%（稳定币 1:1 入账 / 同名 SEPA·ACH 免费 · 外部银行卡充值 2.25%）",
+    "official"
+   ]
+  },
+  "cash": [
+   "0.5%–5%（每周四发放 Pulsar Points 积分，严格白名单 MCC 制，30–120 天内可抵扣单笔 0.50–200 美元合规消费单以 USDC 退款兑现）",
+   "official"
+  ],
+  "min": [
+   "无最低开卡充值要求（出金注意 Free 档每月仅前 100 美元稳定币提现免费，超出收 0.20% · 银行出金笔笔另收合作方 0.15%）",
+   "official"
+  ],
+  "fund": [
+   "USDC、USDT、EURC",
+   "本人名下的美元 ACH 或欧元 SEPA 转账"
+  ],
+  "levels": [
+   [
+    "Free 档（前 1,000 美元）",
+    "0.5%",
+    "1,000–2,000 美元返 1%，2,000–3,000 美元返 2%，超出 0.25%",
+    "免费；积分 30 天过期"
+   ],
+   [
+    "PRO 档（前 1,000 美元）",
+    "4%",
+    "1,000–1,500 美元返 5%，1,500–10,000 美元返 1%，超出 0.25%",
+    "9.99 美元 / 月（120 美元 / 年）；积分 60 天过期"
+   ],
+   [
+    "ULTRA 档（前 5,000 美元）",
+    "5%",
+    "5,000–10,000 美元返 2%，超出 0%，月返现封顶 700 美元",
+    "100 美元 / 月（1,200 美元 / 年）；积分 120 天过期"
+   ]
+  ],
+  "updates": [
+   [
+    "2026-12-18",
+    "更新护照核验、发卡地区、卡段、费用与奖励档位。"
+   ]
+  ],
+  "links": {
+   "source": "https://pulsar.money/"
+  },
+  "review": {
+   "grade": "C",
+   "issuer": "英国 FCA 持牌电子货币机构 Wirex Limited（FRN 902025，原站记录 8 位卡段 44260100）通过 BaaS 通道发行 Visa 虚拟卡",
+   "checked": "2026-12-03",
+   "risks": [
+    "官方条款明文声明 Pulsar Money SRL（罗马尼亚软件公司）自身不是银行、支付机构或持牌金融机构",
+    "底层发卡通道 Wirex 曾于 2023 年 10 月因账户冻结免责条款问题遭英国 FCA 要求签署整改承诺（Notice of Undertaking）"
+   ],
+   "sources": [
+    "https://pulsar.money/disclaimers",
+    "https://pulsar.money/terms-and-conditions",
+    "https://help.pulsar.money/en/articles/17676444-pulsar-card-digital-wallets"
+   ],
+   "major": [],
+   "register": []
+  },
+  "versions": [
+   {
+    "title": "Visa 虚拟卡",
+    "prefix": [
+     "442601",
+     "owner"
+    ],
+    "country": [
+     "英国",
+     "owner"
+    ],
+    "network": [
+     "Visa",
+     "official"
+    ],
+    "scenes": {
+     "Apple Pay": [
+      "支持（钱包内选 Wirex 手动添加）",
+      "official"
+     ],
+     "Google Pay": [
+      "支持",
+      "official"
+     ],
+     "ChatGPT": [
+      "能用",
+      "ref"
+     ],
+     "Claude": [
+      "能用",
+      "ref"
+     ],
+     "Netflix": [
+      "能用",
+      "ref"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "ref"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "ref"
+     ]
+    },
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-pulsar-card-768w.webp",
+    "image": "pulsar.webp",
+    "format": "虚拟卡",
+    "issuerNote": "Wirex Limited · 44260100"
+   }
+  ],
+  "world": {
+   "custody": "self",
+   "grade": "C",
+   "cbMin": 0.5,
+   "cbMax": 5,
+   "fxMin": 1,
+   "fxMax": 1,
+   "annualMin": 0,
+   "openFee": "Free",
+   "aiSubBonus": 0,
+   "payments": [
+    "Apple Pay",
+    "Google Pay",
+    "ChatGPT",
+    "Claude",
+    "Netflix",
+    "Spotify",
+    "Telegram"
+   ],
+   "tiers": [
+    [
+     "项目",
+     "Free 免费档",
+     "PRO 会员",
+     "ULTRA 会员"
+    ],
+    [
+     "会员费（月 / 年）",
+     "$0",
+     "$9.99 / 月（$120 / 年）",
+     "$100 / 月（$1,200 / 年）"
+    ],
+    [
+     "刷卡与外汇手续费",
+     "美元/欧元 0%；跨币种最高 1%",
+     "美元/欧元 0%；跨币种最高 1%",
+     "美元/欧元 0%；跨币种最高 1%"
+    ],
+    [
+     "消费积分返现（白名单 MCC）",
+     "前 $1k 返 0.5%（$1k–$3k 返 1%–2%，超出 0.25%）；30 天过期",
+     "前 $1k 返 4%、$1k–$1.5k 返 5%、至 $10k 返 1%；60 天过期",
+     "前 $5k 返 5%、$5k–$10k 返 2%（月封顶 $700）；120 天过期"
+    ],
+    [
+     "稳定币与银行出金费用",
+     "链上：月免 $100（超出 0.20%）；银行：笔笔 0.15% 起",
+     "链上：月免 $1,000（超出 0.15%）；银行：笔笔 0.15% 起",
+     "链上：月免 $50,000（超出 0.10%）；银行：笔笔 0.15% 起"
+    ]
+   ]
+  },
+  "tip": "",
+  "alert": "原站记录需要护照与境外住址证明，列出的发卡地区不包括中国大陆。",
+  "notes": [
+   "原站记录 Wirex Limited 发卡，卡段 44260100。积分奖励与实际现金不同，出金费用随会员方案变化。"
+  ],
+  "level": 2,
+  "offer": "未列出固定邀请减免金额。"
  },
  "poke": {
   "cat": "U卡",
   "tested": true,
-  "rank": 16,
+  "rank": 18,
   "checked": "2026-11-14",
   "latest": "2026-11-14",
   "kyc": {
@@ -5156,7 +6023,6 @@
   "fund": [
    "USDT"
   ],
-  "tip": "地区限制优先。即便交易附加费为零，仍需考虑兑换和 ATM 费用。",
   "updates": [
    [
     "2026-11-14",
@@ -5182,6 +6048,11 @@
    "sources": [
     "https://kkinvesting.io/en/posts/pokepay-card/",
     "https://github.com/qukoff91/pokepay-ran-away"
+   ],
+   "major": [],
+   "register": [
+    "香港放债人牌照（澺豪財務有限公司，不是支付牌照）",
+    "官网写有加拿大 FINTRAC、安大略 MSB、波兰 VASP 登记，公开名录里查不到"
    ]
   },
   "versions": [
@@ -5217,16 +6088,49 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-pokepay-v2.webp",
+    "image": "pokepay.webp",
+    "format": "虚拟卡 + 实体卡",
+    "fees": {
+     "open": [
+      "虚拟卡 5 USDT；实体卡 88 USDT",
+      "owner"
+     ],
+     "annual": [
+      "无（0 月费、0 年费）",
+      "official"
+     ],
+     "spend": [
+      "0%（无小额交易费）",
+      "official"
+     ],
+     "fx": [
+      "0% 跨境交易费（USDT 兑港币及换汇点差约 1%）",
+      "official"
+     ],
+     "topup": [
+      "USDT 兑换港币损耗约 1%",
+      "owner"
+     ]
+    },
+    "cash": [
+     "官方没公开具体比例",
+     "official"
+    ],
+    "min": [
+     "官方没公开",
+     "none"
+    ]
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 1.0,
-   "fxMax": 1.0,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 1,
+   "fxMax": 1,
    "annualMin": 0,
    "openFee": "$5–$20",
    "aiSubBonus": 0,
@@ -5254,11 +6158,13 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 2
  },
  "etherfi-core": {
   "cat": "U卡",
-  "rank": 17,
+  "rank": 19,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -5411,7 +6317,9 @@
    "sources": [
     "https://www.rain.xyz/blog/from-launch-to-1m-in-1-month----heres-how-ether-fi-did-it",
     "https://www.bleap.finance/blog/etherfi-crypto-card-review-pros-cons-alternatives"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -5442,15 +6350,18 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-etherfi-core-768w.webp",
+    "image": "cf-etherfi-core.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 3.0,
-   "cbMax": 4.0,
-   "fxMin": 1.0,
+   "cbMin": 3,
+   "cbMax": 4,
+   "fxMin": 1,
    "fxMax": 1.5,
    "annualMin": 0,
    "openFee": "$0",
@@ -5522,11 +6433,16 @@
      "1. 质押价值 US$500,000 的 Liquid 资产或 2. 质押 500,000 ETHFI"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "按 ether.fi 账户资产结算。不同会员等级设有各自的奖励上限，需先确认托管和还款模式。"
+  ],
+  "level": 3
  },
  "plasma-one": {
   "cat": "U卡",
-  "rank": 18,
+  "rank": 20,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -5668,7 +6584,9 @@
    ],
    "sources": [
     "https://www.plasma.org/plasma-one-international-card-terms"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -5699,19 +6617,22 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-plasma1-card-768w.webp",
+    "image": "cf-plasma-one.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 1.0,
-   "cbMax": 4.0,
-   "fxMin": 0.0,
-   "fxMax": 2.0,
+   "cbMin": 1,
+   "cbMax": 4,
+   "fxMin": 0,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0",
-   "aiSubBonus": 20.0,
+   "aiSubBonus": 20,
    "payments": [
     "Apple Pay",
     "Google Pay",
@@ -5765,11 +6686,16 @@
      "年付 US$2,500，或锁定 100,000 XPL 12 个月"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "不同方案的返现上限分别计算，达到额度后的费率见下表。"
+  ],
+  "level": 3
  },
  "okx": {
   "cat": "U卡",
-  "rank": 19,
+  "rank": 21,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -5845,7 +6771,14 @@
     "https://unlock-bc.com/en/okx-becomes-first-global-exchange-to-secure-mica-license",
     "https://www.thestandard.com.hk/finance/article/70469/Crypto-exchange-giant-to-pay-US504m-in-fines",
     "https://rss.boorghani.com/"
-   ]
+   ],
+   "major": [
+    "欧盟 MiCA（马耳他 MFSA，2025-01）",
+    "马耳他支付机构 PI（2026-02，支撑 OKX Card）",
+    "新加坡 MAS 主要支付机构 MPI",
+    "迪拜 VARA VASP 牌照"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -5876,14 +6809,17 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-okx-card-768w.webp",
+    "image": "cf-okx.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
-   "cbMin": 2.0,
-   "cbMax": 10.0,
+   "cbMin": 2,
+   "cbMax": 10,
    "fxMin": 0.1,
    "fxMax": 0.5,
    "annualMin": 0,
@@ -5940,11 +6876,17 @@
      "OKX 交易所 VIP4 及以上"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "原站列 USDG 为结算资产，另须核实适用市场、地址文件和账户归属。"
+  ],
+  "level": 2,
+  "offer": "原站提及账户交易费用优惠，未说明开卡费减免。"
  },
  "binance": {
   "cat": "U卡",
-  "rank": 20,
+  "rank": 22,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -5995,7 +6937,9 @@
    "最高 2%–3%（BNB 发放，按地区与月消费档位）",
    "ref"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.binance.com/en/cards"
+  },
   "review": {
    "grade": "B",
    "issuer": "巴西卡由 Dock 发行（2023 上线时）",
@@ -6010,7 +6954,11 @@
    "sources": [
     "https://www.valoraanalitik.com/binance-recibe-aprobacion-para-operar-en-brasil/",
     "https://www.crowdfundinsider.com/2023/01/201846-binance-mastercard-introduce-prepaid-crypto-card-in-brazil/"
-   ]
+   ],
+   "major": [
+    "官方称全球 21 张牌照/注册（2025-01 获巴西央行批准收购持牌券商 Sim;paul）"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -6033,16 +6981,19 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-binance-card-768w.webp",
+    "image": "cf-binance.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
    "cbMin": 1.5,
-   "cbMax": 3.0,
+   "cbMax": 3,
    "fxMin": 0.9,
-   "fxMax": 2.0,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -6081,11 +7032,16 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "旧欧洲 Visa 与后续 Mastercard 分属不同项目，不能沿用旧卡发卡条件。"
+  ],
+  "level": 2
  },
  "coca": {
   "cat": "U卡",
-  "rank": 21,
+  "rank": 23,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -6131,7 +7087,9 @@
   "fund": [
    "Crypto、Bank transfer、SEPA"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.coca.xyz/card"
+  },
   "review": {
    "grade": "C",
    "issuer": "Wirex（英国 FCA 授权电子货币机构 Wirex BaaS 及当地合作发卡方）",
@@ -6142,7 +7100,9 @@
    "sources": [
     "https://www.coca.xyz/card",
     "https://wirexapp.com/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -6173,19 +7133,22 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-coca-card-768w.webp",
+    "image": "cf-coca.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 1.0,
-   "cbMax": 8.0,
+   "cbMin": 1,
+   "cbMax": 8,
    "fxMin": 0.5,
    "fxMax": 1.5,
    "annualMin": 0,
    "openFee": "$0",
-   "aiSubBonus": 10.0,
+   "aiSubBonus": 10,
    "payments": [
     "Apple Pay",
     "Google Pay",
@@ -6269,11 +7232,13 @@
      "锁定 30,000 COCA 代币"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 2
  },
  "dtcpay": {
   "cat": "U卡",
-  "rank": 22,
+  "rank": 24,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -6339,7 +7304,11 @@
    ],
    "sources": [
     "https://dtcpay.com/"
-   ]
+   ],
+   "major": [
+    "新加坡金融管理局 MAS 主要支付机构牌照 MPI（Digital Treasures Center Pte. Ltd.，含数字支付代币 DPT 与电子货币发行资质）"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -6386,13 +7355,21 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-dtcpay-card-768w.webp",
+    "image": "cf-dtcpay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "notes": [
+   "实体卡的邮寄范围和开户资格分开审核。"
+  ],
+  "level": 2
  },
  "ethena-pay": {
   "cat": "U卡",
-  "rank": 23,
+  "rank": 25,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -6534,7 +7511,9 @@
    ],
    "sources": [
     "https://pay.ethena.fi/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -6581,13 +7560,21 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ethena-pay-card-768w.webp",
+    "image": "cf-ethena-pay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "notes": [
+   "原站提到波多黎各 Visa 卡段 454924。境外地址证明不代表一定能通过发卡审核。"
+  ],
+  "level": 3
  },
  "hyperbeat": {
   "cat": "U卡",
-  "rank": 24,
+  "rank": 26,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -6653,7 +7640,9 @@
    ],
    "sources": [
     "https://app.hyperbeat.org/dapp/pay"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -6700,16 +7689,19 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-hyperbeat-concept-ai.png",
+    "image": "cf-hyperbeat.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
    "cbMin": 0.2,
-   "cbMax": 1.0,
+   "cbMax": 1,
    "fxMin": 0.4,
-   "fxMax": 1.0,
+   "fxMax": 1,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -6754,118 +7746,16 @@
      "持有 US$10,000，近 30 天刷 US$10,000"
     ]
    ]
-  }
- },
- "kem": {
-  "cat": "U卡",
-  "rank": 25,
-  "checked": "2026-11-15",
-  "latest": "2026-10-19",
-  "kyc": {
-   "idCard": [
-    "不可用（需用护照）",
-    "ref"
-   ],
-   "passport": [
-    "可用",
-    "ref"
-   ],
-   "address": [
-    "不需要",
-    "ref"
-   ],
-   "phone": [
-    "不需要",
-    "ref"
-   ],
-   "visa": [
-    "不需要",
-    "ref"
-   ]
   },
-  "fees": {
-   "open": [
-    "虚拟卡免费",
-    "official"
-   ],
-   "annual": [
-    "无",
-    "official"
-   ],
-   "spend": [
-    "美元消费 0%",
-    "official"
-   ],
-   "fx": [
-    "非美元约 1%–2%",
-    "ref"
-   ],
-   "topup": [
-    "0%（USDT 直接入账）",
-    "official"
-   ]
-  },
-  "cash": [
-   "最高 2%–3%（按消费活动档位）",
-   "ref"
+  "tip": "",
+  "notes": [
+   "HyperEVM 生态自托管卡，原站记录与 Ethena 的部分卡段相同，资格分别审核。"
   ],
-  "fund": [
-   "USDT（Kem 钱包余额）"
-  ],
-  "links": {
-   "source": "https://kemapp.io/"
-  },
-  "review": {
-   "grade": "C",
-   "issuer": "Rain / Third National 等第三方合作发卡平台（Visa 授权）",
-   "checked": "2026-12-03",
-   "reg": [
-    "运营主体 Kemfinity s.r.o. / KEM Technologies Holding Ltd"
-   ],
-   "sources": [
-    "https://kemapp.io/"
-   ]
-  },
-  "versions": [
-   {
-    "title": "标准",
-    "scenes": {
-     "Apple Pay": [
-      "支持",
-      "ref"
-     ],
-     "Google Pay": [
-      "支持",
-      "ref"
-     ],
-     "ChatGPT": [
-      "能用",
-      "ref"
-     ],
-     "Claude": [
-      "能用",
-      "ref"
-     ],
-     "Netflix": [
-      "能用",
-      "ref"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "ref"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "ref"
-     ]
-    },
-    "links": {}
-   }
-  ]
+  "level": 3
  },
  "krak": {
   "cat": "U卡",
-  "rank": 26,
+  "rank": 27,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -6937,7 +7827,13 @@
    "sources": [
     "https://secure.businesswire.com/news/home/20250625529871/en/Kraken-Secures-MiCA-License-from-Central-Bank-of-Ireland-Cementing-Leadership-in-European-Crypto-Markets",
     "https://thefintechtimes.com/kraken-solidifies-eu-precense-with-mica-licence-from-central-bank-of-ireland"
-   ]
+   ],
+   "major": [
+    "欧盟 MiCA（爱尔兰央行，2025-06）",
+    "爱尔兰电子货币机构 EMI（2023）",
+    "欧盟 MiFID（2025-02）"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -6980,16 +7876,19 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-krak-card-768w.webp",
+    "image": "cf-krak.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
-   "cbMin": 0.0,
-   "cbMax": 2.0,
-   "fxMin": 0.0,
-   "fxMax": 1.0,
+   "cbMin": 0,
+   "cbMax": 2,
+   "fxMin": 0,
+   "fxMax": 1,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -7052,11 +7951,16 @@
      "Krak、Kraken、Kraken Pro 合计 30 天平均余额 £/€50,000 以上。可免费申请金属卡"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "英国或欧洲经济区住址证明与身份材料分别审核。Krak 与 Kraken 卡需区分产品入口。"
+  ],
+  "level": 2
  },
  "kraken": {
   "cat": "U卡",
-  "rank": 27,
+  "rank": 28,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -7128,7 +8032,13 @@
    "sources": [
     "https://secure.businesswire.com/news/home/20250625529871/en/Kraken-Secures-MiCA-License-from-Central-Bank-of-Ireland-Cementing-Leadership-in-European-Crypto-Markets",
     "https://thefintechtimes.com/kraken-solidifies-eu-precense-with-mica-licence-from-central-bank-of-ireland"
-   ]
+   ],
+   "major": [
+    "欧盟 MiCA（爱尔兰央行，2025-06）",
+    "爱尔兰电子货币机构 EMI（2023）",
+    "欧盟 MiFID（2025-02）"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -7171,276 +8081,21 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kraken-card-20260829-768w.webp",
+    "image": "cf-kraken.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
- },
- "lava": {
-  "cat": "U卡",
-  "rank": 28,
-  "checked": "2026-11-15",
-  "latest": "2026-10-19",
-  "kyc": {
-   "idCard": [
-    "不可用（需用护照）",
-    "ref"
-   ],
-   "passport": [
-    "可用",
-    "ref"
-   ],
-   "address": [
-    "不需要",
-    "ref"
-   ],
-   "phone": [
-    "需要海外手机号",
-    "ref"
-   ],
-   "visa": [
-    "不需要",
-    "ref"
-   ]
-  },
-  "fees": {
-   "open": [
-    "免费",
-    "official"
-   ],
-   "annual": [
-    "无",
-    "official"
-   ],
-   "spend": [
-    "0%",
-    "official"
-   ],
-   "fx": [
-    "0%（按 Visa 汇率）",
-    "official"
-   ],
-   "topup": [
-    "0%",
-    "official"
-   ]
-  },
-  "cash": [
-   "美国以外 1%，美国用户 3%，不封顶（以比特币发放）",
-   "ref"
   ],
-  "min": [
-   "无最低消费 · 先往美元余额充值（稳定币 / 银行转账）",
-   "official"
+  "tip": "",
+  "notes": [
+   "与 Krak 同属 Kraken 体系，手机钱包支持取决于当地发行版本。"
   ],
-  "fund": [
-   "USDC、BTC、银行转账"
-  ],
-  "levels": [
-   [
-    "美国以外",
-    "1%",
-    "不封顶",
-    "以比特币发放"
-   ],
-   [
-    "美国用户",
-    "3%",
-    "不封顶",
-    "以比特币发放"
-   ]
-  ],
-  "links": {
-   "source": "https://www.lava.xyz/card"
-  },
-  "review": {
-   "grade": "C",
-   "issuer": "Rain / Third National（Visa 授权发卡平台，波多黎各 454924 卡段）",
-   "checked": "2026-12-03",
-   "reg": [
-    "运营主体 Lava Global Inc.（美国特拉华州金融科技软件公司）"
-   ],
-   "risks": [
-    "官方条款声明 Lava 自身为软件与技术平台，并非持牌银行"
-   ],
-   "sources": [
-    "https://www.lava.xyz/card"
-   ]
-  },
-  "versions": [
-   {
-    "title": "标准",
-    "prefix": [
-     "454924",
-     "ref"
-    ],
-    "country": [
-     "美国（波多黎各）",
-     "ref"
-    ],
-    "network": [
-     "Visa",
-     "ref"
-    ],
-    "scenes": {
-     "ChatGPT": [
-      "能用",
-      "ref"
-     ],
-     "Claude": [
-      "能用",
-      "ref"
-     ],
-     "Netflix": [
-      "能用",
-      "ref"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "ref"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "ref"
-     ],
-     "Apple Pay": [
-      "支持",
-      "ref"
-     ],
-     "Google Pay": [
-      "支持",
-      "ref"
-     ],
-     "美区 Apple ID": [
-      "能用（美国发卡）",
-      "ref"
-     ]
-    },
-    "links": {}
-   }
-  ]
- },
- "pulsar": {
-  "cat": "U卡",
-  "rank": 29,
-  "checked": "2026-11-15",
-  "latest": "2026-10-19",
-  "kyc": {
-   "idCard": [
-    "不可用（需用护照）",
-    "ref"
-   ],
-   "passport": [
-    "可用",
-    "ref"
-   ],
-   "address": [
-    "需要海外地址证明",
-    "ref"
-   ],
-   "phone": [
-    "不需要",
-    "ref"
-   ],
-   "visa": [
-    "不需要",
-    "ref"
-   ]
-  },
-  "fees": {
-   "open": [
-    "Free 档免费 · Pro 档 9.99 美元 / 月",
-    "official"
-   ],
-   "annual": [
-    "Free 档无 · Pro 档 9.99 美元 / 月",
-    "official"
-   ],
-   "spend": [
-    "美元消费 0%",
-    "official"
-   ],
-   "fx": [
-    "非美元约 1%–1.5%",
-    "ref"
-   ],
-   "topup": [
-    "0%（USDC 入账）",
-    "official"
-   ]
-  },
-  "cash": [
-   "最高 2%–4%（消费积分可兑换 USDC）",
-   "ref"
-  ],
-  "fund": [
-   "USDC、稳定币"
-  ],
-  "links": {
-   "source": "https://www.pulsar.money/"
-  },
-  "review": {
-   "grade": "C",
-   "issuer": "通过持牌合作发卡机构（如 Wirex 等合作通道）发行 Visa 卡",
-   "checked": "2026-12-03",
-   "risks": [
-    "官方条款写明 Pulsar 自身不是银行或电子货币机构"
-   ],
-   "sources": [
-    "https://www.pulsar.money/"
-   ]
-  },
-  "versions": [
-   {
-    "title": "标准",
-    "prefix": [
-     "442601",
-     "ref"
-    ],
-    "country": [
-     "英国",
-     "ref"
-    ],
-    "network": [
-     "Visa",
-     "ref"
-    ],
-    "scenes": {
-     "Apple Pay": [
-      "支持",
-      "ref"
-     ],
-     "Google Pay": [
-      "支持",
-      "ref"
-     ],
-     "ChatGPT": [
-      "能用",
-      "ref"
-     ],
-     "Claude": [
-      "能用",
-      "ref"
-     ],
-     "Netflix": [
-      "能用",
-      "ref"
-     ],
-     "Spotify": [
-      "能用（Spotify 账号地区要和卡的发卡地一致）",
-      "ref"
-     ],
-     "Telegram 会员": [
-      "能用",
-      "ref"
-     ]
-    },
-    "links": {}
-   }
-  ]
+  "level": 2
  },
  "solid": {
   "cat": "U卡",
-  "rank": 30,
+  "rank": 29,
   "checked": "2026-11-15",
   "latest": "2026-10-19",
   "kyc": {
@@ -7583,7 +8238,9 @@
    "sources": [
     "https://solid.xyz/",
     "https://www.fuse.io/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -7626,14 +8283,17 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-solid-card-768w.webp",
+    "image": "cf-solid.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 1.0,
-   "cbMax": 5.0,
+   "cbMin": 1,
+   "cbMax": 5,
    "fxMin": 1.5,
    "fxMax": 1.5,
    "annualMin": 0,
@@ -7680,12 +8340,18 @@
      "锁仓 600,000 FUSE 12 个月"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "原站记录有奖励等待期，第三方钱包交易需另核实是否计入合格消费。"
+  ],
+  "level": 3,
+  "offer": "原站列出的分档消费抵扣金最高 60 美元。"
  },
  "biyapay": {
   "cat": "U卡",
   "tested": true,
-  "rank": 31,
+  "rank": 30,
   "checked": "2026-12-17",
   "latest": "2026-12-17",
   "kyc": {
@@ -7766,6 +8432,11 @@
    "sources": [
     "https://www.biyapay.com/en/help/84-transfer-out/359-which-fiat-currency-withdrawals-are-supported",
     "https://www.taiwannews.com.tw/news/6245741"
+   ],
+   "major": [],
+   "register": [
+    "美国 FinCEN MSB（Biya Global LLC，31000218637349）",
+    "新西兰 FSP 登记（FSP1007221）"
    ]
   },
   "versions": [
@@ -7781,15 +8452,18 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-biyapay.webp",
+    "image": "biyapay.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 1.0,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 1,
    "fxMax": 1.5,
    "annualMin": 0,
    "openFee": "$0–$10",
@@ -7817,12 +8491,19 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "notes": [
+   "2026 年 11 月 24 日起暂停新申请。原有账户和新办卡的服务范围不同。"
+  ],
+  "level": 0,
+  "alert": "2026 年 11 月 24 日起暂停新申请。原有账户和新办卡的服务范围不同。",
+  "offer": "历史活动曾提供交易费折扣。新申请已暂停。"
  },
  "starryblu": {
   "cat": "钱包卡",
   "tested": true,
-  "rank": 32,
+  "rank": 31,
   "checked": "2026-12-17",
   "latest": "2026-12-17",
   "kyc": {
@@ -7913,6 +8594,12 @@
    "sources": [
     "https://eservices.mas.gov.sg/fid/institution/detail/242137-WOTRANSFER-PTE-LTD",
     "https://www.starryblu.com/"
+   ],
+   "major": [
+    "新加坡 MAS 主要支付机构 MPI（WoTransfer Pte. Ltd.，PS20200501）"
+   ],
+   "register": [
+    "美国 MSB、加拿大 MSB、澳洲 ABN、新西兰 FSP 等登记"
    ]
   },
   "versions": [
@@ -7981,14 +8668,16 @@
     },
     "links": {
      "source": "https://www.starryblu.com/"
-    }
+    },
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-starryblu.webp",
+    "image": "starryblu.webp"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "A",
-   "cbMin": 0.0,
-   "cbMax": 1.0,
+   "cbMin": 0,
+   "cbMax": 1,
    "fxMin": 0.5,
    "fxMax": 1.2,
    "annualMin": 0,
@@ -8018,12 +8707,19 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "alert": "原站近期反馈指中国护照持有人的新卡审核受限，存量账户另查公告。",
+  "notes": [
+   "原站近期反馈指中国护照持有人的新卡审核受限，存量账户另查公告。"
+  ],
+  "level": 0,
+  "offer": "原站曾记录 10 新加坡元消费券，请先确认新申请资格。"
  },
  "mexc": {
   "cat": "U卡",
   "tested": true,
-  "rank": 33,
+  "rank": 32,
   "checked": "2026-11-14",
   "latest": "2026-11-14",
   "kyc": {
@@ -8114,6 +8810,10 @@
     "https://www.vara.ae/en/regulations/regulatory-notices/vara-investor-and-marketplace-alert-mexc-estonia-oue-and-mexc-global-ltd-commercially-advertising-as-mexc/",
     "https://fintelegram.com/concerns-rise-over-mexcs-unlicensed-operations-in-multiple-countries/",
     "https://www.cryptometer.io/news/hong-kong-regulator-flags-mexc-for-operating-without-a-license/"
+   ],
+   "major": [],
+   "register": [
+    "爱沙尼亚牌照：2023-11 被吊销，诉讼中"
    ]
   },
   "versions": [
@@ -8153,13 +8853,22 @@
       "owner"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mexc-apac-v2.webp",
+    "image": "mexc.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "notes": [
+   "亚太版本于 2026 年 11 月 11 日停止服务，全球版需另外查看。"
+  ],
+  "level": 0,
+  "alert": "亚太版本于 2026 年 11 月 11 日停止服务，全球版需另外查看。"
  },
  "mexc-new": {
   "cat": "U卡",
-  "rank": 34,
+  "rank": 33,
   "checked": "2026-11-15",
   "latest": "2026-11-15",
   "kyc": {
@@ -8303,6 +9012,10 @@
     "https://www.vara.ae/en/regulations/regulatory-notices/vara-investor-and-marketplace-alert-mexc-estonia-oue-and-mexc-global-ltd-commercially-advertising-as-mexc/",
     "https://fintelegram.com/concerns-rise-over-mexcs-unlicensed-operations-in-multiple-countries/",
     "https://www.cryptometer.io/news/hong-kong-regulator-flags-mexc-for-operating-without-a-license/"
+   ],
+   "major": [],
+   "register": [
+    "爱沙尼亚牌照：2023-11 被吊销，诉讼中"
    ]
   },
   "versions": [
@@ -8342,13 +9055,18 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mexc-new-card-768w.webp",
+    "image": "cf-mexc-new.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 3
  },
  "x": {
   "cat": "U卡",
-  "rank": 35,
+  "rank": 34,
   "checked": "2026-08-30",
   "latest": "2026-08-30",
   "fees": {
@@ -8376,13 +9094,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-x-card-768w.webp",
+    "image": "cf-x.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "redotpay": {
   "cat": "U卡",
-  "rank": 36,
+  "rank": 35,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "kyc": {
@@ -8427,19 +9150,29 @@
    "sources": [
     "https://www.redotpay.com/terms/general",
     "https://www.investegate.co.uk/announcement/fnw/financewire-news--fnews/redotpay-strengthens-compliance-infrastructur-/9469802"
+   ],
+   "major": [],
+   "register": [
+    "美国 FinCEN MSB（Red Dot Payment Inc.，31000307035339）",
+    "加拿大 MSB（2026-03）",
+    "阿根廷 CNV 虚拟资产服务商 VASP",
+    "立陶宛 VASP 登记（RedotX, UAB，2024）"
    ]
   },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-redotpay-card-768w.webp",
+    "image": "cf-redotpay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 3.0,
+   "cbMin": 0,
+   "cbMax": 3,
    "fxMin": 2.2,
    "fxMax": 2.2,
    "annualMin": 0,
@@ -8481,11 +9214,13 @@
      "月付 US$12.90 或年付 US$129"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "cash-app": {
   "cat": "U卡",
-  "rank": 37,
+  "rank": 36,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -8498,13 +9233,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-cash.app-card-768w.webp",
+    "image": "cf-cash-app.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "elios": {
   "cat": "U卡",
-  "rank": 38,
+  "rank": 37,
   "checked": "2026-12-16",
   "latest": "2026-12-16",
   "kyc": {
@@ -8564,6 +9304,10 @@
    ],
    "sources": [
     "https://www.eliospay.com/"
+   ],
+   "major": [],
+   "register": [
+    "香港注册运营主体 Elios Lab Limited（声明为技术提供商而非银行）"
    ]
   },
   "versions": [
@@ -8599,13 +9343,21 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/11/cardwiki-elios.png",
+    "image": "cf-elios.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "notes": [
+   "原站对居住地区与发卡范围有专门说明，请核实当地资格。"
+  ],
+  "level": 0
  },
  "mexc-ether-fi": {
   "cat": "U卡",
-  "rank": 39,
+  "rank": 38,
   "checked": "2026-08-14",
   "latest": "2026-08-14",
   "kyc": {
@@ -8667,7 +9419,9 @@
    "sources": [
     "https://www.rain.xyz/blog/from-launch-to-1m-in-1-month----heres-how-ether-fi-did-it",
     "https://www.bleap.finance/blog/etherfi-crypto-card-review-pros-cons-alternatives"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -8698,13 +9452,18 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mexc-etherfi-card-768w.webp",
+    "image": "cf-mexc-ether-fi.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "xplace": {
   "cat": "U卡",
-  "rank": 40,
+  "rank": 39,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -8720,20 +9479,25 @@
   "fund": [
    "Crypto、Bank transfer、FedWire、FTS、PIX、SEPA、ACH"
   ],
-  "links": {},
+  "links": {
+   "website": "https://x.place/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-xplace-card-768w.webp",
+    "image": "cf-xplace.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
    "cbMin": 0.5,
-   "cbMax": 2.0,
-   "fxMin": 0.0,
-   "fxMax": 1.0,
+   "cbMax": 2,
+   "fxMin": 0,
+   "fxMax": 1,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -8790,11 +9554,13 @@
      "年费 US$999"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "kast": {
   "cat": "U卡",
-  "rank": 41,
+  "rank": 40,
   "checked": "2026-11-15",
   "latest": "2026-11-15",
   "kyc": {
@@ -8849,7 +9615,9 @@
    "sources": [
     "https://www.kast.xyz/en/legal/terms-and-conditions-of-service",
     "https://kkinvesting.io/de/posts/kast-card-safe/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -8880,14 +9648,17 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kast-card-768w.webp",
+    "image": "cf-kast.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
    "cbMin": 1.5,
-   "cbMax": 3.0,
+   "cbMax": 3,
    "fxMin": 0.5,
    "fxMax": 1.75,
    "annualMin": 0,
@@ -8946,11 +9717,13 @@
      "年费 US$10,000"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "tria": {
   "cat": "U卡",
-  "rank": 42,
+  "rank": 41,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "kyc": {
@@ -8981,21 +9754,26 @@
    "checked": "2026-12-03",
    "sources": [
     "https://docs.tria.so/card-terms-international"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-tria-card-768w.webp",
+    "image": "cf-tria.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
    "cbMin": 1.5,
-   "cbMax": 6.0,
-   "fxMin": 1.0,
-   "fxMax": 4.0,
+   "cbMax": 6,
+   "fxMin": 1,
+   "fxMax": 4,
    "annualMin": 20,
    "openFee": "$20/yr",
    "aiSubBonus": 0,
@@ -9046,11 +9824,13 @@
      "另购 Max 会员（US$250／年）即可升级，升级只适用于之后的消费"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "crypto-cash": {
   "cat": "U卡",
-  "rank": 43,
+  "rank": 42,
   "checked": "2026-08-12",
   "latest": "2026-08-12",
   "kyc": {
@@ -9088,11 +9868,15 @@
   "fund": [
    "ethereum bitcoin More"
   ],
-  "links": {},
+  "links": {
+   "website": "https://thecryptocash.co/"
+  },
   "review": {
    "grade": "?",
    "issuer": "未公开（官网读不到）",
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -9101,13 +9885,18 @@
      "欧盟",
      "ref"
     ],
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-crypto-cash-card-768w.webp",
+    "image": "cf-crypto-cash.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "crypto": {
   "cat": "U卡",
-  "rank": 44,
+  "rank": 43,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "kyc": {
@@ -9163,20 +9952,31 @@
     "https://crypto.com/eea/company-news/cryptocom-receives-limited-financial-institutions-licence-in-europe",
     "https://fintechnews.sg/107131/blockchain/crypto-com-mica-licence-europe/",
     "https://forklog.com/en/crypto-com-secures-australian-licence-to-issue-crypto-visa-cards/"
-   ]
+   ],
+   "major": [
+    "欧盟 MiCA（马耳他 MFSA，Foris DAX MT，2025-01）",
+    "马耳他电子货币机构 EMI（Foris MT Limited）",
+    "马耳他有限金融机构牌照（2026-02，稳定币相关）",
+    "新加坡 MAS 主要支付机构 MPI",
+    "澳洲 AFSL（本地发卡）"
+   ],
+   "register": []
   },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-crypto.com-card-768w.webp",
+    "image": "cf-crypto.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "A",
-   "cbMin": 0.0,
+   "cbMin": 0,
    "cbMax": 4.5,
-   "fxMin": 0.0,
+   "fxMin": 0,
    "fxMax": 0.5,
    "annualMin": 0,
    "openFee": "$0",
@@ -9248,11 +10048,13 @@
      "质押 US$500,000 CRO 12 个月"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "cypher": {
   "cat": "U卡",
-  "rank": 45,
+  "rank": 44,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -9274,26 +10076,36 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-cypher-card-768w.webp",
+    "image": "cf-cypher.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "jeton": {
   "cat": "U卡",
-  "rank": 46,
+  "rank": 45,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-jeton-landscape-ai.png",
+    "image": "cf-jeton.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "metamask": {
   "cat": "U卡",
-  "rank": 47,
+  "rank": 46,
   "checked": "2026-12-01",
   "latest": "2026-12-01",
   "kyc": {
@@ -9372,7 +10184,12 @@
     "https://support.metamask.io/trade/metamask-card/card-faq/",
     "https://europe.money2020.com/media/press-office/sponsor/monavate",
     "https://www.baanx.com/newsroom/baanx-our-story-and-vision"
-   ]
+   ],
+   "major": [
+    "发卡方 Monavate：英国 FCA 授权电子货币机构，Mastercard / Visa 主会员",
+    "卡片提供方 Crypto Life（Baanx）：英国 FCA 授权"
+   ],
+   "register": []
   },
   "versions": [
    {
@@ -9407,13 +10224,21 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-metamask-card-768w.webp",
+    "image": "cf-metamask.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "notes": [
+   "钱包可用地区与支付卡发行范围分别核实。"
+  ],
+  "level": 0
  },
  "savo": {
   "cat": "U卡",
-  "rank": 48,
+  "rank": 47,
   "checked": "2026-08-13",
   "latest": "2026-10-19",
   "fees": {
@@ -9446,7 +10271,9 @@
    "checked": "2026-12-03",
    "sources": [
     "https://www.savvvo.com/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -9481,13 +10308,18 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-savo-landscape-ai.png",
+    "image": "cf-savo.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "tuyo": {
   "cat": "U卡",
-  "rank": 49,
+  "rank": 48,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -9507,13 +10339,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-tuyo-card-768w.webp",
+    "image": "cf-tuyo.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "avici": {
   "cat": "U卡",
-  "rank": 50,
+  "rank": 49,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -9539,13 +10376,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-avici-card-768w.webp",
+    "image": "cf-avici.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "coinbase": {
   "cat": "U卡",
-  "rank": 51,
+  "rank": 50,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -9567,16 +10409,19 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-coinbase-card-768w.webp",
+    "image": "cf-coinbase.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "A",
    "cbMin": 0.5,
-   "cbMax": 2.0,
-   "fxMin": 0.0,
-   "fxMax": 0.0,
+   "cbMax": 2,
+   "fxMin": 0,
+   "fxMax": 0,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -9607,11 +10452,13 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "coinup": {
   "cat": "U卡",
-  "rank": 52,
+  "rank": 51,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -9624,13 +10471,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-coinup-768w.webp",
+    "image": "cf-coinup.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "solayer": {
   "cat": "U卡",
-  "rank": 53,
+  "rank": 52,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -9652,14 +10504,17 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-solayer-card-768w.webp",
+    "image": "cf-solayer.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 2.0,
+   "cbMin": 0,
+   "cbMax": 2,
    "fxMin": 1.5,
    "fxMax": 1.5,
    "annualMin": 20,
@@ -9692,11 +10547,13 @@
      "US$20"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "tap": {
   "cat": "U卡",
-  "rank": 54,
+  "rank": 53,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "cash": [
@@ -9707,13 +10564,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-tap-card-768w.webp",
+    "image": "cf-tap.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitget-exchange": {
   "cat": "U卡",
-  "rank": 55,
+  "rank": 54,
   "checked": "2026-07-07",
   "latest": "2026-07-07",
   "kyc": {
@@ -9763,18 +10625,25 @@
    ],
    "sources": [
     "https://www.bitget.com/support/articles/12560603803533"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitget-card-768w.webp",
+    "image": "cf-bitget.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "blackcat": {
   "cat": "U卡",
-  "rank": 56,
+  "rank": 55,
   "checked": "2026-07-07",
   "latest": "2026-07-07",
   "kyc": {
@@ -9811,18 +10680,27 @@
    "sources": [
     "https://blackcatcard.com/pricing",
     "https://blackcatcard.com/help/cards/who-can-obtain-a-payment-card"
-   ]
+   ],
+   "major": [
+    "马耳他 MFSA 授权电子货币机构（Papaya Ltd.）"
+   ],
+   "register": []
   },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-blackcat-card-768w.webp",
+    "image": "cf-blackcat.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "elite-nova-card": {
   "cat": "U卡",
-  "rank": 57,
+  "rank": 56,
   "checked": "2026-09-21",
   "latest": "2026-09-21",
   "kyc": {
@@ -9876,7 +10754,9 @@
    ],
    "sources": [
     "https://agreements.musepay.io/terms_of_service_en/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -9907,13 +10787,19 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-nova-elite-physical-card-768w.webp",
+    "image": "cf-elite-nova-card.webp",
+    "format": "实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "alert": "原站目录保留历史条目。MuseWallet 已于 12 月 18 日的更新中移除此版本，请勿按旧价格申请。",
+  "level": 0
  },
  "global-nova-card": {
   "cat": "U卡",
-  "rank": 58,
+  "rank": 57,
   "checked": "2026-10-06",
   "latest": "2026-10-06",
   "kyc": {
@@ -9967,7 +10853,9 @@
    ],
    "sources": [
     "https://agreements.musepay.io/terms_of_service_en/"
-   ]
+   ],
+   "major": [],
+   "register": []
   },
   "versions": [
    {
@@ -10014,13 +10902,19 @@
       "ref"
      ]
     },
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-nova-global-card-768w.webp",
+    "image": "cf-global-nova-card.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "alert": "原站目录保留历史条目。MuseWallet 已于 12 月 18 日的更新中移除此版本，请勿按旧价格申请。",
+  "level": 0
  },
  "airtm": {
   "cat": "U卡",
-  "rank": 59,
+  "rank": 58,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10033,13 +10927,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-airtm-card-768w.webp",
+    "image": "cf-airtm.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "alien": {
   "cat": "U卡",
-  "rank": 60,
+  "rank": 59,
   "checked": "2026-09-21",
   "latest": "2026-09-21",
   "fund": [
@@ -10049,13 +10948,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-alien-card-768w.webp",
+    "image": "cf-alien.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "altitude": {
   "cat": "U卡",
-  "rank": 61,
+  "rank": 60,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10072,13 +10976,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-altitude-card-768w.webp",
+    "image": "cf-altitude.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "amp-black": {
   "cat": "U卡",
-  "rank": 62,
+  "rank": 61,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10095,11 +11004,34 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-amp-card-768w.webp",
+    "image": "cf-amp-black.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "anomapay": {
+  "cat": "U卡",
+  "rank": 62,
+  "checked": "2026-07-03",
+  "latest": "2026-07-03",
+  "links": {},
+  "versions": [
+   {
+    "title": "标准",
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-anomapay-card-768w.webp",
+    "image": "cf-anomapay.webp",
+    "format": "虚拟卡 + 实体卡"
+   }
+  ],
+  "tip": "",
+  "level": 0
+ },
+ "antarctic-wallet": {
   "cat": "U卡",
   "rank": 63,
   "checked": "2026-07-03",
@@ -10108,26 +11040,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-antarctic-wallet-768w.webp",
+    "image": "cf-antarctic-wallet.webp",
+    "format": "虚拟卡"
    }
-  ]
- },
- "antarctic-wallet": {
-  "cat": "U卡",
-  "rank": 64,
-  "checked": "2026-07-03",
-  "latest": "2026-07-03",
-  "links": {},
-  "versions": [
-   {
-    "title": "标准",
-    "links": {}
-   }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "arq": {
   "cat": "U卡",
-  "rank": 65,
+  "rank": 64,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10140,13 +11064,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-arq-card2-768w.webp",
+    "image": "cf-arq.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "avalanche": {
   "cat": "U卡",
-  "rank": 66,
+  "rank": 65,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -10166,13 +11095,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-avalanche-card-768w.webp",
+    "image": "cf-avalanche.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "avvio": {
   "cat": "U卡",
-  "rank": 67,
+  "rank": 66,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10185,13 +11119,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-avvio-card-768w.webp",
+    "image": "cf-avvio.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "axiome-pay": {
   "cat": "U卡",
-  "rank": 68,
+  "rank": 67,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10208,13 +11147,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-axiome-pay-card-768w.webp",
+    "image": "cf-axiome-pay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "backpack": {
   "cat": "U卡",
-  "rank": 69,
+  "rank": 68,
   "fees": {
    "open": [
     "内测中 / 即将推出",
@@ -10238,13 +11182,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-starryblu-platinum.webp",
+    "image": "cf-backpack.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "based": {
   "cat": "U卡",
-  "rank": 70,
+  "rank": 69,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10261,13 +11210,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-based-card-768w.webp",
+    "image": "cf-based.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "beexpay": {
   "cat": "U卡",
-  "rank": 71,
+  "rank": 70,
   "checked": "2026-09-07",
   "latest": "2026-09-07",
   "fees": {
@@ -10289,13 +11243,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-beexpay-card-20260907-768w.webp",
+    "image": "cf-beexpay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "belo": {
   "cat": "U卡",
-  "rank": 72,
+  "rank": 71,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10308,13 +11267,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-belo-card-768w.webp",
+    "image": "cf-belo.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "benpay": {
   "cat": "U卡",
-  "rank": 73,
+  "rank": 72,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10327,13 +11291,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-benpay-card-768w.webp",
+    "image": "cf-benpay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bing": {
   "cat": "U卡",
-  "rank": 74,
+  "rank": 73,
   "checked": "2026-08-12",
   "latest": "2026-08-12",
   "fees": {
@@ -10357,17 +11326,24 @@
   "fund": [
    "ethereum bitcoin"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.bingcard.com/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bing-card-768w.webp",
+    "image": "cf-bing.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bingx": {
   "cat": "U卡",
-  "rank": 75,
+  "rank": 74,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10376,20 +11352,25 @@
     "ref"
    ]
   },
-  "links": {},
+  "links": {
+   "website": "https://bingx.com/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bingx-card2-768w.webp",
+    "image": "cf-bingx.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 2.0,
-   "cbMax": 3.0,
-   "fxMin": 1.0,
-   "fxMax": 2.0,
+   "cbMin": 2,
+   "cbMax": 3,
+   "fxMin": 1,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -10428,11 +11409,13 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "bipa": {
   "cat": "U卡",
-  "rank": 76,
+  "rank": 75,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "cash": [
@@ -10443,13 +11426,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bipa-card-768w.webp",
+    "image": "cf-bipa.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "biptap": {
   "cat": "U卡",
-  "rank": 77,
+  "rank": 76,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "cash": [
@@ -10460,26 +11448,36 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-biptap-card-768w.webp",
+    "image": "cf-biptap.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitstore": {
   "cat": "U卡",
-  "rank": 78,
+  "rank": 77,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bit.store-card-768w.webp",
+    "image": "cf-bitstore.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bit2me": {
   "cat": "U卡",
-  "rank": 79,
+  "rank": 78,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10492,13 +11490,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bit2me-card-768w.webp",
+    "image": "cf-bit2me.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "the-bitcoin-company": {
   "cat": "U卡",
-  "rank": 80,
+  "rank": 79,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10511,13 +11514,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-the-bitcoin-company-card-768w.webp",
+    "image": "cf-the-bitcoin-company.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitpanda": {
   "cat": "U卡",
-  "rank": 81,
+  "rank": 80,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -10537,13 +11545,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitpanda-card-768w.webp",
+    "image": "cf-bitpanda.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitpay": {
   "cat": "U卡",
-  "rank": 82,
+  "rank": 81,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10556,13 +11569,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitpay-card-768w.webp",
+    "image": "cf-bitpay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitrefill": {
   "cat": "U卡",
-  "rank": 83,
+  "rank": 82,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10579,13 +11597,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitrefill-card-768w.webp",
+    "image": "cf-bitrefill.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitsa": {
   "cat": "U卡",
-  "rank": 84,
+  "rank": 83,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10598,13 +11621,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitsa-card-768w.webp",
+    "image": "cf-bitsa.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitstack": {
   "cat": "U卡",
-  "rank": 85,
+  "rank": 84,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10621,13 +11649,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitstack-card-768w.webp",
+    "image": "cf-bitstack.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bitwala": {
   "cat": "U卡",
-  "rank": 86,
+  "rank": 85,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10640,13 +11673,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitwala-card-768w.webp",
+    "image": "cf-bitwala.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bleap": {
   "cat": "U卡",
-  "rank": 87,
+  "rank": 86,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -10666,13 +11704,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bleap-card-768w.webp",
+    "image": "cf-bleap.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "blofin": {
   "cat": "U卡",
-  "rank": 88,
+  "rank": 87,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10685,26 +11728,36 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-blofin-card-768w.webp",
+    "image": "cf-blofin.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bonkx": {
   "cat": "U卡",
-  "rank": 89,
+  "rank": 88,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bonkx-card-768w.webp",
+    "image": "cf-bonkx.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "brave-rewards": {
   "cat": "U卡",
-  "rank": 90,
+  "rank": 89,
   "checked": "2026-08-18",
   "latest": "2026-08-18",
   "fees": {
@@ -10728,13 +11781,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-brave-card-768w.webp",
+    "image": "cf-brave-rewards.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "brighty": {
   "cat": "U卡",
-  "rank": 91,
+  "rank": 90,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10751,26 +11809,36 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-brighty-card-768w.webp",
+    "image": "cf-brighty.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "bringin": {
   "cat": "U卡",
-  "rank": 92,
+  "rank": 91,
   "checked": "2026-07-10",
   "latest": "2026-07-10",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bringin-card-768w.webp",
+    "image": "cf-bringin.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "busha": {
   "cat": "U卡",
-  "rank": 93,
+  "rank": 92,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10783,13 +11851,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-busha-card-768w.webp",
+    "image": "cf-busha.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "cardano": {
   "cat": "U卡",
-  "rank": 94,
+  "rank": 93,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10806,13 +11879,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-cardano-card-768w.webp",
+    "image": "cf-cardano.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "cex-io": {
   "cat": "U卡",
-  "rank": 95,
+  "rank": 94,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10825,26 +11903,36 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-cex.io-card-768w.webp",
+    "image": "cf-cex-io.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "coin98-fusion": {
   "cat": "U卡",
-  "rank": 96,
+  "rank": 95,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-coin98-card-768w.webp",
+    "image": "cf-coin98-fusion.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "coinjar": {
   "cat": "U卡",
-  "rank": 97,
+  "rank": 96,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10853,18 +11941,23 @@
     "ref"
    ]
   },
-  "links": {},
+  "links": {
+   "website": "https://www.coinjar.com/card"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-coinjar-card-768w.webp",
+    "image": "cf-coinjar.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
-   "cbMin": 1.0,
-   "cbMax": 1.0,
+   "cbMin": 1,
+   "cbMax": 1,
    "fxMin": 2.99,
    "fxMax": 3.99,
    "annualMin": 0,
@@ -10897,11 +11990,13 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "coinw": {
   "cat": "U卡",
-  "rank": 98,
+  "rank": 97,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10914,13 +12009,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-coinw-card-768w.webp",
+    "image": "cf-coinw.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "coinzoom": {
   "cat": "U卡",
-  "rank": 99,
+  "rank": 98,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "cash": [
@@ -10931,13 +12031,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-coinzoom-card-768w.webp",
+    "image": "cf-coinzoom.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "crydit": {
   "cat": "U卡",
-  "rank": 100,
+  "rank": 99,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10950,13 +12055,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-crydit-card-768w.webp",
+    "image": "cf-crydit.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "cryptomus": {
   "cat": "U卡",
-  "rank": 101,
+  "rank": 100,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "cash": [
@@ -10967,26 +12077,36 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-cryptomus-card-768w.webp",
+    "image": "cf-cryptomus.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "deblock": {
   "cat": "U卡",
-  "rank": 102,
+  "rank": 101,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-deblock-card-768w.webp",
+    "image": "cf-deblock.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "decaf": {
   "cat": "U卡",
-  "rank": 103,
+  "rank": 102,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -10999,13 +12119,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-decaf-card-768w.webp",
+    "image": "cf-decaf.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "decard": {
   "cat": "U卡",
-  "rank": 104,
+  "rank": 103,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11018,13 +12143,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-decard-card-768w.webp",
+    "image": "cf-decard.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "defi-com": {
   "cat": "U卡",
-  "rank": 105,
+  "rank": 104,
   "checked": "2026-08-18",
   "latest": "2026-08-18",
   "fees": {
@@ -11052,13 +12182,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-defi.com-768w.webp",
+    "image": "cf-defi-com.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "dicard": {
   "cat": "U卡",
-  "rank": 106,
+  "rank": 105,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11075,13 +12210,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-dicard-card-768w.webp",
+    "image": "cf-dicard.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "dpt-oxygen": {
   "cat": "U卡",
-  "rank": 107,
+  "rank": 106,
   "checked": "2026-07-15",
   "latest": "2026-07-15",
   "fees": {
@@ -11099,26 +12239,36 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-dpt-oxygen-card-768w.webp",
+    "image": "cf-dpt-oxygen.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "easy": {
   "cat": "U卡",
-  "rank": 108,
+  "rank": 107,
   "checked": "2026-09-21",
   "latest": "2026-09-21",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-easy-card-768w.webp",
+    "image": "cf-easy.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "eb1": {
   "cat": "U卡",
-  "rank": 109,
+  "rank": 108,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11131,13 +12281,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-eb1-card-768w.webp",
+    "image": "cf-eb1.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "el-dorado": {
   "cat": "U卡",
-  "rank": 110,
+  "rank": 109,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11150,13 +12305,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-eldorado-card-768w.webp",
+    "image": "cf-el-dorado.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "emoney": {
   "cat": "U卡",
-  "rank": 111,
+  "rank": 110,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11173,13 +12333,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-emoney-card-768w.webp",
+    "image": "cf-emoney.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "endl": {
   "cat": "U卡",
-  "rank": 112,
+  "rank": 111,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11192,13 +12357,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-endl-card-768w.webp",
+    "image": "cf-endl.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "eversend": {
   "cat": "U卡",
-  "rank": 113,
+  "rank": 112,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11207,19 +12377,24 @@
     "ref"
    ]
   },
-  "links": {},
+  "links": {
+   "website": "https://send.app/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-eversend-card-768w.webp",
+    "image": "cf-eversend.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 1.0,
-   "fxMin": 0.0,
+   "cbMin": 0,
+   "cbMax": 1,
+   "fxMin": 0,
    "fxMax": 1.25,
    "annualMin": 0,
    "openFee": "$0",
@@ -11251,11 +12426,13 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "exa": {
   "cat": "U卡",
-  "rank": 114,
+  "rank": 113,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -11275,11 +12452,34 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-exa-card-768w.webp",
+    "image": "cf-exa.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "exodus": {
+  "cat": "U卡",
+  "rank": 114,
+  "checked": "2026-07-03",
+  "latest": "2026-07-03",
+  "links": {},
+  "versions": [
+   {
+    "title": "标准",
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-exodus-card-768w.webp",
+    "image": "cf-exodus.webp",
+    "format": "虚拟卡"
+   }
+  ],
+  "tip": "",
+  "level": 0
+ },
+ "extsy": {
   "cat": "U卡",
   "rank": 115,
   "checked": "2026-07-03",
@@ -11288,52 +12488,54 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-extsy-card-768w.webp",
+    "image": "cf-extsy.webp",
+    "format": ""
    }
-  ]
- },
- "extsy": {
-  "cat": "U卡",
-  "rank": 116,
-  "checked": "2026-07-03",
-  "latest": "2026-07-03",
-  "links": {},
-  "versions": [
-   {
-    "title": "标准",
-    "links": {}
-   }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "fasqon": {
   "cat": "U卡",
-  "rank": 117,
+  "rank": 116,
   "checked": "2026-07-10",
   "latest": "2026-07-10",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-fasqon-card-768w.webp",
+    "image": "cf-fasqon.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "fasset": {
   "cat": "U卡",
-  "rank": 118,
+  "rank": 117,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-fasset-card-768w.webp",
+    "image": "cf-fasset.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "fiat24": {
   "cat": "U卡",
-  "rank": 119,
+  "rank": 118,
   "checked": "2026-09-01",
   "latest": "2026-10-19",
   "fees": {
@@ -11354,13 +12556,18 @@
      "瑞士",
      "ref"
     ],
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-fiat24-card-768w.webp",
+    "image": "cf-fiat24.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "firma": {
   "cat": "U卡",
-  "rank": 120,
+  "rank": 119,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11373,13 +12580,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-firma-card-768w.webp",
+    "image": "cf-firma.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "fiwind": {
   "cat": "U卡",
-  "rank": 121,
+  "rank": 120,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11392,13 +12604,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-fiwind-card-768w.webp",
+    "image": "cf-fiwind.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "fizen": {
   "cat": "U卡",
-  "rank": 122,
+  "rank": 121,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11411,13 +12628,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-fizen-card-768w.webp",
+    "image": "cf-fizen.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "fold": {
   "cat": "U卡",
-  "rank": 123,
+  "rank": 122,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11430,13 +12652,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-fold-card-768w.webp",
+    "image": "cf-fold.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "fuse": {
   "cat": "U卡",
-  "rank": 124,
+  "rank": 123,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11449,13 +12676,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-fuse-card-768w.webp",
+    "image": "cf-fuse.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "geme": {
   "cat": "U卡",
-  "rank": 125,
+  "rank": 124,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11472,13 +12704,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-geme-card-768w.webp",
+    "image": "cf-geme.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "girin": {
   "cat": "U卡",
-  "rank": 126,
+  "rank": 125,
   "checked": "2026-09-21",
   "latest": "2026-09-21",
   "fund": [
@@ -11488,13 +12725,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-girin-card-768w.webp",
+    "image": "cf-girin.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "gluon": {
   "cat": "U卡",
-  "rank": 127,
+  "rank": 126,
   "checked": "2026-09-21",
   "latest": "2026-09-21",
   "fund": [
@@ -11504,13 +12746,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-gluon-card-768w.webp",
+    "image": "cf-gluon.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "gnosis-pay": {
   "cat": "U卡",
-  "rank": 128,
+  "rank": 127,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -11530,13 +12777,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-gnosis-pay-card-768w.webp",
+    "image": "cf-gnosis-pay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "gomining": {
   "cat": "U卡",
-  "rank": 129,
+  "rank": 128,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "cash": [
@@ -11547,13 +12799,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-gomining-card-768w.webp",
+    "image": "cf-gomining.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "grey": {
   "cat": "U卡",
-  "rank": 130,
+  "rank": 129,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11566,13 +12823,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-grey-card-768w.webp",
+    "image": "cf-grey.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "hana": {
   "cat": "U卡",
-  "rank": 131,
+  "rank": 130,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11585,13 +12847,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-hana-card-768w.webp",
+    "image": "cf-hana.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "haven": {
   "cat": "U卡",
-  "rank": 132,
+  "rank": 131,
   "checked": "2026-08-12",
   "latest": "2026-08-12",
   "fees": {
@@ -11607,30 +12874,42 @@
   "fund": [
    "ethereum base arbitrum"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.haven.hn/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-haven-concept-ai.png",
+    "image": "cf-haven.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "hevn": {
   "cat": "U卡",
-  "rank": 133,
+  "rank": 132,
   "checked": "2026-07-10",
   "latest": "2026-07-10",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-hevn-card-768w.webp",
+    "image": "cf-hevn.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "holyheld": {
   "cat": "U卡",
-  "rank": 134,
+  "rank": 133,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -11650,13 +12929,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-holyheld-card-768w.webp",
+    "image": "cf-holyheld.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "hurupay": {
   "cat": "U卡",
-  "rank": 135,
+  "rank": 134,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11669,11 +12953,40 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-hurupay-card-768w.webp",
+    "image": "cf-hurupay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "hypurrfi": {
+  "cat": "U卡",
+  "rank": 135,
+  "checked": "2026-07-03",
+  "latest": "2026-07-03",
+  "fees": {
+   "fx": [
+    "UP TO 1.5%",
+    "ref"
+   ]
+  },
+  "links": {},
+  "versions": [
+   {
+    "title": "标准",
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-hypurrfi-card-768w.webp",
+    "image": "cf-hypurrfi.webp",
+    "format": "虚拟卡"
+   }
+  ],
+  "tip": "",
+  "level": 0
+ },
+ "imtoken": {
   "cat": "U卡",
   "rank": 136,
   "checked": "2026-07-03",
@@ -11688,32 +13001,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-imtoken-card-768w.webp",
+    "image": "cf-imtoken.webp",
+    "format": "虚拟卡"
    }
-  ]
- },
- "imtoken": {
-  "cat": "U卡",
-  "rank": 137,
-  "checked": "2026-07-03",
-  "latest": "2026-07-03",
-  "fees": {
-   "fx": [
-    "UP TO 1.5%",
-    "ref"
-   ]
-  },
-  "links": {},
-  "versions": [
-   {
-    "title": "标准",
-    "links": {}
-   }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "interlace-infinity": {
   "cat": "U卡",
-  "rank": 138,
+  "rank": 137,
   "checked": "2026-09-08",
   "latest": "2026-09-08",
   "fees": {
@@ -11733,13 +13032,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-interlace-768w.webp",
+    "image": "cf-interlace-infinity.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "jam": {
   "cat": "U卡",
-  "rank": 139,
+  "rank": 138,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -11759,13 +13063,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-jam-card-768w.webp",
+    "image": "cf-jam.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "kardpay": {
   "cat": "U卡",
-  "rank": 140,
+  "rank": 139,
   "checked": "2026-08-12",
   "latest": "2026-08-12",
   "fees": {
@@ -11793,13 +13102,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kardpay-card-768w.webp",
+    "image": "cf-kardpay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "karma": {
   "cat": "U卡",
-  "rank": 141,
+  "rank": 140,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11812,13 +13126,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-karma-card-768w.webp",
+    "image": "cf-karma.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "karta": {
   "cat": "U卡",
-  "rank": 142,
+  "rank": 141,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -11834,20 +13153,25 @@
   "fund": [
    "Crypto、SWIFT、SEPA、ACH、Bank transfer"
   ],
-  "links": {},
+  "links": {
+   "website": "https://karta.io/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-karta-card-768w.webp",
+    "image": "cf-karta.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
+   "cbMin": 0,
+   "cbMax": 0,
    "fxMin": 1.5,
-   "fxMax": 2.0,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$5",
    "aiSubBonus": 0,
@@ -11878,37 +13202,49 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "kazepay": {
   "cat": "U卡",
-  "rank": 143,
+  "rank": 142,
   "checked": "2026-09-01",
   "latest": "2026-09-01",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kazepay-card-768w.webp",
+    "image": "cf-kazepay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "keyflo": {
   "cat": "U卡",
-  "rank": 144,
+  "rank": 143,
   "checked": "2026-07-10",
   "latest": "2026-07-10",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-keyflo-card-768w.webp",
+    "image": "cf-keyflo.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "keytom": {
   "cat": "U卡",
-  "rank": 145,
+  "rank": 144,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -11921,13 +13257,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-keytom-card-768w.webp",
+    "image": "cf-keytom.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "kite": {
   "cat": "U卡",
-  "rank": 146,
+  "rank": 145,
   "checked": "2026-08-18",
   "latest": "2026-08-18",
   "fees": {
@@ -11955,13 +13296,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kite-card-768w.webp",
+    "image": "cf-kite.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "kolan": {
   "cat": "U卡",
-  "rank": 147,
+  "rank": 146,
   "checked": "2026-08-18",
   "latest": "2026-08-18",
   "fees": {
@@ -11989,13 +13335,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kolan-card-768w.webp",
+    "image": "cf-kolan.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "kolo": {
   "cat": "U卡",
-  "rank": 148,
+  "rank": 147,
   "checked": "2026-07-25",
   "latest": "2026-07-25",
   "fees": {
@@ -12011,19 +13362,24 @@
   "fund": [
    "Crypto、SEPA、Bank transfer"
   ],
-  "links": {},
+  "links": {
+   "website": "https://kolo.in/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kolo-card-768w.webp",
+    "image": "cf-kolo.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 1.0,
-   "cbMax": 1.0,
-   "fxMin": 2.0,
+   "cbMin": 1,
+   "cbMax": 1,
+   "fxMin": 2,
    "fxMax": 2.35,
    "annualMin": 0,
    "openFee": "$0",
@@ -12064,24 +13420,31 @@
      "EUR 卡不支援 ATM 提款"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "kontigo": {
   "cat": "U卡",
-  "rank": 149,
+  "rank": 148,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "links": {},
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kontigo-card-768w.webp",
+    "image": "cf-kontigo.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "kosh": {
   "cat": "U卡",
-  "rank": 150,
+  "rank": 149,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -12094,13 +13457,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kosh-card-768w.webp",
+    "image": "cf-kosh.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "kripi": {
   "cat": "U卡",
-  "rank": 151,
+  "rank": 150,
   "checked": "2026-08-18",
   "latest": "2026-08-18",
   "fees": {
@@ -12128,13 +13496,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kripicard-768w.webp",
+    "image": "cf-kripi.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "kucard": {
   "cat": "U卡",
-  "rank": 152,
+  "rank": 151,
   "checked": "2026-07-03",
   "latest": "2026-07-03",
   "fees": {
@@ -12151,13 +13524,18 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-kucoin-card-768w.webp",
+    "image": "cf-kucard.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "laso": {
   "cat": "U卡",
-  "rank": 153,
+  "rank": 152,
   "checked": "2026-08-12",
   "latest": "2026-08-12",
   "fees": {
@@ -12181,7 +13559,9 @@
   "fund": [
    "ethereum solana arbitrum base More"
   ],
-  "links": {},
+  "links": {
+   "website": "https://laso.finance/"
+  },
   "versions": [
    {
     "title": "标准",
@@ -12189,9 +13569,177 @@
      "美国",
      "ref"
     ],
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-laso-card-768w.webp",
+    "image": "cf-laso.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
+ },
+ "lava": {
+  "cat": "U卡",
+  "rank": 153,
+  "checked": "2026-12-18",
+  "latest": "2026-12-18",
+  "kyc": {
+   "idCard": [
+    "不可用",
+    "owner"
+   ],
+   "passport": [
+    "不可用（官方不支持中国大陆居民）",
+    "owner"
+   ],
+   "address": [
+    "仅限支持地区居民（且须提供当地身份/税号）",
+    "owner"
+   ],
+   "phone": [
+    "需要海外手机号",
+    "owner"
+   ],
+   "visa": [
+    "不需要",
+    "ref"
+   ]
+  },
+  "fees": {
+   "open": [
+    "免费",
+    "official"
+   ],
+   "annual": [
+    "无",
+    "official"
+   ],
+   "spend": [
+    "0%",
+    "official"
+   ],
+   "fx": [
+    "0%（按 Visa 汇率）",
+    "official"
+   ],
+   "topup": [
+    "0%",
+    "official"
+   ]
+  },
+  "cash": [
+   "美国以外 1%，美国用户 3%，不封顶（以比特币发放）",
+   "ref"
+  ],
+  "min": [
+   "无最低消费 · 先往美元余额充值（稳定币 / 银行转账）",
+   "official"
+  ],
+  "fund": [
+   "USDC、BTC、银行转账"
+  ],
+  "levels": [
+   [
+    "美国以外",
+    "1%",
+    "不封顶",
+    "以比特币发放"
+   ],
+   [
+    "美国用户",
+    "3%",
+    "不封顶",
+    "以比特币发放"
+   ]
+  ],
+  "updates": [
+   [
+    "2026-12-18",
+    "审核条件 / 卡段或地区"
+   ]
+  ],
+  "links": {
+   "source": "https://www.lava.xyz/card"
+  },
+  "review": {
+   "grade": "C",
+   "issuer": "Rain / Third National（Visa 授权发卡平台，波多黎各 454924 卡段）",
+   "checked": "2026-12-03",
+   "reg": [
+    "运营主体 Lava Global Inc.（美国特拉华州金融科技软件公司）"
+   ],
+   "risks": [
+    "官方条款声明 Lava 自身为软件与技术平台，并非持牌银行"
+   ],
+   "sources": [
+    "https://www.lava.xyz/card"
+   ],
+   "major": [],
+   "register": [
+    "运营主体 Lava Global Inc.（美国特拉华州金融科技软件公司）"
+   ]
+  },
+  "versions": [
+   {
+    "title": "标准",
+    "prefix": [
+     "454924",
+     "ref"
+    ],
+    "country": [
+     "美国（波多黎各）",
+     "ref"
+    ],
+    "network": [
+     "Visa",
+     "ref"
+    ],
+    "scenes": {
+     "ChatGPT": [
+      "能用",
+      "ref"
+     ],
+     "Claude": [
+      "能用",
+      "ref"
+     ],
+     "Netflix": [
+      "能用",
+      "ref"
+     ],
+     "Spotify": [
+      "能用（Spotify 账号地区要和卡的发卡地一致）",
+      "ref"
+     ],
+     "Telegram 会员": [
+      "能用",
+      "ref"
+     ],
+     "Apple Pay": [
+      "支持",
+      "ref"
+     ],
+     "Google Pay": [
+      "支持",
+      "ref"
+     ],
+     "美区 Apple ID": [
+      "能用（美国发卡）",
+      "ref"
+     ]
+    },
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-lava-card-768w.webp",
+    "image": "cf-lava.webp",
+    "format": "虚拟卡"
+   }
+  ],
+  "tip": "",
+  "alert": "原站记录中国大陆居民受限。",
+  "notes": [
+   "原站将中国大陆居民列为受限，请以发行方最新条款为准。"
+  ],
+  "level": 0
  },
  "ledger": {
   "cat": "U卡",
@@ -12212,9 +13760,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ledger-cl-card-768w.webp",
+    "image": "cf-ledger.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "lemon": {
   "cat": "U卡",
@@ -12229,9 +13782,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-lemon-card-768w.webp",
+    "image": "cf-lemon.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "lumo": {
   "cat": "U卡",
@@ -12263,9 +13821,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-lumo-card-768w.webp",
+    "image": "cf-lumo.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "lydian": {
   "cat": "U卡",
@@ -12276,9 +13839,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-lydian-card-768w.webp",
+    "image": "cf-lydian.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "machines": {
   "cat": "U卡",
@@ -12289,9 +13857,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-machines-card-768w.webp",
+    "image": "cf-machines.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "maxswap": {
   "cat": "U卡",
@@ -12319,13 +13892,20 @@
   "fund": [
    "ethereum tron"
   ],
-  "links": {},
+  "links": {
+   "website": "https://maxswap.cc/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-maxswap-card-768w.webp",
+    "image": "cf-maxswap.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "meow": {
   "cat": "U卡",
@@ -12346,9 +13926,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-meow-card-768w.webp",
+    "image": "cf-meow.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "mercuryo-spend": {
   "cat": "U卡",
@@ -12365,9 +13950,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mercuryo-card2-768w.webp",
+    "image": "cf-mercuryo-spend.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "meru": {
   "cat": "U卡",
@@ -12384,9 +13974,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-meru-card-768w.webp",
+    "image": "cf-meru.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "mine": {
   "cat": "U卡",
@@ -12397,9 +13992,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mine-card-768w.webp",
+    "image": "cf-mine.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "minipay": {
   "cat": "U卡",
@@ -12410,9 +14010,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-minipay-crad-768w.webp",
+    "image": "cf-minipay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "mobilum": {
   "cat": "U卡",
@@ -12429,9 +14034,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mobilum-card-768w.webp",
+    "image": "cf-mobilum.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "moneygram": {
   "cat": "U卡",
@@ -12455,9 +14065,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-moneygram-card-768w.webp",
+    "image": "cf-moneygram.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "moonwell": {
   "cat": "U卡",
@@ -12474,9 +14089,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-moonwell-card-768w.webp",
+    "image": "cf-moonwell.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "morse": {
   "cat": "U卡",
@@ -12493,9 +14113,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-morse-card-768w.webp",
+    "image": "cf-morse.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "moto": {
   "cat": "U卡",
@@ -12516,9 +14141,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-moto-card-768w.webp",
+    "image": "cf-moto.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "mpay": {
   "cat": "U卡",
@@ -12542,13 +14172,20 @@
   "fund": [
    "ethereum bsc solana ton"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.mpay.cards/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mpay-card-202608-768w.webp",
+    "image": "cf-mpay.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "mpcvault": {
   "cat": "U卡",
@@ -12565,9 +14202,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mpcvault-card-768w.webp",
+    "image": "cf-mpcvault.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "mxi": {
   "cat": "U卡",
@@ -12578,9 +14220,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-mxi-card-768w.webp",
+    "image": "cf-mxi.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "naka": {
   "cat": "U卡",
@@ -12597,9 +14244,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-naka-card-768w.webp",
+    "image": "cf-naka.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "neobankless": {
   "cat": "U卡",
@@ -12616,9 +14268,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-neobankless-card2-768w.webp",
+    "image": "cf-neobankless.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "nebeus": {
   "cat": "U卡",
@@ -12635,9 +14292,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-nebeus-card-768w.webp",
+    "image": "cf-nebeus.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "nexo": {
   "cat": "U卡",
@@ -12654,20 +14316,25 @@
    "最高 50 美元",
    "ref"
   ],
-  "links": {},
+  "links": {
+   "website": "https://nexo.com/nexo-card"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-nexo-card-768w.webp",
+    "image": "cf-nexo.webp",
+    "format": "虚拟卡 + 实体卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
    "cbMin": 0.5,
-   "cbMax": 2.0,
+   "cbMax": 2,
    "fxMin": 0.2,
-   "fxMax": 2.0,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -12717,7 +14384,9 @@
      "资产 US$5,000 以上，且 NEXO 占其余资产 10% 以上"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "noones": {
   "cat": "U卡",
@@ -12734,9 +14403,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-noones-card-768w.webp",
+    "image": "cf-noones.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "nsave": {
   "cat": "U卡",
@@ -12753,9 +14427,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-nsave-card-768w.webp",
+    "image": "cf-nsave.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "odix": {
   "cat": "U卡",
@@ -12766,9 +14445,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-odix-card-768w.webp",
+    "image": "cf-odix.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "offgrid": {
   "cat": "U卡",
@@ -12796,13 +14480,20 @@
   "fund": [
    "ethereum bitcoin"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.offgrid.cash/en"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-offgrid-premium.webp",
+    "image": "cf-offgrid.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "offramp": {
   "cat": "U卡",
@@ -12819,9 +14510,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-offramp-card-768w.webp",
+    "image": "cf-offramp.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "og": {
   "cat": "U卡",
@@ -12832,9 +14528,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-og-card-768w.webp",
+    "image": "cf-og.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "onboard": {
   "cat": "U卡",
@@ -12851,9 +14552,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-onboard-card-768w.webp",
+    "image": "cf-onboard.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "oobit": {
   "cat": "U卡",
@@ -12873,19 +14579,24 @@
   "fund": [
    "Crypto"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.oobit.com/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-oobit-card-768w.webp",
+    "image": "cf-oobit.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "C",
-   "cbMin": 5.0,
-   "cbMax": 10.0,
-   "fxMin": 1.0,
+   "cbMin": 5,
+   "cbMax": 10,
+   "fxMin": 1,
    "fxMax": 1.5,
    "annualMin": 0,
    "openFee": "$0",
@@ -12926,7 +14637,9 @@
      "2.5%（最低 US$0.25），限感应式 ATM"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "oppiwallet": {
   "cat": "U卡",
@@ -12958,9 +14671,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-oppiwallet-768w.webp",
+    "image": "cf-oppiwallet.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "orbitx": {
   "cat": "U卡",
@@ -12977,9 +14695,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-orbitx-card-768w.webp",
+    "image": "cf-orbitx.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "osmosis-pay": {
   "cat": "U卡",
@@ -12996,9 +14719,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-osmosis-pay-card-768w.webp",
+    "image": "cf-osmosis-pay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "paybis": {
   "cat": "U卡",
@@ -13009,9 +14737,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-paybis-card-768w.webp",
+    "image": "cf-paybis.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "payy": {
   "cat": "U卡",
@@ -13028,9 +14761,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-payy-card-768w.webp",
+    "image": "cf-payy.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "peanut": {
   "cat": "U卡",
@@ -13062,9 +14800,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-peanut-card-768w.webp",
+    "image": "cf-peanut.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "pengu": {
   "cat": "U卡",
@@ -13085,9 +14828,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-pengu-card-768w.webp",
+    "image": "cf-pengu.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "pera": {
   "cat": "U卡",
@@ -13098,9 +14846,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-pera-card-768w.webp",
+    "image": "cf-pera.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "pexx": {
   "cat": "U卡",
@@ -13117,20 +14870,25 @@
    "最高 1%",
    "ref"
   ],
-  "links": {},
+  "links": {
+   "website": "https://pexx.com/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-pexx-card-768w.webp",
+    "image": "cf-pexx.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 1.0,
-   "cbMax": 1.0,
+   "cbMin": 1,
+   "cbMax": 1,
    "fxMin": 1.5,
-   "fxMax": 2.0,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -13161,7 +14919,9 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "phantom-cash": {
   "cat": "U卡",
@@ -13174,20 +14934,25 @@
     "ref"
    ]
   },
-  "links": {},
+  "links": {
+   "website": "https://phantom.com/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-phantom-cash-card-768w.webp",
+    "image": "cf-phantom-cash.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "self",
    "grade": "B",
-   "cbMin": 0.0,
-   "cbMax": 0.0,
-   "fxMin": 0.0,
-   "fxMax": 1.0,
+   "cbMin": 0,
+   "cbMax": 0,
+   "fxMin": 0,
+   "fxMax": 1,
    "annualMin": 0,
    "openFee": "$0",
    "aiSubBonus": 0,
@@ -13218,7 +14983,9 @@
      "待官方公布"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "picnic": {
   "cat": "U卡",
@@ -13233,9 +15000,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-picnic-card-768w.webp",
+    "image": "cf-picnic.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "pintopay": {
   "cat": "U卡",
@@ -13259,13 +15031,20 @@
   "fund": [
    "ethereum bitcoin"
   ],
-  "links": {},
+  "links": {
+   "website": "https://pintopay.me/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-pintopay-card-768w.webp",
+    "image": "cf-pintopay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "pionex": {
   "cat": "U卡",
@@ -13282,19 +15061,24 @@
    "1%",
    "ref"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.pionex.com/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-pionex-card-768w.webp",
+    "image": "cf-pionex.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "B",
    "cbMin": 0.1,
-   "cbMax": 1.0,
-   "fxMin": 1.0,
+   "cbMax": 1,
+   "fxMin": 1,
    "fxMax": 1.5,
    "annualMin": 0,
    "openFee": "$0",
@@ -13340,7 +15124,9 @@
      "—"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "plutus": {
   "cat": "U卡",
@@ -13361,9 +15147,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-plutus-card-768w.webp",
+    "image": "cf-plutus.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "privacy-gateway": {
   "cat": "U卡",
@@ -13395,9 +15186,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-privacy-gateway-card-768w.webp",
+    "image": "cf-privacy-gateway.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "pyra": {
   "cat": "U卡",
@@ -13414,9 +15210,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-pyra-card-768w.webp",
+    "image": "cf-pyra.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "qbit": {
   "cat": "U卡",
@@ -13431,9 +15232,14 @@
      "美国",
      "ref"
     ],
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-qbit-card-768w.webp",
+    "image": "cf-qbit.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "rapidz": {
   "cat": "U卡",
@@ -13450,9 +15256,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-rapidz-card-768w.webp",
+    "image": "cf-rapidz.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "raycash": {
   "cat": "U卡",
@@ -13469,9 +15280,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-reycash-card-768w.webp",
+    "image": "cf-raycash.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "ready": {
   "cat": "U卡",
@@ -13495,9 +15311,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ready-card-768w.webp",
+    "image": "cf-ready.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "reah": {
   "cat": "U卡",
@@ -13508,9 +15329,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-reah-card-768w.webp",
+    "image": "cf-reah.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "rebind": {
   "cat": "U卡",
@@ -13531,9 +15357,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-rebind-card-768w.webp",
+    "image": "cf-rebind.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "revolut": {
   "cat": "U卡",
@@ -13557,9 +15388,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-revolut-crypto-card-768w.webp",
+    "image": "cf-revolut-crypto.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "revuto": {
   "cat": "U卡",
@@ -13570,9 +15406,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-revuto-card-768w.webp",
+    "image": "cf-revuto.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "ripio": {
   "cat": "U卡",
@@ -13593,9 +15434,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ripio-card-768w.webp",
+    "image": "cf-ripio.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "rizon": {
   "cat": "U卡",
@@ -13616,9 +15462,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-rizon-card-768w.webp",
+    "image": "cf-rizon.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "robinhood": {
   "cat": "U卡",
@@ -13639,9 +15490,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-robinhood-card-768w.webp",
+    "image": "cf-robinhood.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "ruvo": {
   "cat": "U卡",
@@ -13658,9 +15514,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ruvo-card-768w.webp",
+    "image": "cf-ruvo.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "safepal": {
   "cat": "U卡",
@@ -13690,9 +15551,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-safepal-card-768w.webp",
+    "image": "cf-safepal.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "sana": {
   "cat": "U卡",
@@ -13709,9 +15575,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-sana-card-768w.webp",
+    "image": "cf-sana.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "satpay": {
   "cat": "U卡",
@@ -13722,9 +15593,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-satpay-card2-768w.webp",
+    "image": "cf-satpay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "secondfi": {
   "cat": "U卡",
@@ -13735,9 +15611,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-secondfi-card-768w.webp",
+    "image": "cf-secondfi.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "shakepay": {
   "cat": "U卡",
@@ -13758,9 +15639,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-shakepay-card-768w.webp",
+    "image": "cf-shakepay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "simple": {
   "cat": "U卡",
@@ -13777,9 +15663,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-simple-card-768w.webp",
+    "image": "cf-simple.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "slash": {
   "cat": "U卡",
@@ -13800,9 +15691,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-slash-card-768w.webp",
+    "image": "cf-slash.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "slush": {
   "cat": "U卡",
@@ -13813,9 +15709,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-slush-card-768w.webp",
+    "image": "cf-slush.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "solcard": {
   "cat": "U卡",
@@ -13843,13 +15744,20 @@
   "fund": [
    "solana ethereum polygon hyperevm More"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.solcard.cc/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-solcard-card-768w.webp",
+    "image": "cf-solcard.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "solflare": {
   "cat": "U卡",
@@ -13873,9 +15781,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-solflare-card-768w.webp",
+    "image": "cf-solflare.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "spenda": {
   "cat": "U卡",
@@ -13892,9 +15805,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-spenda-card-768w.webp",
+    "image": "cf-spenda.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "spritz": {
   "cat": "U卡",
@@ -13911,9 +15829,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-spritz-card-768w.webp",
+    "image": "cf-spritz.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "stables": {
   "cat": "U卡",
@@ -13930,9 +15853,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-stables-card-768w.webp",
+    "image": "cf-stables.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "stack": {
   "cat": "U卡",
@@ -13964,9 +15892,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-stack-card-768w.webp",
+    "image": "cf-stack.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "startale": {
   "cat": "U卡",
@@ -13990,9 +15923,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-startale-card-768w.webp",
+    "image": "cf-startale.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "stealf": {
   "cat": "U卡",
@@ -14003,9 +15941,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-stealf-card-768w.webp",
+    "image": "cf-stealf.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "swissborg": {
   "cat": "U卡",
@@ -14022,9 +15965,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-swissborg-card-768w.webp",
+    "image": "cf-swissborg.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "swissquote": {
   "cat": "U卡",
@@ -14045,9 +15993,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-swissquote-card-768w.webp",
+    "image": "cf-swissquote.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "takenos": {
   "cat": "U卡",
@@ -14058,9 +16011,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-takenos-card-768w.webp",
+    "image": "cf-takenos.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "tangem": {
   "cat": "U卡",
@@ -14084,9 +16042,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-tangem-card-768w.webp",
+    "image": "cf-tangem.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "tevau": {
   "cat": "U卡",
@@ -14118,9 +16081,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-tevau-card-768w.webp",
+    "image": "cf-tevau.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "thorwallet": {
   "cat": "U卡",
@@ -14137,9 +16105,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-thorwallet-card-768w.webp",
+    "image": "cf-thorwallet.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "tp": {
   "cat": "U卡",
@@ -14156,9 +16129,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-tp-card-768w.webp",
+    "image": "cf-tp.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "tonhub": {
   "cat": "U卡",
@@ -14175,9 +16153,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-tonhub-card-768w.webp",
+    "image": "cf-tonhub.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "topnod": {
   "cat": "U卡",
@@ -14194,9 +16177,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-topnod-card-768w.webp",
+    "image": "cf-topnod.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "trade-republic": {
   "cat": "U卡",
@@ -14217,9 +16205,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-trade-republic-card-768w.webp",
+    "image": "cf-trade-republic.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "trocador": {
   "cat": "U卡",
@@ -14251,9 +16244,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-trocador-card-768w.webp",
+    "image": "cf-trocador.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "trustee": {
   "cat": "U卡",
@@ -14270,9 +16268,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-trustee-card-768w.webp",
+    "image": "cf-trustee.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "txbfi": {
   "cat": "U卡",
@@ -14293,9 +16296,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-txbfi-card-768w.webp",
+    "image": "cf-txbfi.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "uglycash": {
   "cat": "U卡",
@@ -14316,9 +16324,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-uglycash-card-768w.webp",
+    "image": "cf-uglycash.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "ultimopay": {
   "cat": "U卡",
@@ -14335,9 +16348,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ultimopay-card-768w.webp",
+    "image": "cf-ultimopay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "upay": {
   "cat": "U卡",
@@ -14354,20 +16372,25 @@
    "最高 3%",
    "ref"
   ],
-  "links": {},
+  "links": {
+   "website": "https://upay.com/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-upay-card-768w.webp",
+    "image": "cf-upay.webp",
+    "format": "虚拟卡"
    }
   ],
   "world": {
    "custody": "custodial",
    "grade": "C",
-   "cbMin": 0.0,
-   "cbMax": 1.0,
-   "fxMin": 1.0,
-   "fxMax": 2.0,
+   "cbMin": 0,
+   "cbMax": 1,
+   "fxMin": 1,
+   "fxMax": 2,
    "annualMin": 0,
    "openFee": "$0–$10",
    "aiSubBonus": 0,
@@ -14398,7 +16421,9 @@
      "US$0"
     ]
    ]
-  }
+  },
+  "tip": "",
+  "level": 0
  },
  "ur": {
   "cat": "U卡",
@@ -14415,9 +16440,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ur-card-768w.webp",
+    "image": "cf-ur.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "utorg-crypto": {
   "cat": "U卡",
@@ -14434,9 +16464,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-utorg-card-768w.webp",
+    "image": "cf-utorg-crypto.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "uuwallet": {
   "cat": "U卡",
@@ -14466,9 +16501,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-uuwallet-concept-ai.png",
+    "image": "cf-uuwallet.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "veera": {
   "cat": "U卡",
@@ -14479,9 +16519,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-veera-card-768w.webp",
+    "image": "cf-veera.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "veil": {
   "cat": "U卡",
@@ -14496,9 +16541,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-veil-card-768w.webp",
+    "image": "cf-veil.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "volet": {
   "cat": "U卡",
@@ -14509,9 +16559,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-volet-card-768w.webp",
+    "image": "cf-volet.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "vpay": {
   "cat": "U卡",
@@ -14532,9 +16587,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-vpay-card-768w.webp",
+    "image": "cf-vpay.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "wallbit": {
   "cat": "U卡",
@@ -14555,9 +16615,14 @@
      "欧洲",
      "ref"
     ],
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wallbit-card-768w.webp",
+    "image": "cf-wallbit.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "wavecard": {
   "cat": "U卡",
@@ -14578,9 +16643,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wavecard-card-768w.webp",
+    "image": "cf-wavecard.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "wayex": {
   "cat": "U卡",
@@ -14597,9 +16667,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wayex-card-768w.webp",
+    "image": "cf-wayex.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "western-union-stablecard": {
   "cat": "U卡",
@@ -14631,9 +16706,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wu-768w.webp",
+    "image": "cf-western-union-stablecard.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "whitebit": {
   "cat": "U卡",
@@ -14654,9 +16734,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-whitebit-card-768w.webp",
+    "image": "cf-whitebit.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "whop": {
   "cat": "U卡",
@@ -14677,9 +16762,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-whop-768w.webp",
+    "image": "cf-whop.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "winity": {
   "cat": "U卡",
@@ -14711,9 +16801,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-winity-card-768w.webp",
+    "image": "cf-winity.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "wise": {
   "cat": "U卡",
@@ -14730,9 +16825,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-wise-platinum-card-768w.webp",
+    "image": "cf-wise.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "xhype": {
   "cat": "U卡",
@@ -14760,13 +16860,20 @@
   "fund": [
    "bsc tron More"
   ],
-  "links": {},
+  "links": {
+   "website": "https://www.xkard.io/"
+  },
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-xhype-card-768w.webp",
+    "image": "cf-xhype.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "xportal": {
   "cat": "U卡",
@@ -14781,9 +16888,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-xportal-card-768w.webp",
+    "image": "cf-xportal.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "xspa": {
   "cat": "U卡",
@@ -14801,9 +16913,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-xspa-card-768w.webp",
+    "image": "cf-xspa.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "xverse": {
   "cat": "U卡",
@@ -14814,9 +16931,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-xverse-card-768w.webp",
+    "image": "cf-xverse.webp",
+    "format": ""
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "ypt": {
   "cat": "U卡",
@@ -14833,9 +16955,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-ypt-card-768w.webp",
+    "image": "cf-ypt.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "zap": {
   "cat": "U卡",
@@ -14846,9 +16973,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-zar-card-768w.webp",
+    "image": "cf-zap.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "zeal": {
   "cat": "U卡",
@@ -14869,9 +17001,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-zeal-card-768w.webp",
+    "image": "cf-zeal.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "zebec": {
   "cat": "U卡",
@@ -14882,9 +17019,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-zebec-card-768w.webp",
+    "image": "cf-zebec.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "zen": {
   "cat": "U卡",
@@ -14901,9 +17043,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-zen-card-768w.webp",
+    "image": "cf-zen.webp",
+    "format": "虚拟卡 + 实体卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "zoomex": {
   "cat": "U卡",
@@ -14920,9 +17067,14 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-zoomex-card-768w.webp",
+    "image": "cf-zoomex.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  },
  "zypto": {
   "cat": "U卡",
@@ -14939,8 +17091,13 @@
   "versions": [
    {
     "title": "标准",
-    "links": {}
+    "links": {},
+    "origin": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-zypto-card-768w.webp",
+    "image": "cf-zypto.webp",
+    "format": "虚拟卡"
    }
-  ]
+  ],
+  "tip": "",
+  "level": 0
  }
 }

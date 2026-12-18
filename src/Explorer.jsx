@@ -78,7 +78,13 @@ export function Face({ c, index = 0 }) {
       width="856"
       height="540"
       src={picture(c, index)}
-      alt={title(c) + " " + t("卡面示意", "illustration")}
+      alt={
+        title(c) +
+        " " +
+        (c.ref
+          ? t("原站卡面", "Reference image")
+          : t("银行官网配图", "Bank image"))
+      }
       onError={() => set(true)}
     />
   );
@@ -235,7 +241,7 @@ function VersionTable({ c, index, setIndex }) {
     </div>
   );
 }
-function Breakdown({ top, rows }) {
+export function Breakdown({ top, rows }) {
   return (
     <div className="overflow breakdown">
       <table>
@@ -259,7 +265,7 @@ function Breakdown({ top, rows }) {
     </div>
   );
 }
-function World({ w }) {
+export function World({ w }) {
   if (!w) return null;
   return (
     <details className="world">
@@ -357,11 +363,7 @@ export function Profile({ c, index, setIndex }) {
   return (
     <div className="profile">
       <small>
-        {t(
-          "生成卡面仅作示意 · CardWiki 记录",
-          "Illustration · CardWiki record",
-        )}{" "}
-        {p.checked || "—"}{" "}
+        {t("CardWiki 配图与记录", "CardWiki image and data")} {p.checked || "—"}{" "}
         {p.tested ? t(" · 原站实测", " · Tested by source") : ""}
       </small>
       {blocked && (
@@ -536,49 +538,67 @@ export function DirectoryTable({ results, open }) {
               money.open,
               money.fx,
               money.spend,
+              money.annual,
+              money.topup,
+              "BIN",
+              t("发卡地", "Country"),
+              t("教程", "Guide"),
             ].map((s) => (
               <th key={s}>{s}</th>
             ))}
           </tr>
         </thead>
         <tbody>
-          {results.map((c, i) => {
-            const p = c.profile || {};
-            return (
-              <tr key={c.id}>
-                <td>{i + 1}</td>
-                <th>
-                  <button onClick={() => open(c)}>
-                    <Face c={c} />
-                    <span>
-                      {title(c)}
-                      <small>
-                        {p.tested ? t("原站实测 · ", "Source tested · ") : ""}
-                        {p.versions?.length || 1} {t("个版本", "versions")}
-                      </small>
-                    </span>
-                  </button>
-                </th>
-                <td>
-                  <Grade c={c} />
-                </td>
-                <td>
-                  {["closed", "conflict"].includes(c.status)
-                    ? t("受限或停办", "Restricted")
-                    : c.eligibility[+en].split(/[。]/)[0]}
-                </td>
-                <td>{p.cash?.[0] || missing}</td>
-                {["open", "fx", "spend"].map((k) => (
-                  <td key={k}>
-                    {p.fees?.[k]?.[0] ??
-                      (typeof c[k] === "number"
-                        ? c[k] + (k === "fx" ? "%" : "")
-                        : missing)}
+          {results.flatMap((c, i) =>
+            (c.profile?.versions || [{}]).map((_, j) => {
+              const p = c.profile || {},
+                v = version(c, j),
+                limited =
+                  v.blocked ||
+                  ["closed", "conflict"].includes(c.status) ||
+                  p.alert;
+              return (
+                <tr key={c.id + "-" + j}>
+                  <td>{i + 1}</td>
+                  <th>
+                    <button onClick={() => open(c, j)}>
+                      <Face c={c} index={j} />
+                      <span>
+                        {title(c)}
+                        <small>{v.title || c.network}</small>
+                      </span>
+                    </button>
+                  </th>
+                  <td>
+                    <Grade c={c} />
                   </td>
-                ))}
-              </tr>
-            );
-          })}
+                  <td>
+                    {limited
+                      ? t("受限或停办", "Restricted")
+                      : c.eligibility[+en].split(/[。]/)[0]}
+                  </td>
+                  <td>{v.cash?.[0] || missing}</td>
+                  {["open", "fx", "spend", "annual", "topup"].map((k) => (
+                    <td key={k}>
+                      {v.fees[k]?.[0] ??
+                        (!p.versions && typeof c[k] === "number"
+                          ? c[k] + (k === "fx" ? "%" : "")
+                          : missing)}
+                    </td>
+                  ))}
+                  <td>{v.prefix?.[0] || "—"}</td>
+                  <td>{v.country?.[0] || (!c.ref ? c.region : "—")}</td>
+                  <td>
+                    <button onClick={() => open(c, j)}>
+                      {v.links?.video || v.links?.blogUrl || v.links?.bili
+                        ? t("图文 / 视频", "Tutorial")
+                        : t("查看资料", "Details")}
+                    </button>
+                  </td>
+                </tr>
+              );
+            }),
+          )}
         </tbody>
       </table>
     </div>

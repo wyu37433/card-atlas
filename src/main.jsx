@@ -1,3 +1,5 @@
+import Identity from "./Identity";
+
 import {
   Face,
   DirectoryTable,
@@ -45,6 +47,11 @@ import "./style.css";
 
 const params = new URLSearchParams(location.search);
 const en = params.get("lang") === "en";
+const pilotMode =
+  !en &&
+  (params.get("scope") === "identity" ||
+    (params.get("quick") !== "1" &&
+      cards.some((c) => c.id === params.get("card"))));
 const t = (a, b) => (en ? b : a);
 const lang = +en;
 document.documentElement.lang = en ? "en" : "zh-CN";
@@ -407,8 +414,8 @@ const aiNote = t(
   "Candidates only, not tested. Verify service location, issuing country and recurring billing.",
 );
 const risk = t(
-  "卡面为示意图。资料来自公开说明，实际资格、费率和商户受理情况以发卡方及商户为准。",
-  "Illustrative cards. Verify eligibility, fees and merchant acceptance with providers.",
+  "配图来自 CardWiki 与银行官网。资料来自公开说明，实际资格、费率和商户受理情况以发卡方及商户为准。",
+  "Images from CardWiki and banks. Verify eligibility, fees and merchant acceptance with providers.",
 );
 function Out({ href, children }) {
   return (
@@ -445,6 +452,11 @@ function Detail({ c, ctx }) {
           {selected.network?.[0] || unknown}
         </span>
       </div>
+      {
+        <a className="solid" href={"?card=" + c.id + "&version=" + index}>
+          {t("查看卡面及完整版本详情", "Full details · 中文")} <ArrowRight />
+        </a>
+      }
       {!c.ref && <Metrics c={c} />}
       <h3>
         {t("申请条件", "Eligibility")}{" "}
@@ -793,8 +805,8 @@ const lessons = [
   [
     "资料、隐私与推广说明",
     "Sources, privacy and referrals",
-    "卡面为本站绘制的示意图。各卡资料链接在详情页，未核实项目不参与费用排名。收藏和对比保存在当前浏览器。推广入口会单独标注，佣金不影响费率排名。纠错请仅提交公开来源。",
-    "Artwork is illustrative. Open details for official sources. Saved cards and comparisons stay in this browser. Sponsored links are marked and never influence fee ranking. Send only public information when reporting errors.",
+    "卡面来自 CardWiki 及银行官网，同一产品可能共用配图。各卡资料链接在详情页，未核实项目不参与费用排名。收藏和对比保存在当前浏览器。推广入口会单独标注，佣金不影响费率排名。纠错请仅提交公开来源。",
+    "Products can share images. Open details for official sources. Saved cards and comparisons stay in this browser. Sponsored links are marked and never influence fee ranking. Send only public information when reporting errors.",
   ],
 ];
 function Guide() {
@@ -848,7 +860,7 @@ function Guide() {
 function App() {
   const [{ f, page, detail }, set] = useState(read);
   const [limit, setLimit] = useState(24);
-  const [table, setTable] = useState(false),
+  const [table, setTable] = useState(params.get("view") === "table"),
     [topic, setTopic] = useState(null);
   const [indices, saveIndices] = useState(() => {
     try {
@@ -900,6 +912,8 @@ function App() {
     const newState = { page, f, detail, ...patch },
       p = new URLSearchParams();
     if (en) p.set("lang", "en");
+    if (table) p.set("view", "table");
+    if (newState.detail && !en) p.set("quick", "1");
     if (newState.page !== "home") p.set("page", newState.page);
     for (let [k, v] of Object.entries(newState.f))
       if (v !== initial[k]) p.set(k, v === true ? "1" : v);
@@ -968,7 +982,17 @@ function App() {
     setCompare,
     amount,
     setAmount,
-    open: (c) => {
+    open: (c, j) => {
+      if (!en) {
+        const u = new URL(location.href);
+        u.searchParams.delete("quick");
+        u.searchParams.set("card", c.id);
+        u.searchParams.set("version", j ?? indices[c.id] ?? 0);
+        location.assign(u);
+        return;
+      }
+      if (Number.isInteger(j)) pick(c.id, j);
+
       pop(false);
       update({ detail: c }, true);
     },
@@ -1086,7 +1110,7 @@ function App() {
               </form>
               <small>
                 {t(
-                  "按 / 搜索 · 卡面为生成示意图 · 实测来自原站",
+                  "按 / 搜索 · 点开卡片查看版本、费用及开卡资料",
                   "Press / to search or Enter for results",
                 )}
               </small>
@@ -1170,7 +1194,11 @@ function App() {
                   <button
                     key={value}
                     aria-pressed={f.scope === value}
-                    onClick={() => change({ ...initial, scope: value })}
+                    onClick={() =>
+                      !en && value === "identity"
+                        ? location.assign("?scope=identity")
+                        : change({ ...initial, scope: value })
+                    }
                   >
                     {title}
                     <span>
@@ -1196,8 +1224,8 @@ function App() {
               <p className="hint">
                 <Info />
                 {t(
-                  "原站列出 7 个身份证线索。1 个待确认，6 个有官方地区限制。均不代表仅凭身份证可以开卡。",
-                  "7 reports: one unconfirmed and six restricted. None guarantee approval.",
+                  "原站身份证筛选共 8 项。6 项有官方限制，另有 1 项待确认及 1 项邮箱注册记录。均不代表仅凭身份证可以开卡。",
+                  "8 listings: one unconfirmed, one email-only report and six restricted. None guarantee approval.",
                 )}
               </p>
             )}
@@ -1252,8 +1280,17 @@ function App() {
                 <span>{results.length}</span>
               </h2>
               <div className="switcher">
-                <button onClick={() => setTable(!table)} aria-pressed={table}>
-                  {table ? t("卡片视图", "Cards") : t("表格排行", "Table")}
+                <button
+                  onClick={() => {
+                    const url = new URL(location.href);
+                    if (table) url.searchParams.delete("view");
+                    else url.searchParams.set("view", "table");
+                    history.replaceState({}, "", url);
+                    setTable(!table);
+                  }}
+                  aria-pressed={table}
+                >
+                  {table ? t("卡片视图", "Cards") : t("版本对比表", "Table")}
                 </button>
                 <Select
                   label={t("排序", "Sort")}
@@ -1287,7 +1324,17 @@ function App() {
               </p>
             )}
             {table && results.length > 0 ? (
-              <DirectoryTable results={results} open={ctx.open} />
+              <>
+                <p className="table-note">
+                  {results.length} {t("款产品", "products")} ·{" "}
+                  {results.reduce((n, c) => n + (c.variants?.length || 1), 0)}{" "}
+                  {t(
+                    "个版本，点击卡名查看详情。横向滑动查看全部费用及卡段。",
+                    "versions. Click a card for details. Scroll for more fields.",
+                  )}
+                </p>
+                <DirectoryTable results={results} open={ctx.open} />
+              </>
             ) : (
               <div className="grid">
                 {results.slice(0, limit).map((c) => (
@@ -1370,4 +1417,6 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  pilotMode ? <Identity /> : <App />,
+);

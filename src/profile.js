@@ -15,7 +15,9 @@ export const scenesList = [
 ];
 export const alias = { 支付宝: "Alipay", 微信支付: "WeChat Pay" };
 export function picture(c, i = 0) {
-  return "./faces/" + c.id + (i ? "-" + i : "") + ".webp";
+  return (
+    "./id-art/" + (c.profile?.versions[i]?.image || "bank-" + c.id + ".webp")
+  );
 }
 export function version(c, i = 0) {
   const p = c.profile || {};

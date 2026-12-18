@@ -41,7 +41,7 @@ export const match = (c, f, saved) => {
     .toLowerCase();
   return (
     (!f.custody || c.profile?.world?.custody === f.custody) &&
-    (!f.tested || (c.profile?.tested && c.profile.rank <= 16)) &&
+    (!f.tested || (c.profile?.tested && c.profile.rank <= 18)) &&
     (!f.grade || (c.grade || "?") === f.grade) &&
     (!f.family ||
       (f.family === "crypto"
@@ -59,7 +59,8 @@ export const match = (c, f, saved) => {
         : f.scope === "directory"
           ? !!c.ref
           : f.scope === "identity"
-            ? ["lead", "plus", "conflict"].includes(c.status)
+            ? c.id === "wovia" ||
+              ["lead", "plus", "conflict"].includes(c.status)
             : f.scope === "restricted"
               ? ["closed", "conflict"].includes(c.status)
               : f.scope === "domestic"
