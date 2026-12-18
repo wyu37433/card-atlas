@@ -23,9 +23,15 @@ const identityMode =
   window.identityImages ||
   new URLSearchParams(location.search).get("scope") === "identity";
 const data = identityMode ? idProducts : allProducts;
-const backText = identityMode ? "身份证筛选" : "返回卡库";
+const backText = identityMode
+  ? "身份证筛选"
+  : new URLSearchParams(location.search).get("page") === "guide"
+    ? "返回教程"
+    : "返回卡库";
 
 import "./identity.css";
+import { Channels } from "./Discover";
+import { mediaLinks, otherTutorials, source as authors } from "./discovery";
 const media = (img) => window.identityImages?.[img] || "./id-art/" + img;
 const blank = "未提供";
 const src = {
@@ -386,7 +392,7 @@ function Support({ c, v }) {
 }
 function Detail({ c, v, pick, setZoom, back, move, copy, done }) {
   const review = c.review,
-    links = v.links;
+    links = { ...v.links, ...mediaLinks(v.links) };
   const idStatus =
     c.id === "wovia"
       ? "邮箱注册记录"
@@ -482,8 +488,17 @@ function Detail({ c, v, pick, setZoom, back, move, copy, done }) {
                   YouTube
                 </Ext>
                 <Ext to={links.bili}>
-                  <CirclePlay />B 站
+                  <CirclePlay />B 站教程
                 </Ext>
+                {otherTutorials
+                  .filter((t) => t.id === c.id)
+                  .map((t) => (
+                    <React.Fragment key={t.id}>
+                      <Ext to={t.blogUrl}>国际版图文</Ext>
+                      <Ext to={t.video}>国际版视频</Ext>
+                    </React.Fragment>
+                  ))}
+                <Ext to={authors.bili}>原作者 B 站主页</Ext>
                 {!window.identityImages && (
                   <a href={"?card=" + c.id + "&version=" + v.idx + "&quick=1"}>
                     <Scale />
@@ -783,6 +798,7 @@ export default function Identity() {
     const url = new URL(location.href);
     for (const key of ["card", "version", "full", "quick"])
       url.searchParams.delete(key);
+    if (url.searchParams.get("page") === "guide") url.hash = "tutorials";
     location.assign(url);
   };
   useEffect(() => {
@@ -838,6 +854,7 @@ export default function Identity() {
           </button>
           {!window.identityImages && <a href="?view=table">对比表</a>}
           {!window.identityImages && <a href="./">全部卡库</a>}
+          <a href="?page=guide#tutorials">开卡教程</a>
           <Ext to="https://cardwiki.net/">资料来源</Ext>
         </div>
       </div>
@@ -964,6 +981,7 @@ export default function Identity() {
         </>
       )}
       <div className="e-end">
+        <Channels />
         卡面及参考数据来自 CardWiki
         与银行官网，教程归原作者。内容仅供核对，不代办开卡。优惠不代表目前有效。
       </div>

@@ -1,5 +1,8 @@
+import { markets, fitsMaterials, indexFor } from "./discovery.js";
 export const initial = {
   q: "",
+  market: "",
+  materials: "",
   custody: "",
   shape: "",
   family: "",
@@ -40,6 +43,8 @@ export const match = (c, f, saved) => {
     .join(" ")
     .toLowerCase();
   return (
+    (!f.market || markets[f.market]?.cards.includes(c.ref)) &&
+    fitsMaterials(c, f.materials) &&
     (!f.custody || c.profile?.world?.custody === f.custody) &&
     (!f.tested || (c.profile?.tested && c.profile.rank <= 18)) &&
     (!f.grade || (c.grade || "?") === f.grade) &&
@@ -74,8 +79,16 @@ export const match = (c, f, saved) => {
     (!f.network ||
       c.network.includes(f.network) ||
       c.profile?.versions.some((v) => v.network?.[0].includes(f.network))) &&
-    (!f.document || c.documents?.includes(f.document)) &&
-    (!f.service || c.services?.includes(f.service)) &&
+    (!f.document ||
+      (f.market === "cn"
+        ? /^(可用|免实名)/.test(
+            c.profile?.kyc?.[f.document === "id" ? "idCard" : "passport"]?.[0],
+          )
+        : c.documents?.includes(f.document))) &&
+    (!f.service ||
+      (f.materials || f.market === "cn"
+        ? indexFor(c, f) >= 0
+        : c.services?.includes(f.service))) &&
     (!f.type || f.type === c.type) &&
     (f.scene === "all" || c.uses.includes(f.scene)) &&
     f.q
@@ -87,12 +100,14 @@ export const match = (c, f, saved) => {
 };
 export function sortBy(key) {
   const n = (c) =>
-    typeof c[key] === "number"
-      ? c[key]
-      : key === "open" &&
-          /^(?:[$])?[0-9.]+(?: USDT)?[+]?$/u.test(String(c[key]))
-        ? parseFloat(String(c[key]).replace("$", ""))
-        : Infinity;
+    key === "open" && /^首卡免费|^免费/.test(c.open)
+      ? 0
+      : typeof c[key] === "number"
+        ? c[key]
+        : key === "open" &&
+            /^(?:[$])?[0-9.]+(?: USDT)?[+]?$/u.test(String(c[key]))
+          ? parseFloat(String(c[key]).replace("$", ""))
+          : Infinity;
   if (key === "grade")
     return (a, b) =>
       "ABCD停?".indexOf(a.grade || "?") - "ABCD停?".indexOf(b.grade || "?");

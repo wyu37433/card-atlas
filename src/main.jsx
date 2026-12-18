@@ -44,6 +44,20 @@ import { cards } from "./cards";
 import { site } from "./config";
 import { initial, match, sortBy, cost, toggle } from "./model";
 import "./style.css";
+import {
+  Region,
+  Risk,
+  Finder,
+  Basics,
+  Channels,
+  TutorialIndex,
+  Showcase,
+  summary,
+} from "./Discover";
+import { source, markets, validMaterials, indexFor } from "./discovery";
+import { Play } from "lucide-react";
+import "./discover.css";
+import "./landing.css";
 
 const params = new URLSearchParams(location.search);
 const en = params.get("lang") === "en";
@@ -204,7 +218,9 @@ function read() {
     f = { ...initial };
   for (let [k, v] of p)
     if (Object.hasOwn(initial, k)) {
-      if (typeof f[k] === "boolean") f[k] = v === "1";
+      if (k === "materials") f[k] = validMaterials(v);
+      else if (k === "market" && Object.hasOwn(markets, v)) f[k] = v;
+      else if (typeof f[k] === "boolean") f[k] = v === "1";
       else if (
         k === "q" ||
         Object.hasOwn(
@@ -819,24 +835,9 @@ function Guide() {
           "Check eligibility, version and costs. Source reports and community feedback are separate.",
         )}
       </p>
-      <details>
-        <summary>{t("开卡图文与视频索引", "Tutorial index")}</summary>
-        {cards
-          .filter((c) => c.profile?.links?.blogUrl || c.profile?.links?.video)
-          .map((c) => (
-            <div key={c.id} className="row tutorials">
-              <b>{name(c)}</b>
-              <div className="sources">
-                {c.profile.links.blogUrl && (
-                  <Out href={c.profile.links.blogUrl}>{t("图文", "Read")}</Out>
-                )}
-                {c.profile.links.video && (
-                  <Out href={c.profile.links.video}>{t("视频", "Watch")}</Out>
-                )}
-              </div>
-            </div>
-          ))}
-      </details>
+      <Basics />
+      <h2 id="tutorials">{t("开卡图文与视频索引", "Tutorial index")}</h2>
+      <TutorialIndex />
       {topics.map(([Icon, a, b], i) => (
         <details key={a}>
           <summary>{t(a, b)}</summary>
@@ -892,7 +893,9 @@ function App() {
   useEffect(() => setLimit(24), [f]);
   const [filters, show] = useState(
       () =>
-        Object.keys(controls).some((k) => f[k]) ||
+        Object.keys(controls).some(
+          (k) => f[k] && !(f.materials && k === "service"),
+        ) ||
         f.onlySaved ||
         f.free ||
         f.tested,
@@ -913,6 +916,12 @@ function App() {
       p = new URLSearchParams();
     if (en) p.set("lang", "en");
     if (table) p.set("view", "table");
+    if (
+      newState.page === "guide" &&
+      page === "guide" &&
+      new URLSearchParams(location.search).has("media")
+    )
+      p.set("media", new URLSearchParams(location.search).get("media"));
     if (newState.detail && !en) p.set("quick", "1");
     if (newState.page !== "home") p.set("page", newState.page);
     for (let [k, v] of Object.entries(newState.f))
@@ -931,6 +940,7 @@ function App() {
   }
   function change(p) {
     update({ f: { ...f, ...p } });
+    if ("market" in p && f.market && f.market !== "cn" && !p.market) jump();
   }
   function visit(k) {
     pop(false);
@@ -939,6 +949,7 @@ function App() {
   }
   useEffect(() => {
     const back = () => {
+      setTable(new URLSearchParams(location.search).get("view") === "table");
       const next = read(),
         ix = Number(new URLSearchParams(location.search).get("version"));
       if (next.detail?.profile?.versions[ix] && Number.isInteger(ix))
@@ -973,6 +984,16 @@ function App() {
       " · " +
       site.brand;
   }, [detail, page]);
+  function jump() {
+    requestAnimationFrame(() =>
+      document
+        .getElementById("ranking")
+        ?.scrollIntoView({ behavior: "smooth" }),
+    );
+  }
+  function quick(c) {
+    update({ detail: c }, true);
+  }
   const ctx = {
     indices,
     pick,
@@ -987,7 +1008,8 @@ function App() {
         const u = new URL(location.href);
         u.searchParams.delete("quick");
         u.searchParams.set("card", c.id);
-        u.searchParams.set("version", j ?? indices[c.id] ?? 0);
+        const i = indexFor(c, f);
+        u.searchParams.set("version", j ?? (i >= 0 ? i : (indices[c.id] ?? 0)));
         location.assign(u);
         return;
       }
@@ -1020,7 +1042,15 @@ function App() {
       }
     },
   };
-  const results = cards.filter((c) => match(c, f, saved)).sort(sortBy(f.sort));
+  const results = cards
+    .filter((c) => match(c, f, saved))
+    .sort(
+      f.market && f.sort === "default"
+        ? (a, b) =>
+            markets[f.market].cards.indexOf(a.ref) -
+            markets[f.market].cards.indexOf(b.ref)
+        : sortBy(f.sort),
+    );
   const active = [
     ...Object.keys(controls),
     "tested",
@@ -1028,6 +1058,16 @@ function App() {
     "onlySaved",
   ].filter((k) => f[k]).length;
   const reset = () => change(initial);
+  useEffect(() => {
+    if (location.hash === "#tutorials" && page === "guide")
+      document.getElementById("tutorials")?.scrollIntoView();
+    else if (
+      page === "home" &&
+      (f.market || f.materials || table || f.q || f.scope || f.service) &&
+      !detail
+    )
+      document.getElementById("ranking")?.scrollIntoView();
+  }, [page]);
   return (
     <>
       <header>
@@ -1046,120 +1086,197 @@ function App() {
             </span>
           </button>
           <nav>
-            {Object.entries(nav).map(([k, label]) => (
-              <button
-                key={k}
-                aria-current={page === k ? "page" : undefined}
-                onClick={() => visit(k)}
-              >
-                {label}
-              </button>
-            ))}
+            {Object.entries(nav)
+              .filter(([k]) => k !== "rank")
+              .map(([k, label]) => (
+                <button
+                  key={k}
+                  aria-current={page === k ? "page" : undefined}
+                  onClick={() => {
+                    if (page === "home" && k === "home") jump();
+                    else visit(k);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            <Risk more={() => setTopic(3)} />
           </nav>
-          <div className="language">
-            <Globe />
-            <Select
-              label="Language"
-              value={en ? "en" : "zh"}
-              options={{ zh: "简体中文", en: "English" }}
-              onChange={(v) => {
-                const u = new URL(location.href);
-                u.searchParams.set("lang", v);
-                location.assign(u);
-              }}
-            />
-          </div>
-          <button className="solid" onClick={() => pop(true)}>
-            <Scale />
-            {t("对比", "Compare")} ({compare.length})
-          </button>
+          <Region
+            market={f.market}
+            choose={(market) => {
+              show(false);
+              update({ page: "home", f: { ...initial, market } }, true);
+              jump();
+            }}
+          />
+          <a
+            className="at-video"
+            target="_blank"
+            rel="noopener noreferrer"
+            href={source.youtube}
+            title={t("前往原作者 YouTube 频道", "Rinfinity on YouTube")}
+          >
+            <Play />
+            {t("开卡教程", "Videos")}
+          </a>
         </div>
       </header>
+      {page === "home" && (
+        <>
+          <Finder
+            f={f}
+            submit={(materials, service) => {
+              show(false);
+              update(
+                {
+                  f: {
+                    ...initial,
+                    market: f.market || "cn",
+                    materials,
+                    service,
+                  },
+                },
+                true,
+              );
+              jump();
+            }}
+          />
+          <Basics home />
+        </>
+      )}
       <main className="wrap">
         {page === "home" ? (
           <>
-            <section className="hero">
-              <img src="./hero.webp" alt="" fetchPriority="high" />
-              <h1>{t("虚拟卡探索指南", "Explore virtual cards")}</h1>
-              <p>
-                {t(
-                  "先核对证件和居住地，再比较卡种与费用。",
-                  "Compare use cases, eligibility and fees.",
-                )}
-              </p>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  document
-                    .querySelector(".results")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                <Search />
-                <input
-                  type="search"
-                  aria-label={t("搜索卡片", "Search cards")}
-                  id="search"
-                  value={f.q}
-                  onChange={(e) => change({ q: e.target.value })}
-                  placeholder={t(
-                    "搜索卡名、卡段 BIN 或支付平台",
-                    "Search cards, wallets, networks…",
-                  )}
-                />
-              </form>
-              <small>
-                {t(
-                  "按 / 搜索 · 点开卡片查看版本、费用及开卡资料",
-                  "Press / to search or Enter for results",
-                )}
-              </small>
-              <div className="finder">
-                <span>{t("我有", "My ID")}</span>
-                <Select
-                  label={t("持有证件", "My document")}
-                  placeholder={t("不限证件", "Any ID")}
-                  value={f.document}
-                  options={{
-                    id: t("身份证", "ID card"),
-                    passport: t("护照", "Passport"),
-                  }}
-                  onChange={(document) => change({ document, scope: "" })}
-                />
-                <span>{t("想付", "For")}</span>
-                <Select
-                  label={t("使用场景", "For")}
-                  placeholder={t("不限场景", "Any use")}
-                  value={f.service}
-                  options={controls.service[1]}
-                  onChange={(service) => change({ service })}
-                />
-                <button
-                  className="solid"
-                  onClick={() => {
-                    change({
-                      ...initial,
-                      document: f.document,
-                      service: f.service,
-                      q: f.q,
-                    });
-                    document
-                      .querySelector(".results")
-                      .scrollIntoView({ behavior: "smooth" });
+            {(!f.market || f.market === "cn") && (
+              <Showcase open={ctx.open} quick={quick} />
+            )}
+            <section id="ranking">
+              <div className="at-rankrow">
+                <h2>{t("全部卡片排行", "Card rankings")}</h2>
+                <div className="at-rank-tools">
+                  <button onClick={() => visit("rank")}>{nav.rank}</button>
+                  <button className="solid" onClick={() => pop(true)}>
+                    <Scale />
+                    {t("对比", "Compare")} ({compare.length})
+                  </button>
+                </div>
+                <form
+                  role="search"
+                  className="at-search"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    jump();
                   }}
                 >
-                  {t("找卡", "Find")}
+                  <Search />
+                  <input
+                    id="search"
+                    type="search"
+                    value={f.q}
+                    onChange={(e) => change({ q: e.target.value })}
+                    aria-label={t("搜索卡片", "Search cards")}
+                    placeholder={t(
+                      "搜索卡名、卡段或支付平台   /",
+                      "Search cards or BIN   /",
+                    )}
+                  />
+                </form>
+              </div>
+              <div className="at-rank-choices">
+                <div className="at-choices">
+                  <button
+                    aria-pressed={
+                      !f.market && !f.tested && !f.document && !f.scope
+                    }
+                    onClick={() => {
+                      reset();
+                      show(false);
+                    }}
+                  >
+                    {t("全部", "All")} {cards.length}
+                  </button>
+                  <button
+                    aria-pressed={
+                      f.market === "cn" && !f.materials && !f.document
+                    }
+                    onClick={() => change({ ...initial, market: "cn" })}
+                  >
+                    {t("大陆资料", "Mainland")} {markets.cn.cards.length}
+                  </button>
+                  <button
+                    aria-pressed={
+                      f.materials === "idCard" || f.document === "id"
+                    }
+                    onClick={() =>
+                      change({ ...initial, market: "cn", document: "id" })
+                    }
+                  >
+                    {t("身份证记录", "ID records")}
+                  </button>
+                  <button
+                    aria-pressed={f.tested}
+                    onClick={() =>
+                      change({ ...initial, tested: true, sort: "rank" })
+                    }
+                  >
+                    {t("原站实测", "Tested")}
+                  </button>
+                </div>
+                {["shape", "family"].map((k) => (
+                  <div key={k} className="at-choices">
+                    {Object.entries({
+                      "":
+                        k === "shape"
+                          ? t("不限", "All formats")
+                          : t("全部类型", "All types"),
+                      ...controls[k][1],
+                    }).map(([v, label]) => (
+                      <button
+                        key={v}
+                        aria-pressed={f[k] === v}
+                        onClick={() => change({ [k]: v })}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+                <button className="accent" onClick={() => setTopic(5)}>
+                  {t("评级怎么算", "Ratings")} ›
                 </button>
               </div>
-            </section>
-            <section className="learn">
-              {topics.slice(0, 4).map(([Icon, a, b], i) => (
-                <button key={i} onClick={() => setTopic(i)}>
-                  <Icon />
-                  {t(a, b)}
-                  <ChevronRight />
-                </button>
-              ))}
+              {(f.market || f.materials || f.service) && (
+                <div className="at-current">
+                  {f.market && (
+                    <button
+                      onClick={() => change({ market: "", materials: "" })}
+                    >
+                      {en ? markets[f.market].en : markets[f.market].name} <X />
+                    </button>
+                  )}
+                  {f.materials && (
+                    <button onClick={() => change({ materials: "" })}>
+                      {summary(f.materials.split(","))} <X />
+                    </button>
+                  )}
+                  {f.service && (
+                    <button onClick={() => change({ service: "" })}>
+                      {{ Alipay: "支付宝", "WeChat Pay": "微信支付" }[
+                        f.service
+                      ] || f.service}{" "}
+                      <X />
+                    </button>
+                  )}
+                  <button onClick={reset}>{t("清除条件", "Reset")}</button>
+                  <small>
+                    {t(
+                      "按原站收录记录匹配，含有地区限制的历史资料。请查阅详情中的最新限制。",
+                      "Reference data only. Check restrictions before applying.",
+                    )}
+                  </small>
+                </div>
+              )}
             </section>
             <section className="row tabs">
               <div className="scenes">
@@ -1193,7 +1310,9 @@ function App() {
                 ([value, title]) => (
                   <button
                     key={value}
-                    aria-pressed={f.scope === value}
+                    aria-pressed={
+                      f.scope === value && !f.materials && !f.market
+                    }
                     onClick={() =>
                       !en && value === "identity"
                         ? location.assign("?scope=identity")
@@ -1276,7 +1395,9 @@ function App() {
                   ? t("我的收藏", "Saved")
                   : f.q
                     ? t("搜索结果", "Results")
-                    : scopes[f.scope] || scenes[f.scene]}{" "}
+                    : f.market || f.service || f.materials
+                      ? t("匹配结果", "Matches")
+                      : scopes[f.scope] || scenes[f.scene]}{" "}
                 <span>{results.length}</span>
               </h2>
               <div className="switcher">
@@ -1352,6 +1473,30 @@ function App() {
             )}
             {!results.length && (
               <div className="panel">
+                {["materials", "service", "shape", "family", "q"]
+                  .filter(
+                    (k) =>
+                      f[k] &&
+                      cards.some((c) => match(c, { ...f, [k]: "" }, saved)),
+                  )
+                  .map((k) => (
+                    <button
+                      key={k}
+                      className="accent"
+                      onClick={() => change({ [k]: "" })}
+                    >
+                      {t("移除", "Remove")}{" "}
+                      {k === "materials"
+                        ? summary(f.materials.split(","))
+                        : f[k]}{" "}
+                      ·{" "}
+                      {
+                        cards.filter((c) => match(c, { ...f, [k]: "" }, saved))
+                          .length
+                      }{" "}
+                      {t("张", "cards")}
+                    </button>
+                  ))}
                 <p>
                   {f.onlySaved && !saved.length
                     ? t(
@@ -1386,6 +1531,7 @@ function App() {
           </b>
           <div className="sources">
             <a href={site.blog}>{t("个人博客", "Blog")}</a>
+            <a href="?page=guide#tutorials">{t("开卡教程索引", "Tutorials")}</a>
             <Out href={site.repo + "/issues/new"}>
               {t("反馈纠错", "Feedback")}
             </Out>
@@ -1395,11 +1541,20 @@ function App() {
             </Out>
           </div>
         </div>
+        <Channels />
         <small>{risk}</small>
       </footer>
       {topic !== null && (
         <Modal title={topics[topic][en ? 2 : 1]} close={() => setTopic(null)}>
           <Topic topic={topic} />
+          {topic === 3 && (
+            <p>
+              {t(
+                "第三方教程可能含原作者推广信息。卡片余额存在冻结、拒付及停服风险。核实发卡方、所在地和居住地要求，勿向他人提供身份证照片、卡密或验证码。",
+                "External tutorials may contain referrals. Check issuer rules and protect your account details.",
+              )}
+            </p>
+          )}
           <button
             className="solid"
             onClick={() => {
@@ -1412,6 +1567,12 @@ function App() {
         </Modal>
       )}
       {detail && <Detail c={detail} ctx={ctx} />}
+      {compare.length > 0 && !modal && !detail && (
+        <button className="at-floating" onClick={() => pop(true)}>
+          <Scale />
+          {t("对比", "Compare")} ({compare.length})
+        </button>
+      )}
       {modal && <Compare ctx={ctx} />}
       {msg && <output>{msg}</output>}
     </>

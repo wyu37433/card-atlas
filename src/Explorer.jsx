@@ -1,3 +1,4 @@
+import { mediaLinks, source as author } from "./discovery";
 import feedback from "./feedback.json";
 function recentReports(c, v) {
   const now = Date.now();
@@ -384,8 +385,11 @@ export function Profile({ c, index, setIndex }) {
       <div className="sources">
         <Link href={links.source}>{t("产品说明", "Product")}</Link>
         <Link href={links.blogUrl}>{t("原站图文", "Source article")}</Link>
-        <Link href={links.video}>{t("原站视频", "Source video")}</Link>
-        <Link href={links.bili}>Bilibili</Link>
+        <Link href={mediaLinks(links).video}>YouTube</Link>
+        <Link href={mediaLinks(links).bili}>B 站教程</Link>
+        <Link href={author.bili}>
+          {t("原作者 B 站主页", "Bilibili profile")}
+        </Link>
       </div>
       <Group
         title={
@@ -589,6 +593,11 @@ export function DirectoryTable({ results, open }) {
                   <td>{v.prefix?.[0] || "—"}</td>
                   <td>{v.country?.[0] || (!c.ref ? c.region : "—")}</td>
                   <td>
+                    <Link href={mediaLinks(v.links).bili}>B 站教程 ↗</Link>
+                    <Link href={mediaLinks(v.links).video}>YouTube ↗</Link>
+                    <Link href={v.links?.blogUrl}>
+                      {t("图文教程", "Article")} ↗
+                    </Link>
                     <button onClick={() => open(c, j)}>
                       {v.links?.video || v.links?.blogUrl || v.links?.bili
                         ? t("图文 / 视频", "Tutorial")
